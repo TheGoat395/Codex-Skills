@@ -1,6 +1,6 @@
 # Lane design systems
 
-Open [the component preview](index.html) from a checkout to view the existing foundations and component layer. The CSS is framework independent. Install one foundation stylesheet and the shared component stylesheet, then apply the `ds-root` class to the document root.
+The CSS is framework independent. Install one foundation stylesheet and the shared component stylesheet, then apply the `ds-root` class to the document root.
 
 These are five reusable, measured foundations for client and agency work. Choose by client type first: tech, SaaS, AI and agency work uses Paper, Ink, Gallery or Atmosphere; clients outside that use Linen (or Gallery when exceptional photography should carry the page). Each one is a complete token set with the same token names, so a single component layer (`core/components.css`, prefix `ds-`) works on all of them.
 
@@ -44,8 +44,4 @@ Selected contrast ratios recorded in the original foundation review (October 202
 
 Layouts come from the content. Use the [website blueprint skill](../skills/website-blueprint-first/SKILL.md) for page structure. The client’s font, accent, imagery, and signature moment shape the brand.
 
-Use `data-theme="light"` or `data-theme="dark"` on the document root to set an appearance explicitly. Load one lane's `tokens.css` before `core/components.css`. The [local preview](index.html) demonstrates these options with semantic HTML and a small script for controls.
-
-## Public preview checks
-
-The published stylesheets preserve the source CSS declarations. Chromium rendered all five foundations in light and dark at 375px and 1440px. The lowest contrast across 780 sampled text pairs was 4.81:1. The preview's keyboard navigation, dialog, form, and disclosure checks passed. Token switching, the 375px layout, and dialog behavior passed smoke checks in Firefox and WebKit.
+Use `data-theme="light"` or `data-theme="dark"` on the document root to set an appearance explicitly. Load one lane's `tokens.css` before `core/components.css`.

@@ -22,9 +22,8 @@ Use this checklist to verify the repository before a public release.
 
 ## Design System Checks
 
-- Open [the preview](design-system/index.html) locally and switch all five foundations and both appearances.
-- Verify desktop and mobile layout, keyboard focus, dialog open and close, and form feedback.
-- Confirm the public token and component assets resolve locally and request no external assets.
+- Confirm that the five stylesheets and shared component CSS are present and match the maintained design system outside sanitized comments.
+- Confirm that the token and component stylesheets contain no private references or external asset requests.
 
 ## Showcase Checks
 

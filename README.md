@@ -42,7 +42,7 @@ For the newest reviewed skill changes, use the current `main` branch. Published 
 
 ## Design System
 
-Use five interchangeable foundations and a shared component layer for agency, SaaS, and frontend work. Open `design-system/index.html` from a checkout to try the themes, fields, buttons, and dialog. See the [design system guide](design-system/README.md).
+Use five interchangeable CSS foundations and a shared component layer for agency, SaaS, and frontend work. See the [design system guide](design-system/README.md).
 
 ## Premium Website Showcase
 
