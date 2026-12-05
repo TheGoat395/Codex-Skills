@@ -1,8 +1,32 @@
-# Cursor Adapter
+# Cursor Setup and Optional Rules Summary
 
-Cursor uses project rules rather than loading this repo's full `skills/` tree. The adapter in this folder gives Cursor a compact project-rule version of the public core's frontend and agent-quality standards.
+Cursor supports native `SKILL.md` folders. Install the full selected skills when you need their procedures, references, scripts, and assets. The rules file in this folder is an optional compact summary, not a requirement for native skills.
 
-## Install
+## Native Install
+
+From the source repository, install a focused collection for local Cursor projects:
+
+```bash
+python3 scripts/install_skills.py --collection taste-and-build-gates --dest ~/.cursor/skills --dry-run
+python3 scripts/install_skills.py --collection taste-and-build-gates --dest ~/.cursor/skills
+```
+
+For one project, use its absolute destination instead:
+
+```bash
+python3 scripts/install_skills.py --collection taste-and-build-gates --dest /absolute/path/to/project/.cursor/skills --dry-run
+python3 scripts/install_skills.py --collection taste-and-build-gates --dest /absolute/path/to/project/.cursor/skills
+```
+
+Replace the example project path with your target. Existing folders are skipped by default. Omit `--collection` to install the full 80-skill public core.
+
+Cursor also discovers skills in shared `.agents/skills/` locations and recognizes Claude/Codex skill directories for compatibility. On a machine with existing Codex skills, check discovery before making duplicate copies. Local user skills are not automatically copied into cloud or remote workers.
+
+## Discovery and Invocation
+
+Open the target project in a Cursor version with Agent Skills support. Check that the installed skill names appear in the `/` menu, then invoke one such as `/anti-generic-website-review`. Relevant skills can also be selected automatically from their descriptions.
+
+## Optional Rules Summary
 
 From a target project:
 
@@ -13,7 +37,7 @@ cp path/to/Codex-Skills/adapters/cursor/codex-premium-website-skills.mdc .cursor
 
 Then open the project in Cursor and use the rule while working on frontend, website, motion, QA, agent reasoning, or handoff tasks.
 
-## Best Use
+## Summary Coverage
 
 Use this adapter when you want Cursor to apply the repo's standards without installing all 80 skills:
 
@@ -38,4 +62,6 @@ Use this adapter when you want Cursor to apply the repo's standards without inst
 - Not a tested one-to-one install of all 80 skills into Cursor.
 - Not an endorsement by Cursor.
 
-For the full source instructions, inspect the `skills/` directory.
+For full skill behavior, use the native folders rather than this summary. See [portability boundaries](../../COMPATIBILITY.md#portability-boundaries) for tool and helper-path requirements.
+
+Platform documentation checked on 2026-09-30: [official Cursor skills documentation](https://cursor.com/docs/skills).

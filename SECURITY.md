@@ -10,7 +10,7 @@ Do not use these skills or any related tooling to scan, modify, probe, or review
 
 ## Installer Behavior
 
-`scripts/install_skills.py` copies skill folders from this repo into `~/.codex/skills`.
+`scripts/install_skills.py` copies skill folders from this repository to the selected skill directory. It uses `$CODEX_HOME/skills` when configured, otherwise `~/.codex/skills`. Pass `--dest` to select a different directory.
 
 Default behavior:
 

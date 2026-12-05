@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Grok Build setup and portable evaluation
+
+- Document native setup and discovery for Grok Build's Terminal UI and Agents Window using the existing public collections.
+- Resolve evaluation helpers from the loaded skill folder and make the collision-analysis scope explicit.
+- Clarify when to use critical thinking and evidence reconciliation across hosts.
+
 ## Unreleased — public quality and portability
 
 - Complete content review of all 80 public skills; repairs span 46 skill folders.

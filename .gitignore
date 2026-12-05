@@ -3,3 +3,8 @@ __MACOSX/
 __pycache__/
 *.pyc
 /skills.zip
+.env
+.env.*
+!.env.example
+*.pem
+*.key

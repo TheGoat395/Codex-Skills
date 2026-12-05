@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Install shared Codex skills.")
+    parser = argparse.ArgumentParser(description="Install a public Agent Skills collection.")
     parser.add_argument("--source", default=str(Path(__file__).resolve().parents[1] / "skills"))
     parser.add_argument("--dest", default=str(Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex").expanduser() / "skills"))
     parser.add_argument(
@@ -151,7 +151,8 @@ def main() -> None:
         print(f"{key}={counts[key]}")
     if args.replace and not args.dry_run:
         print(f"backups={backups}")
-    print("Start a new Codex conversation after install so skills are rediscovered.")
+    if not args.dry_run:
+        print("Start a new session in your agent to refresh skill discovery.")
 
 
 if __name__ == "__main__":

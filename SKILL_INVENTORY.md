@@ -8,7 +8,7 @@ Generated from `skills/*/SKILL.md`.
 |---|---|---:|---:|
 | `accessibility-audit-websites` | Audit semantic and keyboard accessibility. | 3 | 5397 |
 | `accessibility-performance-polish` | Finish accessibility and performance details. | 3 | 3884 |
-| `agent-evaluation-operations` | Evaluate agent and skill behavior or routing. | 10 | 43810 |
+| `agent-evaluation-operations` | Evaluate agent and skill behavior or routing. | 10 | 43914 |
 | `agent-memory-provenance` | Design memory provenance and tenant isolation. | 2 | 2657 |
 | `agent-orchestration-architecture` | Resolve agent ownership and handoff design. | 2 | 3896 |
 | `animation-easing-language` | Define coherent motion timing and rhythm. | 3 | 3877 |
@@ -24,14 +24,14 @@ Generated from `skills/*/SKILL.md`.
 | `content-structure-information-architecture` | Plan pages, navigation and content sequence. | 3 | 2816 |
 | `conversion-forms-checkout-polish` | Polish conversion journeys and visible states. | 3 | 3152 |
 | `creativity` | Generate original ideas or escape fixation. | 6 | 20741 |
-| `critical-thinking` | Judge claims through evidence and alternatives. | 6 | 18579 |
+| `critical-thinking` | Evaluate disputed claims, arguments, and consequential tradeoffs. Reconstruct the reasoning, test the strongest alternative, and calibrate confidence to the evidence. | 6 | 18698 |
 | `cross-browser-qa` | Verify browser-engine compatibility. | 3 | 3743 |
 | `css-grid-editorial-systems` | Implement asymmetric editorial CSS Grid layouts. | 3 | 4200 |
 | `cta-language-systems` | Make action labels explain what happens next. | 3 | 3883 |
 | `deep-research` | Research with scoped depth and counterevidence. | 7 | 17636 |
 | `design-motion-principles` | Motion through Kowalski, Krehel and Jhey lenses. | 16 | 187127 |
 | `editorial-typography-systems` | Define font pairing and responsive hierarchy. | 3 | 3758 |
-| `evidence-reconciliation` | Resolve stale facts and authority conflicts. | 3 | 11963 |
+| `evidence-reconciliation` | Resolve material conflicts between documents, observed state, or instructions. Identify which source controls the decision and verify facts that may have changed. | 3 | 12081 |
 | `final-client-handoff` | Prepare verified ownership and delivery notes. | 6 | 14669 |
 | `frontend-quality-auditor` | Audit launch readiness; report ship/no-ship. | 3 | 8419 |
 | `frontend-tooling-trust-gate` | Review trust before frontend tooling adoption. | 2 | 2119 |

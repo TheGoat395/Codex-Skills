@@ -1,6 +1,6 @@
 {
   "name": "codex-premium-website-skills",
-  "generated_at": "2026-09-08T20:44:47.467890+00:00",
+  "generated_at": "2026-12-05T18:19:03.270284+00:00",
   "source": "skills/",
   "skill_count": 80,
   "skills": [
@@ -20,7 +20,7 @@
       "name": "agent-evaluation-operations",
       "description": "Evaluate agent and skill behavior or routing.",
       "file_count": 10,
-      "bytes": 43810
+      "bytes": 43914
     },
     {
       "name": "agent-memory-provenance",
@@ -114,9 +114,9 @@
     },
     {
       "name": "critical-thinking",
-      "description": "Judge claims through evidence and alternatives.",
+      "description": "Evaluate disputed claims, arguments, and consequential tradeoffs. Reconstruct the reasoning, test the strongest alternative, and calibrate confidence to the evidence.",
       "file_count": 6,
-      "bytes": 18579
+      "bytes": 18698
     },
     {
       "name": "cross-browser-qa",
@@ -156,9 +156,9 @@
     },
     {
       "name": "evidence-reconciliation",
-      "description": "Resolve stale facts and authority conflicts.",
+      "description": "Resolve material conflicts between documents, observed state, or instructions. Identify which source controls the decision and verify facts that may have changed.",
       "file_count": 3,
-      "bytes": 11963
+      "bytes": 12081
     },
     {
       "name": "final-client-handoff",

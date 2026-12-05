@@ -1,6 +1,6 @@
 ---
 name: evidence-reconciliation
-description: "Resolve stale facts and authority conflicts."
+description: "Resolve material conflicts between documents, observed state, or instructions. Identify which source controls the decision and verify facts that may have changed."
 ---
 
 # Evidence Reconciliation

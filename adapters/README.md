@@ -1,19 +1,21 @@
-# Agent Adapters
+# Agent Setup and Optional Adapters
 
-The core repo is built around installable `SKILL.md` folders. Some tools can use those folders directly. Others use project rules or context files. This directory provides compact adapters for those environments.
+Codex, Grok Build, Claude Code, Cursor, and Gemini CLI can use the full `SKILL.md` folders. This directory documents native setup and includes optional compact Cursor rules and Gemini project context summaries.
 
-## Available Adapters
+## Setup Guides
 
-| Adapter | Use When | Path |
+| Agent | Guide Covers | Path |
 |---|---|---|
+| Grok Build | Native installation and discovery in Terminal UI and Agents Window. | [Grok Build](grok-build/README.md) |
 | Claude Code | You want to use selected `SKILL.md` folders in Claude Code. | `adapters/claude-code/` |
-| Cursor | You want project rules that summarize the public core standards. | `adapters/cursor/` |
-| Gemini CLI | You want a project context file based on the public core. | `adapters/gemini-cli/` |
+| Cursor | Native skill folders and an optional rules summary. | `adapters/cursor/` |
+| Gemini CLI | Native skill folders and an optional project context summary. | `adapters/gemini-cli/` |
 
 ## Adapter Philosophy
 
 - Keep the 80-skill public core as the source of truth.
-- Use adapters for tools that do not consume the full skill tree directly.
+- Prefer native skill folders when you need the full instructions and supporting resources.
+- Use summary adapters when a compact rules/context pack is the intended result; do not treat them as all 80 skills.
 - Keep adapter files compact enough to fit normal project context.
 - Prefer clear support levels over inflated compatibility claims.
 - Review adapters before copying them into production projects.
@@ -22,6 +24,6 @@ The core repo is built around installable `SKILL.md` folders. Some tools can use
 
 For most users:
 
-1. Start with Codex or Claude Code if you want full `SKILL.md` folder behavior.
-2. Use Cursor or Gemini adapters when you want the same standards inside a project that uses rules/context files.
-3. Submit issues or PRs when a tool-specific adapter needs better coverage.
+1. Install a focused collection into your chosen agent's native skill directory.
+2. Check skill discovery and the tools/path requirements in [COMPATIBILITY.md](../COMPATIBILITY.md).
+3. Use a Cursor or Gemini summary instead when you want compact project guidance. Avoid installing duplicate summaries by default alongside equivalent native skills.

@@ -11,16 +11,17 @@ This repository is prepared around a curated `public-core` collection of 80 skil
 
 ## Works With
 
-Built for Codex first. Portable to Agent Skills-compatible workflows and adaptable for Claude Code, Cursor, and Gemini CLI.
+Built for Codex first. The same `SKILL.md` folders can be installed in Grok Build, Claude Code, Cursor, and Gemini CLI. Optional Cursor and Gemini adapters provide compact summaries.
 
 | Tool | Support Level | Path |
 |---|---|---|
 | Codex | Native supported | `scripts/install_skills.py` |
+| Grok Build | Native-compatible `SKILL.md` folders | [Terminal UI and Agents Window setup](adapters/grok-build/) |
 | Claude Code | Native-compatible `SKILL.md` folders | `adapters/claude-code/` |
-| Cursor | Project rules adapter | `adapters/cursor/` |
-| Gemini CLI | Project context adapter | `adapters/gemini-cli/` |
+| Cursor | Native-compatible `SKILL.md` folders; optional rules summary | `adapters/cursor/` |
+| Gemini CLI | Native-compatible `SKILL.md` folders; optional context summary | `adapters/gemini-cli/` |
 
-See `COMPATIBILITY.md` for support levels and setup notes.
+See [COMPATIBILITY.md](COMPATIBILITY.md) for install paths, current platform documentation, and tool/path dependencies. Native format support is not a claim of identical behavior across agents.
 
 ## Quick Start
 
@@ -79,7 +80,7 @@ For stronger evidence, submit a measured benchmark using `examples/benchmarks/me
 ## What This Is
 
 - A domain-specific Codex skill pack for modern website and app work.
-- A Codex-first skill library with adapter paths for Claude Code, Cursor, and Gemini CLI workflows.
+- A Codex-first skill library with portable folders for Grok Build, Claude Code, Cursor, and Gemini CLI.
 - A curated public core, not a loose dump of every local skill.
 - A practical toolkit for React, Next.js, Tailwind, GSAP/Motion, QA, copy, accessibility, source research, visual polish, and evidence-led agent work.
 - A repo designed to be inspected, installed selectively, benchmarked, and improved in public.
@@ -95,9 +96,9 @@ For stronger evidence, submit a measured benchmark using `examples/benchmarks/me
 ## Repository Contents
 
 - `skills/` contains individual Codex skill folders.
-- `COMPATIBILITY.md` documents Codex, Claude Code, Cursor, and Gemini CLI usage paths.
+- `COMPATIBILITY.md` documents discovery, setup, and portability for supported Agent Skills hosts.
 - `CATALOG.md` gives a cleaner audience-facing map of collections and high-value skills.
-- `adapters/` contains Claude Code, Cursor, and Gemini CLI adapter guidance.
+- `adapters/` contains native setup guidance and optional Cursor/Gemini summary adapters.
 - `curated_collections.json` defines the default 80-skill public core and smaller installable subcollections.
 - `scripts/install_skills.py` installs `public-core` by default or selected collections with `--collection`.
 - `THIRD_PARTY_NOTICES.md` records license and notice expectations for the public core.
@@ -174,7 +175,7 @@ See `SKILL_QUALITY_STANDARD.md` for contribution criteria.
 
 ## Licensing
 
-The root `LICENSE` covers original repository packaging, docs, scripts, and skills that do not carry separate notices. If a skill folder includes a more specific notice, that notice controls for that folder. See `THIRD_PARTY_NOTICES.md`.
+TheGoat395 and contributors maintain this independent library. The root [MIT license](LICENSE) covers original repository packaging, docs, scripts, and skills that do not carry separate notices. See [Third Party Notices](THIRD_PARTY_NOTICES.md) for attribution and exceptions.
 
 ## Benchmarking
 
