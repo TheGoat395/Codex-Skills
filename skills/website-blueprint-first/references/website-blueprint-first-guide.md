@@ -33,17 +33,12 @@ Lock the plan before coding so the build does not drift into generic filler.
 ## Implementation Rules
 
 - Blueprint must include audience, offer, page map, section order, visual lane, type, color, media, motion, responsive behavior, and QA.
-- Start the page map with the questions visitors need answered. For each section, record the answer, the available facts or assets that support it, and the decision or action it helps the visitor make. Flag missing proof before drafting public claims.
 - Each section needs purpose, content, layout, asset need, and interaction/motion notes.
 - Define what will not be built to avoid scope creep.
 - For visual-first work, consider a generated image or mockup only when it clarifies the direction.
 
 ## Useful Patterns
-
-- Homepage blueprint: hero, proof, offer/value, detail sections, conversion, footer.
-- Product blueprint: product UI hero, workflow proof, use cases, integrations, pricing, docs/trust.
-- Portfolio blueprint: selected work, case study rhythm, about, process, contact.
-- Luxury blueprint: scene, material detail, story, gallery, offering, booking/purchase.
+- Start from the argument (claims with proof), not from a section template. Typical needs by site type, to check against the argument rather than copy: product (the product itself, the workflow it changes, proof, pricing, docs); service business (what, for whom, where, price, how to book); portfolio (the work first, then who and how to contact); hospitality (the place, the offering, booking).
 
 ## Anti-Patterns
 

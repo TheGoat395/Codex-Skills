@@ -1,6 +1,6 @@
 {
   "name": "codex-premium-website-skills",
-  "generated_at": "2026-12-05T18:26:05.622493+00:00",
+  "generated_at": "2026-12-05T19:28:37.573690+00:00",
   "source": "skills/",
   "skill_count": 80,
   "skills": [
@@ -80,7 +80,7 @@
       "name": "code-change-undo-revert",
       "description": "Restore requested code changes or checkpoints.",
       "file_count": 2,
-      "bytes": 2541
+      "bytes": 2966
     },
     {
       "name": "color-material-lighting-direction",
@@ -109,14 +109,14 @@
     {
       "name": "creativity",
       "description": "Generate original ideas or escape fixation.",
-      "file_count": 6,
-      "bytes": 20741
+      "file_count": 7,
+      "bytes": 22540
     },
     {
       "name": "critical-thinking",
-      "description": "Evaluate disputed claims, arguments, and consequential tradeoffs. Reconstruct the reasoning, test the strongest alternative, and calibrate confidence to the evidence.",
+      "description": "Judge claims, arguments and decisions through evidence, alternatives and counterevidence. Use when weighing a disputed claim, a vendor or assistant conclusion, or a choice with real trade-offs.",
       "file_count": 6,
-      "bytes": 18698
+      "bytes": 18725
     },
     {
       "name": "cross-browser-qa",
@@ -156,9 +156,9 @@
     },
     {
       "name": "evidence-reconciliation",
-      "description": "Resolve material conflicts between documents, observed state, or instructions. Identify which source controls the decision and verify facts that may have changed.",
+      "description": "Resolve conflicting sources, stale facts and authority ambiguity before relying on them. Use when documents, status files, prior assistants or vendor pages disagree about current state.",
       "file_count": 3,
-      "bytes": 12081
+      "bytes": 12104
     },
     {
       "name": "final-client-handoff",
@@ -302,7 +302,7 @@
       "name": "premium-web-build-gate",
       "description": "Check premium specs before implementation.",
       "file_count": 3,
-      "bytes": 10718
+      "bytes": 10755
     },
     {
       "name": "radix-accessible-primitives",
@@ -386,7 +386,7 @@
       "name": "systematic-debugging",
       "description": "Find and repair unresolved root causes.",
       "file_count": 3,
-      "bytes": 7076
+      "bytes": 6891
     },
     {
       "name": "tailwind-design-tokens",
@@ -446,7 +446,7 @@
       "name": "web-design-direction-system",
       "description": "Resolve shared design intent and guidance.",
       "file_count": 3,
-      "bytes": 12063
+      "bytes": 12445
     },
     {
       "name": "web-design-vocabulary",
@@ -464,7 +464,7 @@
       "name": "web-reference-research",
       "description": "Analyze selected sources: Viktor or MotionSites.",
       "file_count": 6,
-      "bytes": 16806
+      "bytes": 17646
     },
     {
       "name": "web-style-director",
@@ -474,15 +474,15 @@
     },
     {
       "name": "website-blueprint-first",
-      "description": "Specify missing pages, sections and assets.",
-      "file_count": 3,
-      "bytes": 4497
+      "description": "Plan a website before coding: who it is for and the one thing it must get them to do, the page map and navigation, the page written as an argument (each section a claim with its proof), section order, what lives on the homepage versus deeper pages, assets that truly exist, and what will not be built. Use when a site plan is missing or vague, when starting a new site or a heavy redesign, when a page feels like a template sequence (hero, logos, three features, testimonial, pricing, CTA), or when structuring pages, navigation and content order.",
+      "file_count": 4,
+      "bytes": 7366
     },
     {
       "name": "website-operating-rules",
       "description": "Coordinate cross-phase web execution/evidence.",
       "file_count": 5,
-      "bytes": 15487
+      "bytes": 16525
     }
   ],
   "notes": [

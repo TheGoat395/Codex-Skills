@@ -1,6 +1,6 @@
 ---
 name: critical-thinking
-description: "Evaluate disputed claims, arguments, and consequential tradeoffs. Reconstruct the reasoning, test the strongest alternative, and calibrate confidence to the evidence."
+description: "Judge claims, arguments and decisions through evidence, alternatives and counterevidence. Use when weighing a disputed claim, a vendor or assistant conclusion, or a choice with real trade-offs."
 ---
 
 # Critical Thinking

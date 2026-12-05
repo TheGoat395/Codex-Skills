@@ -71,7 +71,7 @@ For existing projects:
 1. Inspect the rendered UI or existing files before proposing direction.
 2. Preserve working IA, routes, real copy, assets, and brand anchors unless they are the issue.
 3. Identify the material failures, if any: hierarchy, spacing, type, color, states, motion, content, accessibility, or responsiveness.
-4. Change the smallest set of files that fixes the visible problem.
+4. Change the smallest set of files that fixes what is visible, in this order: the frame and spacing (margins, section rhythm, equal things at equal sizes), colour, copy, type, states, stock components, then visuals and motion. Copy comes before type because the headline's length decides its size and place; visuals and motion come last so they fit a screen that already works without them. Finish each step across the whole screen before the next.
 5. Compare before and after behavior, not just code diffs.
 
 ## Image-To-Code Protocol
