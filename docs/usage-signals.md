@@ -18,8 +18,8 @@ This document explains which public actions help future users and reviewers unde
 ## Clone-Based Install
 
 ```bash
-git clone https://github.com/TheGoat395/Codex-Skills.git
-cd Codex-Skills
+git clone https://github.com/TheGoat395/Agent-Skills.git
+cd Agent-Skills
 python3 scripts/install_skills.py --dry-run
 python3 scripts/install_skills.py
 ```
@@ -29,7 +29,7 @@ python3 scripts/install_skills.py
 Download the latest release archive:
 
 ```text
-https://github.com/TheGoat395/Codex-Skills/releases/latest
+https://github.com/TheGoat395/Agent-Skills/releases/latest
 ```
 
 Extract it, then run:
@@ -51,7 +51,7 @@ Use the Showcase issue template when a workflow produces a useful result. Includ
 
 ## Benchmark Submission
 
-For stronger evidence, submit a benchmark using `examples/benchmarks/measured-premium-website-template/`.
+For stronger evidence, add a task to the benchmark in [`bench/`](../bench/README.md): a fixture, a prompt, a hidden grader and a reference solution that scores 100%.
 
 Useful benchmark submissions include:
 

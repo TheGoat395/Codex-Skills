@@ -1,6 +1,6 @@
 {
-  "name": "codex-premium-website-skills",
-  "generated_at": "2026-12-05T19:43:05.126409+00:00",
+  "name": "agent-skills",
+  "generated_at": "2026-12-05T21:01:01.648835+00:00",
   "source": "skills/",
   "skill_count": 80,
   "skills": [
@@ -296,7 +296,7 @@
       "name": "premium-visual-reference-library",
       "description": "Find references, Viktor Oddy and MotionSites.",
       "file_count": 12,
-      "bytes": 337543
+      "bytes": 337569
     },
     {
       "name": "premium-web-build-gate",

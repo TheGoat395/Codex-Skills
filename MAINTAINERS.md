@@ -1,6 +1,6 @@
 # Maintainers
 
-Codex-Skills is an independent, open-source library maintained by TheGoat395 and contributors.
+Agent-Skills is an independent, open-source library maintained by TheGoat395 and contributors.
 
 ## Project Stewardship
 

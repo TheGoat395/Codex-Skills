@@ -8,3 +8,5 @@ __pycache__/
 !.env.example
 *.pem
 *.key
+bench/node_modules/
+bench/results/*/raw/

@@ -31,7 +31,7 @@ def skill_info(path: Path) -> dict[str, object]:
 
 def build_manifest(skills: list[dict[str, object]]) -> dict[str, object]:
     return {
-        "name": "codex-premium-website-skills",
+        "name": "agent-skills",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source": "skills/",
         "skill_count": len(skills),

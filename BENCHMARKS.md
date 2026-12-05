@@ -1,70 +1,25 @@
 # Benchmarks
 
-Benchmarks keep the project grounded in observable workflow quality. The goal is to compare real outputs, not to rely on skill count as a proxy for usefulness.
+The question is not how many skills the library has. It is whether installing them changes what an agent ships. The benchmark answers that with the same agent, prompt, model and starting files, with and without the skills, graded by checks the agent never sees.
 
-## Evidence Types
+- **Results:** [thegoat395.github.io/Agent-Skills](https://thegoat395.github.io/Agent-Skills/), with every check from every run.
+- **Harness, tasks and graders:** [`bench/`](bench/README.md).
+- **Raw scores:** `bench/results/<date>/` (`summary.json`, `validation.json`, and a `score.json` plus the agent's output for each run).
 
-This repository uses two evidence types:
+## Rules every run follows
 
-| Type | Purpose | Contents |
-|---|---|---|
-| Workflow impact estimate | Sets expectations for where the skills should help. | Skill coverage, expected failure modes, category-level improvement estimates. |
-| Measured benchmark | Compares actual baseline and skill-assisted outputs. | Prompt, context, outputs, screenshots or recordings, verification notes, and comparison scores. |
+1. **Same everything except the skills.** Model, reasoning effort, sandbox, prompt and fixture are identical. Each run starts in a fresh agent home with no personal instructions, memory or MCP servers.
+2. **Discovery, not hand-feeding.** The skills condition installs the public core with `scripts/install_skills.py`. Prompts never mention skills; the agent decides what to open, and the runner records which `SKILL.md` files it read.
+3. **Hidden, automatic grading.** Graders live outside the agent's folder and use Playwright, axe-core and Node tests. No score depends on human judgement.
+4. **Graders are tested in both directions.** Each task's untouched fixture must score low and its reference solution must score 100%, and an empty folder scores zero.
+5. **Publish everything.** Scores, per-check results, the agent's output and screenshots are committed. Failures stay in.
 
-## Measured Benchmark Format
+## What the graders do not measure
 
-Each measured benchmark should include:
+Visual taste. The site shows every pricing page the agent built so readers can judge that themselves, but no score depends on it.
 
-- prompt and repo/task context
-- selected collection or skills
-- baseline run without this skill pack
-- skill-assisted run with the same task
-- screenshots or screen recordings when frontend output is involved
-- build, lint, test, accessibility, or browser QA output
-- notes on failures, regressions, and where human judgment still mattered
+## Adding evidence
 
-## Evaluation Areas
+A new task needs a `PROMPT.md`, a `fixture/`, a `reference/` that passes every check, and a grader in `bench/graders/` that prints JSON checks. A new runner (Claude Code, Gemini CLI, Grok Build) only needs to replace the command in `bench/run.py`. Pull requests with both are welcome.
 
-- non-generic website composition
-- responsive layout quality
-- accessibility and keyboard behavior
-- visual hierarchy and typography
-- interaction and motion quality
-- browser console/network cleanliness
-- build and deployment readiness
-- quality of handoff summary
-
-## Scoring Rubric
-
-Use a 1-5 score for each category:
-
-| Score | Meaning |
-|---|---|
-| 1 | Poor: generic, broken, missing, or risky. |
-| 2 | Weak: partially present but needs major manual repair. |
-| 3 | Acceptable: usable but still noticeably average or incomplete. |
-| 4 | Strong: polished, coherent, and mostly ready after review. |
-| 5 | Excellent: professional, distinctive, accessible, responsive, and handoff-ready. |
-
-Recommended categories:
-
-| Category | What to judge |
-|---|---|
-| Visual direction | Brand fit, originality, composition, material/light quality. |
-| Content quality | Specificity, clarity, information architecture, CTA quality, removal of filler. |
-| Frontend implementation | Semantic structure, component organization, responsive behavior, maintainability. |
-| Motion and interaction | Purposeful motion, hover/focus states, reduced-motion thinking, absence of jank. |
-| Accessibility | Keyboard behavior, focus visibility, headings, labels, contrast, reduced-motion support. |
-| QA and handoff | Browser inspection, console/network checks, commands run, known limitations, delivery notes. |
-
-## Current Evidence
-
-The repo includes:
-
-- a proof-of-output showcase under `examples/premium-website-showcase/`
-- a workflow impact estimate under `examples/benchmarks/`
-- two measured runs plus a reusable protocol under `examples/benchmarks/measured-premium-website-template/`
-- saved baseline and skill-assisted outputs, explicit limitations, desktop/mobile screenshots, and raw Chromium QA results
-- benchmark scoring criteria for future measured runs and outside submissions
-
-The next evidence upgrade is an independently submitted showcase, benchmark, or focused improvement pull request.
+Earlier single-run comparisons from July 2026 were retired in December 2026 in favour of this harness; they remain in the git history.

@@ -29,7 +29,7 @@ In the target project, use `/skills reload` to discover new folders and `/skills
 From a target project:
 
 ```bash
-cp path/to/Codex-Skills/adapters/gemini-cli/GEMINI.md ./GEMINI.md
+cp path/to/Agent-Skills/adapters/gemini-cli/GEMINI.md ./GEMINI.md
 ```
 
 If the project already has a `GEMINI.md`, merge the adapter content into the existing file instead of overwriting it.

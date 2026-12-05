@@ -7,8 +7,8 @@ Install a public skill collection and give your agent a practical first task.
 Clone the repository:
 
 ```bash
-git clone https://github.com/TheGoat395/Codex-Skills.git
-cd Codex-Skills
+git clone https://github.com/TheGoat395/Agent-Skills.git
+cd Agent-Skills
 ```
 
 Preview the default install:

@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping improve Codex-Skills. Tell us which agent and skill you used and what you expected to happen.
+        Thanks for helping improve Agent-Skills. Tell us which agent and skill you used and what you expected to happen.
   - type: textarea
     id: problem
     attributes:

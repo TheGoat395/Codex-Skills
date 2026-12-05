@@ -5,8 +5,8 @@
 Choose a skill collection and the destination your agent supports. Clone the repository and inspect the installer before running it:
 
 ```bash
-git clone https://github.com/TheGoat395/Codex-Skills.git
-cd Codex-Skills
+git clone https://github.com/TheGoat395/Agent-Skills.git
+cd Agent-Skills
 python3 scripts/install_skills.py --list-collections
 ```
 
@@ -52,7 +52,7 @@ See [COMPATIBILITY.md](COMPATIBILITY.md) for support levels and portability boun
 If you prefer not to clone the repository, download the latest packaged archive from:
 
 ```text
-https://github.com/TheGoat395/Codex-Skills/releases/latest
+https://github.com/TheGoat395/Agent-Skills/releases/latest
 ```
 
 Extract the archive, open a terminal in the extracted folder, then run the same dry-run and install commands:
@@ -62,32 +62,12 @@ python3 scripts/install_skills.py --dry-run
 python3 scripts/install_skills.py
 ```
 
-## Preview the showcase demos
+## Check the benchmark yourself
 
-Open the gallery directly in a browser:
-
-```text
-examples/premium-website-showcase/gallery/index.html
-```
-
-Or open a demo directly, for example:
-
-```text
-examples/premium-website-showcase/demos/michael-smith-portfolio/preview.html
-```
-
-No build step is required for the checked-in preview files.
-
-See `DEMOS.md` and `examples/premium-website-showcase/README.md` for the complete proof-of-output gallery.
-
-## Create local ZIPs of every demo
+The [`bench/`](bench/) folder runs the same three tasks with and without the skills and grades them with hidden checks. Results are published at the [project site](https://thegoat395.github.io/Agent-Skills/).
 
 ```bash
-python3 examples/premium-website-showcase/scripts/package_demos.py
-```
-
-ZIP files are written to:
-
-```text
-examples/premium-website-showcase/demo-zips/
+cd bench && npm install
+python3 run.py --out results/mine --trials 3
+python3 grade.py results/mine
 ```

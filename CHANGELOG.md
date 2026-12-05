@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased (December 2026)
+
+- Renamed the project from Codex-Skills to Agent-Skills to reflect that the same skill folders work in Codex, Claude Code, Grok Build, Gemini CLI, Cursor and other compatible agents. GitHub redirects the old URLs.
+- Added `bench/`: three tasks (checkout repair, pricing page build, invoice debugging), hidden Playwright, axe-core and Node graders, reference solutions that validate the graders, an isolated runner, and a scorer.
+- Added the benchmark site in `site/`, deployed with GitHub Pages.
+- Retired the July 2026 single-run comparisons, the workflow estimate, the cinematic benchmark and the nine-demo showcase; they remain in git history.
+- Moved release maintenance documents to `docs/maintainers/`, and folded the evidence summary into `BENCHMARKS.md`.
+- Added Grok Build to the compatibility matrix.
+
 ## Unreleased — skill portability and workflow guidance
 
 - Refresh setup guidance for Claude Code, Cursor, and Gemini CLI.

@@ -29,4 +29,4 @@ The other 58 candidates were screened for public relevance and overlap. Of these
 
 ## Release evidence
 
-The [skill inventory](../SKILL_INVENTORY.md) lists the 80 published entries. The [skill quality standard](../SKILL_QUALITY_STANDARD.md) governs scope, verifiability, and public-safe packaging. Source mapping and package checks establish lineage and installability. The [benchmark evidence](../EVIDENCE.md) describes what was measured about agent outcomes.
+The [skill inventory](../SKILL_INVENTORY.md) lists the 80 published entries. The [skill quality standard](../SKILL_QUALITY_STANDARD.md) governs scope, verifiability, and public-safe packaging. Source mapping and package checks establish lineage and installability. The [benchmark](../BENCHMARKS.md) describes what was measured about agent outcomes.

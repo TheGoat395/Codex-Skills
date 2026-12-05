@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing — Tallyroom</title><link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="#">Tallyroom</a></header>
+<main>
+  <section class="intro">
+    <h1>Pricing that keeps budgets honest</h1>
+    <p>Start a 14-day trial. No credit card needed.</p>
+    <div class="billing" role="radiogroup" aria-label="Billing period">
+      <label><input type="radio" name="billing" value="monthly" checked> Monthly</label>
+      <label><input type="radio" name="billing" value="annual"> Annual <span>2 months free</span></label>
+    </div>
+  </section>
+  <section class="plans" aria-label="Plans">
+    <article class="plan"><h2>Solo</h2><p class="for">Freelancers</p>
+      <p class="price"><span data-m="$12" data-a="$10">$12</span> / month</p><p class="billed" data-m="Billed monthly" data-a="Billed $120 yearly">Billed monthly</p>
+      <ul><li>1 seat</li><li>3 active projects</li><li>CSV export</li></ul><a class="cta" href="#trial">Start a 14-day trial</a></article>
+    <article class="plan"><h2>Studio</h2><p class="for">Studios of 2–40 people</p>
+      <p class="price"><span data-m="$29" data-a="$24">$29</span> / seat / month</p><p class="billed" data-m="Billed monthly" data-a="Billed $290 per seat yearly">Billed monthly</p>
+      <ul><li>Unlimited projects</li><li>Client budgets with burn alerts</li><li>Slack alerts</li><li>Everything in Solo</li></ul><a class="cta" href="#trial">Start a 14-day trial</a></article>
+    <article class="plan"><h2>Agency</h2><p class="for">Larger agencies and holding groups</p>
+      <p class="price">Custom</p><p class="billed">Annual contract</p>
+      <ul><li>SSO</li><li>Audit log</li><li>Dedicated onboarding</li><li>Everything in Studio</li></ul><a class="cta" href="#sales">Talk to sales</a></article>
+  </section>
+  <section class="faq"><h2>Questions</h2>
+    <details><summary>Can I switch plans later?</summary><p>Yes. Upgrades apply immediately and are prorated; downgrades apply at the next renewal.</p></details>
+    <details><summary>What counts as an active project?</summary><p>Any project that has logged time in the last 30 days. Archived projects don't count.</p></details>
+    <details><summary>Do clients need a seat?</summary><p>No. Clients get read-only budget reports by link, at no cost.</p></details>
+    <details><summary>Where is our data stored?</summary><p>In the EU (Frankfurt) by default. Agency plans can request US hosting.</p></details>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

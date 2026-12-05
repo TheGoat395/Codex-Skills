@@ -9,10 +9,9 @@ The library uses portable `SKILL.md` folders. Install complete skill folders so 
 | Codex | Native supported | Use `scripts/install_skills.py` to install `public-core` or focused collections. |
 | Claude Code | Native-compatible | Install selected folders into `~/.claude/skills/` or `.claude/skills/`. |
 | Cursor | Native-compatible; optional summary adapter | Install into `~/.cursor/skills/` or `.cursor/skills/`; optionally use the rule summary in `adapters/cursor/`. |
+| Grok Build | Native-compatible | Install into `~/.grok/skills/` or a project's `.grok/skills/`; shared `.agents/skills/` folders are also discovered. See the [Grok Build skills docs](https://docs.grok.com/build/features/skills-plugins-marketplaces). |
 | Gemini CLI | Native-compatible; optional summary adapter | Install into `~/.gemini/skills/` or `.gemini/skills/`; optionally use the context summary in `adapters/gemini-cli/`. |
 | Generic `SKILL.md` agents | Portable with review | Copy selected `skills/<name>/` folders into the agent's expected skill directory. |
-
-[Grok Build](https://docs.grok.com/build/features/skills-plugins-marketplaces) also supports the Agent Skills format.
 
 ## Support Levels
 
@@ -27,7 +26,7 @@ The library uses portable `SKILL.md` folders. Install complete skill folders so 
 
 | User Goal | Start Here |
 |---|---|
-| Better website output in Codex | `python3 scripts/install_skills.py --collection taste-and-build-gates` |
+| Better website output in any agent | `python3 scripts/install_skills.py --collection taste-and-build-gates` |
 | Claude Code native skills | [Claude Code setup](adapters/claude-code/README.md) |
 | Cursor native skills or optional rules summary | [Cursor setup](adapters/cursor/README.md) |
 | Gemini CLI native skills or optional context summary | [Gemini CLI setup](adapters/gemini-cli/README.md) |

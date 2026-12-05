@@ -1,6 +1,6 @@
 # Documentation
 
-Install, evaluate, and maintain the Codex-Skills library in the agent environment you use.
+Install, evaluate, and maintain the Agent-Skills library in the agent environment you use.
 
 ## Guides
 

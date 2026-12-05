@@ -54,7 +54,7 @@ Generated from `skills/*/SKILL.md`.
 | `non-generic-web-copy` | Replace vague marketing with credible specifics. | 3 | 3629 |
 | `performance-audit-websites` | Diagnose measured runtime and Core Web Vitals. | 4 | 9207 |
 | `performance-budget-lab` | Set performance budgets before implementation. | 2 | 2227 |
-| `premium-visual-reference-library` | Find references, Viktor Oddy and MotionSites. | 12 | 337543 |
+| `premium-visual-reference-library` | Find references, Viktor Oddy and MotionSites. | 12 | 337569 |
 | `premium-web-build-gate` | Check premium specs before implementation. | 3 | 10755 |
 | `radix-accessible-primitives` | Repair Radix parts, portals and focus mechanics. | 3 | 4885 |
 | `react-accessible-components` | Implement semantic names, keyboard and focus. | 3 | 4455 |

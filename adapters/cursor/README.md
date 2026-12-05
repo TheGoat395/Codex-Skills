@@ -32,7 +32,7 @@ From a target project:
 
 ```bash
 mkdir -p .cursor/rules
-cp path/to/Codex-Skills/adapters/cursor/codex-premium-website-skills.mdc .cursor/rules/
+cp path/to/Agent-Skills/adapters/cursor/agent-skills.mdc .cursor/rules/
 ```
 
 Then open the project in Cursor and use the rule while working on frontend, website, motion, QA, agent reasoning, or handoff tasks.

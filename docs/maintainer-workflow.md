@@ -1,6 +1,6 @@
 # Maintainer Workflow
 
-Codex-Skills is an independent, community-maintained library for compatible agents.
+Agent-Skills is an independent, community-maintained library for compatible agents.
 
 The maintainer workflow is designed to keep the public skill library inspectable, installable, and easy to evaluate.
 
