@@ -3,15 +3,15 @@
 [![Validate Skills](https://github.com/TheGoat395/Codex-Skills/actions/workflows/validate.yml/badge.svg)](https://github.com/TheGoat395/Codex-Skills/actions/workflows/validate.yml)
 [![Latest Release](https://img.shields.io/github/v/release/TheGoat395/Codex-Skills?label=release)](https://github.com/TheGoat395/Codex-Skills/releases/latest)
 
-An unofficial, open-source, Codex-first Agent Skills library for premium frontend, website, design-engineering, and reliable agent workflows.
+A carefully crafted, open-source library of portable Agent Skills for design, frontend engineering, accessibility, and QA. Each skill turns expert guidance into practical steps, with the references and checks you need to put it to work.
 
-This repository is prepared around a curated `public-core` collection of 80 skills: design direction, frontend implementation, motion, accessibility, QA, content polish, maintainer safety, and agent-quality workflows.
+Start with the collection that fits your project, or explore the full public library of 80 skills covering design direction, motion, copy, implementation, testing, and handoff.
 
 ![Codex Skills modular capabilities visualized](assets/codex_skills_modular_capabilities_visualized.png)
 
 ## Works With
 
-Built for Codex first. The same `SKILL.md` folders work with compatible agents including Claude Code, Cursor, and Gemini CLI. Optional Cursor and Gemini adapters provide compact summaries.
+The library uses the open Agent Skills format. Choose your agent below or use the skill directory supported by your `SKILL.md`-compatible host.
 
 | Tool | Support Level | Path |
 |---|---|---|
@@ -20,7 +20,7 @@ Built for Codex first. The same `SKILL.md` folders work with compatible agents i
 | Cursor | Native-compatible `SKILL.md` folders; optional rules summary | `adapters/cursor/` |
 | Gemini CLI | Native-compatible `SKILL.md` folders; optional context summary | `adapters/gemini-cli/` |
 
-See [COMPATIBILITY.md](COMPATIBILITY.md) for install paths, current platform documentation, and tool/path dependencies. Native format support is not a claim of identical behavior across agents.
+Installation paths, tool requirements, and runtime behavior vary by host. See [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ## Quick Start
 
@@ -78,9 +78,7 @@ For stronger evidence, submit a measured benchmark using `examples/benchmarks/me
 
 ## What This Is
 
-- A domain-specific Codex skill pack for modern website and app work.
-- A Codex-first library of portable Agent Skills.
-- A curated public core, not a loose dump of every local skill.
+- A curated collection of workflows for modern website and app work.
 - A practical toolkit for React, Next.js, Tailwind, GSAP/Motion, QA, copy, accessibility, source research, visual polish, and evidence-led agent work.
 - A repo designed to be inspected, installed selectively, benchmarked, and improved in public.
 
@@ -182,10 +180,6 @@ The goal is not to claim that more skills automatically make better output. The 
 
 Use `BENCHMARKS.md`, `examples/README.md`, and `examples/benchmarks/measured-premium-website-template/` as the reporting protocol. Atlas is the first source-checked comparison; Signal / Matter adds rendered desktop/mobile evidence and automated Chromium QA. Future runs should preserve the same controls and disclose operator corrections and browser limitations.
 
-## Open Source Positioning
+## How We Maintain the Library
 
-This project is best described as:
-
-> An open-source Codex skill library for premium frontend, website, design-engineering, and evidence-led agent workflows.
-
-The strongest public contribution is not the size of the library. It is the curation: an installable public core, focused groups, quality standards, safety policy, benchmarks, examples, and real maintenance practices for people building with Codex.
+We review skills for clear scope, practical guidance, and checks developers can reproduce. Reports about unclear instructions, compatibility issues, and real project results help us improve the library. See the [skill quality standard](SKILL_QUALITY_STANDARD.md) and [contribution guide](CONTRIBUTING.md).

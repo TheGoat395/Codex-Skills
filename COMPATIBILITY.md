@@ -1,6 +1,6 @@
 # Compatibility
 
-Codex Premium Website Skills is built for Codex first and organized around portable `SKILL.md` folders. Install the complete selected folders, including their references, scripts, and assets. Optional Cursor rules and Gemini context adapters summarize the standards without installing the full skills.
+The library uses portable `SKILL.md` folders. Install complete skill folders so your agent can access their instructions, references, scripts, and assets. Optional Cursor rules and Gemini context adapters provide compact summaries.
 
 ## Support Matrix
 
