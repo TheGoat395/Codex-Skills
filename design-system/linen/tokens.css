@@ -1,0 +1,142 @@
+/* LINEN lane system v2 (Dec 4 2026; v1.1 Oct 12 2026). Warm editorial, for client sites OUTSIDE tech, SaaS and agency work:
+   care (dental, clinical, veterinary), hospitality, education and childcare, trades, local professional services.
+   Tech, SaaS and agency work stays on Paper, Ink, Gallery or Atmosphere.
+   Measured basis (saaspo round 3, Oct 9 2026):
+   - lassie.ai: ground #F9F8F5, ink #120C08, ABC Marist 350 with an italic second line, DM Sans 17px, a documentary photograph.
+   - heidihealth.com: ground #FCFAF8, burgundy ink #28030F, Exposure serif 400, full-bleed portrait, yellow CTA.
+   - joyfulhealth.io: ground #F4F0E4, olive ink #363007, Cooper Light, yellow #FBC320.
+   - table22.com: ground #FAFAF0, forest #00372E. daydream.dental: forest #17332D. owner.com: warm sections, radius 10 to 16.
+   What they share: warm paper, a dark ink tinted toward the client's world, a light serif display, real photography, almost no shadow.
+   Use with ../core/components.css (v1.3 or later, which reads --font-display and --radius-btn).
+   CLIENT SLOTS:
+   - --ink: tint it from the client's world. Measured examples on this ground: forest #18261F (14.2:1), burgundy #2B0A14 (16.4:1), walnut #2A1D12 (14.8:1).
+   - --font-display: one serif per client; rotate (Newsreader, Source Serif 4, Literata; licensed: Tiempos, ABC Marist, Exposure). Not Fraunces or Instrument Serif by reflex.
+   - --accent*: one highlight colour taken from the client's photographs. Primary actions stay ink.
+   - the photography: ONE look per client (real rooms, real people at work, natural light). No stock.
+   v2 (Dec 4 2026): three token layers, Kargul Studio's method.
+     1. Foundations: every raw colour, named once by hue family and CIE L* x 10 (--neutral-944 is #EFEFEF).
+     2. Purpose tokens: the names components bind to (--bg, --ink, --accent, --text-*, --radius-*). Same names and values as v1.
+     3. Components: ../core/components.css binds to purpose tokens only.
+   Client colours: add them as foundations (measure the L*, name the family) and point the purpose tokens at them.
+   Never write a hex in Layer 2 or in a component. v2 changes no rendered value (verified Dec 4 2026: 20 screenshots and
+   every element's computed style, light and dark, 1440 and 390). */
+
+:root {
+  /* ══ Layer 1 · Foundations: every raw colour, named once (hue family + CIE L* x 10; -aNN = alpha %). Only this file uses them. ══ */
+  --neutral-1000:     #fff;
+  --neutral-994:      #FFFDF9;
+  --neutral-959:      #F6F3EC;
+  --neutral-935:      #F1ECE2;
+  --neutral-918:      #ECE7DC;
+  --neutral-713:      #B4AEA2;
+  --neutral-573:      #868B84;
+  --neutral-507:      #7E786D;
+  --neutral-407:      #5A625C;
+  --neutral-110:      #201D19;
+  --neutral-64:       #161411;
+  --neutral-37:       #0F0D0B;
+  --neutral-935-a6:   rgba(241,236,226,.06);
+  --neutral-935-a10:  rgba(241,236,226,.10);
+  --neutral-935-a18:  rgba(241,236,226,.18);
+  --neutral-108-a40:  rgba(29, 29, 31, .4);
+  --neutral-49-a0:    rgba(20,16,12,0);
+  --neutral-49-a60:   rgba(20,16,12,.6);
+  --black-a20:        rgba(0,0,0,.2);
+  --black-a60:        rgba(0, 0, 0, .6);
+  --black-a80:        rgba(0,0,0,.8);
+  --red-682:          #F08A7E;
+  --red-415:          #B2352B;
+  --orange-121-a6:    rgba(42,29,18,.06);
+  --orange-121-a22:   rgba(42,29,18,.22);
+  --amber-833:        #F2CB6B;
+  --amber-793:        #EDBE4E;
+  --amber-751:        #E3B15A;
+  --amber-744:        #E6AE2C;
+  --amber-433:        #8F5B0C;
+  --amber-406:        #855600;
+  --amber-793-a16:    rgba(237,190,78,.16);
+  --amber-744-a18:    rgba(230,174,44,.18);
+  --green-751:        #6FCB98;
+  --green-401:        #2B6A48;
+  --green-137:        #18261F;
+  --green-137-a10:    rgba(24,38,31,.10);
+  --green-137-a18:    rgba(24,38,31,.18);
+}
+
+/* ══ Layer 2 · Purpose tokens ══ */
+:root {
+  --font-display: "Newsreader", "Source Serif 4", Georgia, serif;
+  --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;   /* v1.1 (Oct 12): was DM Sans. Marcel Kargul, Oct 10 2026: "After using 100s of different fonts, nothing beats Inter and Geist." */
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --weight-light: 300; --weight-regular: 400; --weight-medium: 500; --weight-display: 380;   /* light serif; never bold display in this lane */
+  --text-display: clamp(2.75rem, 1.5rem + 5.2vw, 5.25rem);
+  --text-h1: clamp(2.25rem, 1.5rem + 3.2vw, 3.875rem);
+  --text-h2: clamp(1.75rem, 1.3rem + 1.9vw, 2.75rem);
+  --text-h3: clamp(1.1875rem, 1.1rem + .4vw, 1.375rem);
+  --text-lead: clamp(1.125rem, 1.05rem + .35vw, 1.3125rem);
+  --text-body: 1.0625rem; --text-small: .9375rem; --text-micro: .8125rem;   /* 17px reading size: these audiences are not all young */
+  --leading-display: 1.04; --leading-heading: 1.12; --leading-body: 1.6;
+  --tracking-display: -0.02em; --tracking-heading: -0.015em; --tracking-body: 0em; --tracking-micro: .01em;
+  --measure: 60ch;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px; --space-10: 128px;
+  --section-y: clamp(72px, 3rem + 5.5vw, 128px);
+  --section-y-showcase: clamp(96px, 2rem + 9vw, 200px); /* Showcase mode: 120-200px on desktop */ --gutter: clamp(16px, .5rem + 3vw, 40px);
+  --rhythm-minor: 24px;
+  --container: 1160px; --container-wide: 1320px;
+
+  /* Shape: soft, not pill. Photographs are not matted. */
+  --radius-frame: 16px; --radius-card: 12px; --radius-input: 10px; --radius-btn: 10px; --radius-pill: 999px; --frame-border: 0px;
+
+  --ease-out: cubic-bezier(.23,1,.32,1); --ease-in-out: cubic-bezier(.77,0,.175,1); --ease-drawer: cubic-bezier(.32,.72,0,1);
+  --dur-press: 120ms; --dur-fast: 180ms; --dur-base: 240ms; --dur-slow: 600ms; --press-scale: .98;
+
+  /* Colour: warm paper, tinted ink, one highlight */
+  --bg: var(--neutral-959); --bg-raised: var(--neutral-994); --bg-sunken: var(--neutral-918);
+  --ink: var(--green-137); --ink-2: var(--neutral-407); --ink-3: var(--neutral-573);        /* ink 14.2:1, ink-2 5.7:1 on bg; ink-3 3.1:1, placeholders only */
+  --line: var(--green-137-a10); --line-strong: var(--green-137-a18);
+  --on-ink: var(--neutral-994);                                          /* 15.5:1 on ink */
+  --accent: var(--amber-744);          /* CLIENT SLOT: a fill behind ink text (7.8:1), never text on paper */
+  --accent-strong: var(--amber-406);   /* CLIENT SLOT: the accent as text, 5.7:1 on bg */
+  --accent-soft: var(--amber-744-a18);
+  --focus: var(--ink);
+  --success: var(--green-401); --warning: var(--amber-433); --danger: var(--red-415);  /* 5.8, 5.2 and 5.5:1 on bg */
+  --scrim: linear-gradient(180deg, var(--neutral-49-a0) 40%, var(--neutral-49-a60) 100%);
+  --on-image: var(--neutral-994);
+  --shadow-float: 0 1px 2px var(--orange-121-a6), 0 10px 28px -14px var(--orange-121-a22);
+  color-scheme: light;
+
+  /* Component sizes (Dec 4 2026, v2): the literals core/components.css used, now named. Same in every lane; a lane may tune them. */
+  --text-ui-lg: 16px; --text-ui: 15px; --text-ui-sm: 14px; --text-ui-xs: 13px; --text-ui-2xs: 12px;   /* large button; buttons, inputs, checks; labels, nav, tables, menus; help, errors, table heads, dense controls; tooltips */
+  --radius-popover: 12px; --radius-sm: 8px; --radius-dense: 10px; --radius-tag: 6px; --radius-check: 5px;   /* toasts and menus; menu items, skeletons, tooltips, dense inputs; dense buttons; dense chips and focus rings; checkboxes */
+  --on-danger: var(--neutral-1000);
+  --backdrop: var(--neutral-108-a40);
+  --shadow-knob: 0 1px 2px var(--black-a20);
+}
+:root[data-theme="dark"] {
+  --bg: var(--neutral-64); --bg-raised: var(--neutral-110); --bg-sunken: var(--neutral-37);
+  --ink: var(--neutral-935); --ink-2: var(--neutral-713); --ink-3: var(--neutral-507);        /* ink 15.6:1, ink-2 8.3:1 on bg */
+  --line: var(--neutral-935-a10); --line-strong: var(--neutral-935-a18); --on-ink: var(--neutral-64);
+  --accent: var(--amber-793); --accent-strong: var(--amber-833); --accent-soft: var(--amber-793-a16);
+  --success: var(--green-751); --warning: var(--amber-751); --danger: var(--red-682);
+  --shadow-float: 0 0 0 1px var(--neutral-935-a6), 0 16px 40px -16px var(--black-a80);
+  color-scheme: dark;
+  --backdrop: var(--black-a60);   /* dialog backdrop in the dark theme (components v1.5 behaviour, kept) */
+}
+/* Lane rules that differ from the tech lanes (scoped to this lane only):
+   - Two families are the point here: serif for display, H1, H2 and statements; sans for everything else.
+   - ONE italic phrase is allowed, in the hero headline only, and it must be the turn of the sentence (a whole phrase, not a decorated word).
+   - Headings are never bold. */
+:root .ds-display, :root .ds-h1, :root .ds-h2 { font-optical-sizing: auto; }
+:root .ds-h1 { letter-spacing: var(--tracking-display); }
+
+/* Helpers specific to this lane */
+.ds-italic { font-style: italic; }
+.ds-photo { margin: 0; display: grid; gap: 10px; }
+.ds-photo > img, .ds-photo > video, .ds-photo__media { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-frame); background: var(--bg-sunken); }
+.ds-photo figcaption { font-size: var(--text-small); color: var(--ink-2); }           /* captions sit under the photograph, never on it */
+:root .ds-statement { font-family: var(--font-display); font-size: var(--text-h2); font-weight: var(--weight-display); line-height: 1.2; letter-spacing: var(--tracking-heading); max-width: 22em; text-wrap: balance; margin: 0; }
+.ds-today { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; font-size: var(--text-small); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ds-today b { color: var(--ink); font-weight: var(--weight-medium); }
+.ds-today a { color: var(--ink); text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { :root { --dur-press: 0ms; --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --press-scale: 1; } }

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" class="ds-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Preview five portable design foundations and the shared Codex-Skills component layer.">
+  <title>Design System · Codex-Skills</title>
+  <link id="foundation-tokens" rel="stylesheet" href="paper/tokens.css">
+  <link rel="stylesheet" href="core/components.css">
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <a class="skip-link ds-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="ds-container site-header__inner">
+      <span class="wordmark">Codex-Skills</span>
+      <nav aria-label="Preview sections" class="section-nav">
+        <a class="ds-link" href="#foundations">Foundations</a>
+        <a class="ds-link" href="#components">Components</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="ds-container" tabindex="-1">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title" class="ds-display">Portable design system</h1>
+        <p class="ds-lead">Explore five foundations and see how a shared component layer responds to each one.</p>
+      </div>
+      <div class="preview-controls ds-card ds-card--bordered" aria-label="Preview settings">
+        <div class="ds-field">
+          <label for="foundation">Foundation</label>
+          <select class="ds-select" id="foundation">
+            <option value="paper">Paper</option>
+            <option value="ink">Ink</option>
+            <option value="gallery">Gallery</option>
+            <option value="linen">Linen</option>
+            <option value="atmosphere">Atmosphere</option>
+          </select>
+        </div>
+        <div class="ds-field">
+          <label for="appearance">Appearance</label>
+          <select class="ds-select" id="appearance">
+            <option value="">Foundation default</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+        <p id="theme-description" class="ds-small" aria-live="polite">Paper uses a light, product-led foundation for studio and SaaS work.</p>
+      </div>
+    </section>
+
+    <section id="foundations" class="preview-section" aria-labelledby="foundations-title">
+      <div class="section-heading">
+        <h2 id="foundations-title" class="ds-h2">Foundations</h2>
+        <p class="ds-small">Purpose tokens give each color a job.</p>
+      </div>
+      <dl class="swatches">
+        <div class="swatch ds-card ds-card--bordered">
+          <dt>Canvas</dt>
+          <dd class="swatch__sample" data-swatch="canvas"></dd>
+          <dd><code>--bg</code></dd>
+        </div>
+        <div class="swatch ds-card ds-card--bordered">
+          <dt>Surface</dt>
+          <dd class="swatch__sample" data-swatch="surface"></dd>
+          <dd><code>--bg-raised</code></dd>
+        </div>
+        <div class="swatch ds-card ds-card--bordered">
+          <dt>Ink</dt>
+          <dd class="swatch__sample" data-swatch="ink"></dd>
+          <dd><code>--ink</code></dd>
+        </div>
+        <div class="swatch ds-card ds-card--bordered">
+          <dt>Accent</dt>
+          <dd class="swatch__sample" data-swatch="accent"></dd>
+          <dd><code>--accent</code></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section id="components" class="preview-section" aria-labelledby="components-title">
+      <div class="section-heading">
+        <h2 id="components-title" class="ds-h2">Components</h2>
+        <p class="ds-small">Try the form and dialog. Changes are local to this preview.</p>
+      </div>
+      <div class="component-grid">
+        <form id="workspace-form" class="ds-card ds-card--bordered component-panel" aria-labelledby="workspace-title">
+          <h3 id="workspace-title" class="ds-h3">Workspace settings</h3>
+          <p class="ds-small">Set the name that appears on project reports.</p>
+          <div class="ds-field">
+            <label for="workspace-name">Workspace name</label>
+            <input class="ds-input" id="workspace-name" name="workspace-name" type="text" value="Studio workspace" required aria-describedby="workspace-help">
+            <p id="workspace-help" class="ds-help">You can change it again at any time.</p>
+          </div>
+          <div class="ds-card__footer preview-actions">
+            <button class="ds-btn ds-btn--primary" type="submit">Save name</button>
+            <button class="ds-btn ds-btn--secondary" id="open-dialog" type="button">Preview dialog</button>
+          </div>
+          <p id="save-status" class="ds-alert" data-tone="success" role="status" hidden></p>
+        </form>
+        <section class="ds-card ds-card--bordered component-panel" aria-labelledby="checks-title">
+          <h3 id="checks-title" class="ds-h3">Review checklist</h3>
+          <p class="ds-small">A sample handoff with clear status and visible evidence.</p>
+          <div class="ds-table-wrap">
+            <table class="ds-table">
+              <caption>Example page review status</caption>
+              <thead><tr><th scope="col">Check</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Mobile layout</th><td><span class="ds-chip" data-status="success">Passed</span></td></tr>
+                <tr><th scope="row">Keyboard access</th><td><span class="ds-chip" data-status="success">Passed</span></td></tr>
+                <tr><th scope="row">Copy review</th><td><span class="ds-chip" data-status="warning">Pending</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ds-accordion">
+            <details>
+              <summary>What counts as review evidence?</summary>
+              <p class="ds-small">Record the route, viewport, state, and check you ran so another reviewer can reproduce it.</p>
+            </details>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <dialog id="example-dialog" class="ds-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-copy">
+      <h2 id="dialog-title" class="ds-h3">Preview a confirmation</h2>
+      <p id="dialog-copy" class="ds-small">A native dialog keeps the decision and its actions together.</p>
+      <form method="dialog" class="ds-dialog__actions">
+        <button class="ds-btn ds-btn--secondary" value="close">Close</button>
+      </form>
+    </dialog>
+  </main>
+  <footer class="ds-container site-footer">
+    <a class="ds-link" href="README.md">Read the design system guide</a>
+  </footer>
+</body>
+</html>

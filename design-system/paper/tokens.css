@@ -1,0 +1,105 @@
+/* PAPER lane system v2 (Dec 4 2026; v1 Oct 9 2026). Light, product-led, studio-grade.
+   Measured basis: Kargul Studio (#EFEFEF / #232323 / Geist), Attio (Inter Display 64/600, ink CTA),
+   AlignUI (Inter 80/550, #F7F7F7), Linear light. Use with ../core/components.css.
+   CLIENT SLOTS (must be set per client, from the client's subject): --font-sans, --accent*, optional --ground tint.
+   v2 (Dec 4 2026): three token layers, Kargul Studio's method.
+     1. Foundations: every raw colour, named once by hue family and CIE L* x 10 (--neutral-944 is #EFEFEF).
+     2. Purpose tokens: the names components bind to (--bg, --ink, --accent, --text-*, --radius-*). Same names and values as v1.
+     3. Components: ../core/components.css binds to purpose tokens only.
+   Client colours: add them as foundations (measure the L*, name the family) and point the purpose tokens at them.
+   Never write a hex in Layer 2 or in a component. v2 changes no rendered value (verified Dec 4 2026: 20 screenshots and
+   every element's computed style, light and dark, 1440 and 390). */
+
+:root {
+  /* ══ Layer 1 · Foundations: every raw colour, named once (hue family + CIE L* x 10; -aNN = alpha %). Only this file uses them. ══ */
+  --neutral-1000:     #FFFFFF;
+  --neutral-944:      #EFEFEF;
+  --neutral-937:      #EDEDED;
+  --neutral-913:      #E6E6E6;
+  --neutral-664:      #A1A1A6;
+  --neutral-590:      #8E8E8E;
+  --neutral-466:      #6E6E74;
+  --neutral-420:      #636363;
+  --neutral-137:      #232323;
+  --neutral-73:       #161618;
+  --neutral-30:       #0B0B0C;
+  --neutral-17:       #060607;
+  --neutral-137-a5:   rgba(35,35,35,.05);
+  --neutral-137-a8:   rgba(35,35,35,.08);
+  --neutral-137-a14:  rgba(35,35,35,.14);
+  --neutral-137-a16:  rgba(35,35,35,.16);
+  --neutral-108-a40:  rgba(29, 29, 31, .4);
+  --white-a6:         rgba(255,255,255,.06);
+  --white-a8:         rgba(255,255,255,.08);
+  --white-a14:        rgba(255,255,255,.14);
+  --black-a20:        rgba(0,0,0,.2);
+  --black-a60:        rgba(0, 0, 0, .6);
+  --black-a80:        rgba(0,0,0,.8);
+  --red-447:          #C2362F;
+  --amber-503:        #A86A12;
+  --green-471:        #1E7F55;
+  --blue-702:         #8FA8FF;
+  --blue-609:         #6C8CFF;
+  --blue-443:         #2F5BEA;
+  --blue-358:         #2448C2;
+  --blue-609-a14:     rgba(108,140,255,.14);
+  --blue-443-a10:     rgba(47,91,234,.10);
+}
+
+/* ══ Layer 2 · Purpose tokens ══ */
+:root {
+  /* Type: set ONE family per client. Defaults are proven neutrals; swap deliberately. */
+  --font-sans: "Geist", "Inter Display", ui-sans-serif, system-ui, sans-serif;  /* alternatives: Inter Display, Söhne, GT America, Saans, Satoshi */
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --weight-light: 300; --weight-regular: 400; --weight-medium: 500; --weight-display: 560;
+  --text-display: clamp(2.75rem, 1.5rem + 5.2vw, 5.25rem);
+  --text-h1: clamp(2.25rem, 1.45rem + 3.4vw, 4rem);
+  --text-h2: clamp(1.75rem, 1.3rem + 1.9vw, 2.75rem);
+  --text-h3: clamp(1.1875rem, 1.1rem + .4vw, 1.375rem);
+  --text-lead: clamp(1.0625rem, 1rem + .3vw, 1.25rem);
+  --text-body: 1rem; --text-small: .875rem; --text-micro: .75rem;
+  --leading-display: 1.02; --leading-heading: 1.1; --leading-body: 1.6;
+  --tracking-display: -0.035em; --tracking-heading: -0.025em; --tracking-body: -0.006em; --tracking-micro: .01em;
+  --measure: 62ch;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px; --space-10: 128px;
+  --section-y: clamp(64px, 3rem + 4.5vw, 112px);
+  --section-y-showcase: clamp(96px, 2rem + 9vw, 200px); /* Showcase mode: 120-200px on desktop */ --gutter: clamp(16px, .5rem + 3vw, 40px);
+  --container: 1200px; --container-wide: 1360px;
+
+  /* Shape: framed showcase pattern */
+  --radius-frame: 20px; --radius-card: 14px; --radius-input: 10px; --radius-pill: 999px; --frame-border: 6px;
+
+  --ease-out: cubic-bezier(.23,1,.32,1); --ease-in-out: cubic-bezier(.77,0,.175,1); --ease-drawer: cubic-bezier(.32,.72,0,1);
+  --dur-press: 120ms; --dur-fast: 160ms; --dur-base: 220ms; --dur-slow: 480ms; --press-scale: .97;
+
+  /* Colour: neutral ground, ink actions, one client accent with tiny surface area */
+  --bg: var(--neutral-944); --bg-raised: var(--neutral-1000); --bg-sunken: var(--neutral-913);
+  --ink: var(--neutral-137); --ink-2: var(--neutral-420); --ink-3: var(--neutral-590);            /* ink 13.7:1, ink-2 4.6:1 on bg (5.3:1 on white) */
+  --line: var(--neutral-137-a8); --line-strong: var(--neutral-137-a14);
+  --on-ink: var(--neutral-1000);
+  --accent: var(--blue-443);          /* CLIENT SLOT: brand colour; logo, focus, one highlight. Keep CTAs ink unless the brand demands otherwise */
+  --accent-strong: var(--blue-358);   /* CLIENT SLOT: accent as text, ≥ 4.5:1 on white */
+  --accent-soft: var(--blue-443-a10);
+  --focus: var(--accent);
+  --success: var(--green-471); --warning: var(--amber-503); --danger: var(--red-447);
+  --shadow-float: 0 1px 2px var(--neutral-137-a5), 0 8px 24px -12px var(--neutral-137-a16);
+  color-scheme: light;
+
+  /* Component sizes (Dec 4 2026, v2): the literals core/components.css used, now named. Same in every lane; a lane may tune them. */
+  --text-ui-lg: 16px; --text-ui: 15px; --text-ui-sm: 14px; --text-ui-xs: 13px; --text-ui-2xs: 12px;   /* large button; buttons, inputs, checks; labels, nav, tables, menus; help, errors, table heads, dense controls; tooltips */
+  --radius-popover: 12px; --radius-sm: 8px; --radius-dense: 10px; --radius-tag: 6px; --radius-check: 5px;   /* toasts and menus; menu items, skeletons, tooltips, dense inputs; dense buttons; dense chips and focus rings; checkboxes */
+  --on-danger: var(--neutral-1000);
+  --backdrop: var(--neutral-108-a40);
+  --shadow-knob: 0 1px 2px var(--black-a20);
+}
+:root[data-theme="dark"] {
+  --bg: var(--neutral-30); --bg-raised: var(--neutral-73); --bg-sunken: var(--neutral-17);
+  --ink: var(--neutral-937); --ink-2: var(--neutral-664); --ink-3: var(--neutral-466);
+  --line: var(--white-a8); --line-strong: var(--white-a14); --on-ink: var(--neutral-30);
+  --accent: var(--blue-609); --accent-strong: var(--blue-702); --accent-soft: var(--blue-609-a14);
+  --shadow-float: 0 0 0 1px var(--white-a6), 0 16px 40px -16px var(--black-a80);
+  color-scheme: dark;
+  --backdrop: var(--black-a60);   /* dialog backdrop in the dark theme (components v1.5 behaviour, kept) */
+}
+@media (prefers-reduced-motion: reduce) { :root { --dur-press: 0ms; --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --press-scale: 1; } }

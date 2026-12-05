@@ -20,6 +20,12 @@ Use this checklist to verify the repository before a public release.
 - Confirm `THIRD_PARTY_NOTICES.md` describes notice expectations and excluded integrations.
 - Confirm `agent-quality-core` contains exactly the ten public reasoning and agent-quality skills.
 
+## Design System Checks
+
+- Open [the preview](design-system/index.html) locally and switch all five foundations and both appearances.
+- Verify desktop and mobile layout, keyboard focus, dialog open and close, and form feedback.
+- Confirm the public token and component assets resolve locally and request no external assets.
+
 ## Showcase Checks
 
 - Confirm `examples/premium-website-showcase/gallery/index.html` opens locally.

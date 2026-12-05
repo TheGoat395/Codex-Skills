@@ -8,6 +8,7 @@
 - Tie page blueprints to visitor questions and available proof, and confirm framework versions before version-sensitive changes.
 - Refresh the README illustration and public guides to reflect the library's portable, professional workflows.
 - Bring over public-ready planning, creative, and engineering guidance from the maintained Claude skill library. Preserve the public package's standalone workflows and safeguards.
+- Add five public design foundations, the shared component CSS, and an interactive preview. Verify the provenance and selection of the 80-skill public catalog.
 
 ## Unreleased — public quality and portability
 

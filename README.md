@@ -40,6 +40,10 @@ Review our SaaS landing page for launch. Check the mobile layout, keyboard acces
 
 For the newest reviewed skill changes, use the current `main` branch. Published release archives are versioned snapshots and may predate later fixes. To use a specific published snapshot, download it from [GitHub Releases](https://github.com/TheGoat395/Codex-Skills/releases/latest), extract it, then run the same install commands from the extracted folder.
 
+## Design System
+
+Use five interchangeable foundations and a shared component layer for agency, SaaS, and frontend work. Open `design-system/index.html` from a checkout to try the themes, fields, buttons, and dialog. See the [design system guide](design-system/README.md).
+
 ## Premium Website Showcase
 
 Explore nine local previews, including SaaS landing pages, creative studio sites, and portfolios:
@@ -123,6 +127,8 @@ We review each skill against the same quality standard:
 - verification steps when it changes code, frontend output, or agent workflow state
 
 Before shipping client or production work, review the actual experience and run the checks relevant to your project. See the [skill quality standard](SKILL_QUALITY_STANDARD.md).
+
+The [public catalog review](docs/public-catalog-review.md) records how the 80 skills map to the maintained library and how the package was checked.
 
 ## Licensing
 

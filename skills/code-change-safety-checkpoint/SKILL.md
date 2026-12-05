@@ -45,6 +45,8 @@ Do not run heavy backup steps for tiny read-only analysis or single-line edits u
    - Branch name, backup path, or commit/checkpoint strategy.
    - Commands or steps needed to undo your work.
 
+When the task includes publishing a repository or deployment, use the [pre-publication review](references/pre-publication-review.md) to check the release contents and rollback path.
+
 ## Restore Guidance
 
 For git-backed work, useful restore options include:

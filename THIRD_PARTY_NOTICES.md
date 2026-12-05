@@ -13,3 +13,5 @@ The added reasoning and agent-quality skills cite public research and inspiratio
 The design-guidance evidence loop and native React View Transition reference were written as provider-neutral adaptations after reviewing Vercel's public `design.md`, design-agent articles, and agent-skills repository. They do not bundle Vercel wording, CSS, logos, assets, or copied skill files; source links are recorded in each reference.
 
 The README banner is an AI-generated illustration adapted from this repository's previous banner.
+
+The public design system uses the project's maintained token stylesheets and shared component CSS. The stylesheets retain credits for public design references. The package contains no font files, third-party imagery, or scripts fetched at runtime.

@@ -1,6 +1,6 @@
 {
   "name": "codex-premium-website-skills",
-  "generated_at": "2026-12-05T19:28:37.573690+00:00",
+  "generated_at": "2026-12-05T19:43:05.126409+00:00",
   "source": "skills/",
   "skill_count": 80,
   "skills": [
@@ -73,8 +73,8 @@
     {
       "name": "code-change-safety-checkpoint",
       "description": "Preserve rollback before materially risky edits.",
-      "file_count": 2,
-      "bytes": 2862
+      "file_count": 3,
+      "bytes": 4467
     },
     {
       "name": "code-change-undo-revert",

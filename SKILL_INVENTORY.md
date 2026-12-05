@@ -17,7 +17,7 @@ Generated from `skills/*/SKILL.md`.
 | `anti-generic-website-review` | Repair interchangeable website design patterns. | 3 | 4098 |
 | `brand-voice-to-ui-copy` | Translate brand voice into interface microcopy. | 3 | 3925 |
 | `browser-inspection-workflow` | Coordinate rendered behavior and state evidence. | 3 | 4359 |
-| `code-change-safety-checkpoint` | Preserve rollback before materially risky edits. | 2 | 2862 |
+| `code-change-safety-checkpoint` | Preserve rollback before materially risky edits. | 3 | 4467 |
 | `code-change-undo-revert` | Restore requested code changes or checkpoints. | 2 | 2966 |
 | `color-material-lighting-direction` | Define palette, material and lighting roles. | 3 | 3931 |
 | `content-pruning-review` | Remove redundant or unsupported page content. | 3 | 4032 |

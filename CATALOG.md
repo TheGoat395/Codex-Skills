@@ -2,6 +2,8 @@
 
 Explore 80 portable Agent Skills organized by professional workflow. Install the collection that fits your current project or use the full `public-core`. See [compatibility and setup](COMPATIBILITY.md).
 
+For reusable visual foundations and components, see the [design system](design-system/README.md). For the selection rationale, see the [public catalog review](docs/public-catalog-review.md).
+
 ## Collections
 
 | Collection | Status | Best For |
