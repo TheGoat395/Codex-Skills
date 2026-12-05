@@ -270,3 +270,11 @@ h1 { font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.045em
   .task-score { flex-direction: column; gap: 6px; }
   .matrix .m-name { min-width: 170px; }
 }
+
+/* Interim state while the first results are graded */
+.score.pending { display: grid; gap: 16px; justify-items: start; }
+.pending-label { display: inline-flex; align-items: center; gap: 10px; font-weight: 540; }
+.pending-text { color: var(--ink-2); font-size: var(--text-small); }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .pulse { animation: pulse 2.4s var(--ease-standard) infinite; } }
+@keyframes pulse { 50% { opacity: .35; } }
