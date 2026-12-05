@@ -7,11 +7,12 @@ Codex Premium Website Skills is built for Codex first and organized around porta
 | Tool | Support Level | Recommended Path |
 |---|---|---|
 | Codex | Native supported | Use `scripts/install_skills.py` to install `public-core` or focused collections. |
-| Grok Build | Native-compatible | Use `~/.grok/skills/` for Terminal UI or `~/.agents/skills/` for both local surfaces. See [Grok Build setup](adapters/grok-build/README.md) for project paths. |
 | Claude Code | Native-compatible | Install selected folders into `~/.claude/skills/` or `.claude/skills/`. |
 | Cursor | Native-compatible; optional summary adapter | Install into `~/.cursor/skills/` or `.cursor/skills/`; optionally use the rule summary in `adapters/cursor/`. |
 | Gemini CLI | Native-compatible; optional summary adapter | Install into `~/.gemini/skills/` or `.gemini/skills/`; optionally use the context summary in `adapters/gemini-cli/`. |
 | Generic `SKILL.md` agents | Portable with review | Copy selected `skills/<name>/` folders into the agent's expected skill directory. |
+
+[Grok Build](https://docs.grok.com/build/features/skills-plugins-marketplaces) also supports the Agent Skills format.
 
 ## Support Levels
 
@@ -27,7 +28,6 @@ Codex Premium Website Skills is built for Codex first and organized around porta
 | User Goal | Start Here |
 |---|---|
 | Better website output in Codex | `python3 scripts/install_skills.py --collection taste-and-build-gates` |
-| Evidence-led engineering in Grok Build | [Grok Build setup](adapters/grok-build/README.md) |
 | Claude Code native skills | [Claude Code setup](adapters/claude-code/README.md) |
 | Cursor native skills or optional rules summary | [Cursor setup](adapters/cursor/README.md) |
 | Gemini CLI native skills or optional context summary | [Gemini CLI setup](adapters/gemini-cli/README.md) |
@@ -41,10 +41,6 @@ Use a version that supports the documented skill features. Each host can expose 
 ### Codex
 
 Codex is the primary supported environment. The installer copies selected public skills into `~/.codex/skills`, skips existing skills by default, supports `--dry-run`, and backs up replaced skills when `--replace` is used.
-
-### Grok Build
-
-The Terminal UI and Agents Window use different project paths. Use [Grok Build setup](adapters/grok-build/README.md) to install and confirm discovery in the surface you use. The public skill folders are shared across hosts, with Codex UI metadata kept in `agents/openai.yaml`.
 
 ### Claude Code
 

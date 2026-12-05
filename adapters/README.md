@@ -1,12 +1,11 @@
 # Agent Setup and Optional Adapters
 
-Codex, Grok Build, Claude Code, Cursor, and Gemini CLI can use the full `SKILL.md` folders. This directory documents native setup and includes optional compact Cursor rules and Gemini project context summaries.
+Codex, Claude Code, Cursor, and Gemini CLI can use the full `SKILL.md` folders. This directory documents native setup and includes optional compact Cursor rules and Gemini project context summaries.
 
 ## Setup Guides
 
 | Agent | Guide Covers | Path |
 |---|---|---|
-| Grok Build | Native installation and discovery in Terminal UI and Agents Window. | [Grok Build](grok-build/README.md) |
 | Claude Code | You want to use selected `SKILL.md` folders in Claude Code. | `adapters/claude-code/` |
 | Cursor | Native skill folders and an optional rules summary. | `adapters/cursor/` |
 | Gemini CLI | Native skill folders and an optional project context summary. | `adapters/gemini-cli/` |

@@ -11,12 +11,11 @@ This repository is prepared around a curated `public-core` collection of 80 skil
 
 ## Works With
 
-Built for Codex first. The same `SKILL.md` folders can be installed in Grok Build, Claude Code, Cursor, and Gemini CLI. Optional Cursor and Gemini adapters provide compact summaries.
+Built for Codex first. The same `SKILL.md` folders work with compatible agents including Claude Code, Cursor, and Gemini CLI. Optional Cursor and Gemini adapters provide compact summaries.
 
 | Tool | Support Level | Path |
 |---|---|---|
 | Codex | Native supported | `scripts/install_skills.py` |
-| Grok Build | Native-compatible `SKILL.md` folders | [Terminal UI and Agents Window setup](adapters/grok-build/) |
 | Claude Code | Native-compatible `SKILL.md` folders | `adapters/claude-code/` |
 | Cursor | Native-compatible `SKILL.md` folders; optional rules summary | `adapters/cursor/` |
 | Gemini CLI | Native-compatible `SKILL.md` folders; optional context summary | `adapters/gemini-cli/` |
@@ -80,7 +79,7 @@ For stronger evidence, submit a measured benchmark using `examples/benchmarks/me
 ## What This Is
 
 - A domain-specific Codex skill pack for modern website and app work.
-- A Codex-first skill library with portable folders for Grok Build, Claude Code, Cursor, and Gemini CLI.
+- A Codex-first library of portable Agent Skills.
 - A curated public core, not a loose dump of every local skill.
 - A practical toolkit for React, Next.js, Tailwind, GSAP/Motion, QA, copy, accessibility, source research, visual polish, and evidence-led agent work.
 - A repo designed to be inspected, installed selectively, benchmarked, and improved in public.
