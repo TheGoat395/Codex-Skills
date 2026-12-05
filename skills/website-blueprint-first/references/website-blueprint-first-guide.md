@@ -33,6 +33,7 @@ Lock the plan before coding so the build does not drift into generic filler.
 ## Implementation Rules
 
 - Blueprint must include audience, offer, page map, section order, visual lane, type, color, media, motion, responsive behavior, and QA.
+- Start the page map with the questions visitors need answered. For each section, record the answer, the available facts or assets that support it, and the decision or action it helps the visitor make. Flag missing proof before drafting public claims.
 - Each section needs purpose, content, layout, asset need, and interaction/motion notes.
 - Define what will not be built to avoid scope creep.
 - For visual-first work, consider a generated image or mockup only when it clarifies the direction.
@@ -53,6 +54,7 @@ Lock the plan before coding so the build does not drift into generic filler.
 ## QA Checklist
 
 - Compare final page to blueprint section by section.
+- Verify that each published claim still has the evidence identified in the blueprint and that the rendered section answers its intended visitor question.
 - Confirm visual lane, asset strategy, and motion model survived implementation.
 - Report intentional deviations.
 

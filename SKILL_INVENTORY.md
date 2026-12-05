@@ -41,7 +41,7 @@ Generated from `skills/*/SKILL.md`.
 | `image-video-loading-qa` | Verify media loading and failure states. | 3 | 3528 |
 | `logical-thinking` | Determine what premises and evidence warrant. | 6 | 24452 |
 | `mobile-responsive-qa` | Verify phone/tablet input and navigation flows. | 3 | 3832 |
-| `modern-site-engineering` | Integrate systems after frontend direction. | 3 | 6030 |
+| `modern-site-engineering` | Integrate systems after frontend direction. | 3 | 6249 |
 | `motion-language-director` | Direct choreography and Viktor-style pacing. | 3 | 3780 |
 | `motion-performance-qa` | Review whole motion-system release resilience. | 3 | 4372 |
 | `motion-react-layout-transitions` | Animate state-driven layout/layoutId changes. | 3 | 4898 |
@@ -84,5 +84,5 @@ Generated from `skills/*/SKILL.md`.
 | `web-imagegen-prompting` | Write image prompts with crop/placement intent. | 3 | 5109 |
 | `web-reference-research` | Analyze selected sources: Viktor or MotionSites. | 6 | 16806 |
 | `web-style-director` | Refine an approved visual lane. | 3 | 4664 |
-| `website-blueprint-first` | Specify missing pages, sections and assets. | 3 | 4090 |
+| `website-blueprint-first` | Specify missing pages, sections and assets. | 3 | 4497 |
 | `website-operating-rules` | Coordinate cross-phase web execution/evidence. | 5 | 15487 |

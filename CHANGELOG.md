@@ -5,6 +5,7 @@
 - Document native setup and discovery for Grok Build's Terminal UI and Agents Window using the existing public collections.
 - Resolve evaluation helpers from the loaded skill folder and make the collision-analysis scope explicit.
 - Clarify when to use critical thinking and evidence reconciliation across hosts.
+- Tie page blueprints to visitor questions and available proof, and confirm framework versions before version-sensitive changes.
 
 ## Unreleased — public quality and portability
 

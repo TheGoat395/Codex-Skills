@@ -1,6 +1,6 @@
 {
   "name": "codex-premium-website-skills",
-  "generated_at": "2026-12-05T18:19:03.270284+00:00",
+  "generated_at": "2026-12-05T18:26:05.622493+00:00",
   "source": "skills/",
   "skill_count": 80,
   "skills": [
@@ -218,7 +218,7 @@
       "name": "modern-site-engineering",
       "description": "Integrate systems after frontend direction.",
       "file_count": 3,
-      "bytes": 6030
+      "bytes": 6249
     },
     {
       "name": "motion-language-director",
@@ -476,7 +476,7 @@
       "name": "website-blueprint-first",
       "description": "Specify missing pages, sections and assets.",
       "file_count": 3,
-      "bytes": 4090
+      "bytes": 4497
     },
     {
       "name": "website-operating-rules",
