@@ -2,7 +2,7 @@
 
 This repository includes a local proof-of-output gallery at `examples/premium-website-showcase/`.
 
-These sites were produced as demonstrations of the Codex Premium Website Skills workflow: prompt/reference/spec in, polished local frontend artifact out.
+These sites demonstrate the library's frontend workflows, from a prompt, reference, or brief to a local preview you can inspect.
 
 They are proof-of-output artifacts, not controlled baseline-vs-skill-assisted benchmark results. For measured comparisons, use `examples/benchmarks/measured-premium-website-template/`.
 

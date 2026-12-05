@@ -1,10 +1,10 @@
 # Security Policy
 
-This repository contains Codex skill instructions and installer scripts. Treat both as code-adjacent material. Inspect before running.
+This repository contains Agent Skills and installer scripts. Review the instructions and scripts before running them.
 
 ## Supported Use
 
-Use this repo only on machines and repositories where you have permission to install skills and run Codex workflows.
+Use this library on machines and in repositories where you have permission to install skills and run agent workflows.
 
 Do not use these skills or any related tooling to scan, modify, probe, or review systems you do not own or are not authorized to work on.
 

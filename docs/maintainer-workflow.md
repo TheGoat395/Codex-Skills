@@ -1,6 +1,6 @@
 # Maintainer Workflow
 
-This repository is an unofficial community project. It is not an official OpenAI project and is not endorsed by OpenAI.
+Codex-Skills is an independent, community-maintained library for compatible agents.
 
 The maintainer workflow is designed to keep the public skill library inspectable, installable, and easy to evaluate.
 

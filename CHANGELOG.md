@@ -6,6 +6,7 @@
 - Resolve evaluation helpers from the loaded skill folder and make the collision-analysis scope explicit.
 - Clarify when to use critical thinking and evidence reconciliation across hosts.
 - Tie page blueprints to visitor questions and available proof, and confirm framework versions before version-sensitive changes.
+- Refresh the README illustration and public guides to reflect the library's portable, professional workflows.
 
 ## Unreleased — public quality and portability
 

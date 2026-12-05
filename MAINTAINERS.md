@@ -1,6 +1,6 @@
 # Maintainers
 
-Codex Premium Website Skills is maintained as an unofficial open-source community skill library.
+Codex-Skills is an independent, open-source library maintained by TheGoat395 and contributors.
 
 ## Project Stewardship
 
@@ -11,13 +11,13 @@ The project owner is responsible for:
 - validating skill metadata and inventory
 - keeping install instructions accurate
 - maintaining benchmark and proof-of-output documentation
-- keeping unofficial OpenAI/Codex positioning clear
+- documenting the compatibility and verification evidence for supported agents
 
 ## Review Priorities
 
 Public changes should improve at least one of these areas:
 
-- practical usefulness for Codex users
+- practical usefulness in professional workflows across compatible agents
 - installation safety
 - skill clarity and trigger boundaries
 - benchmark evidence

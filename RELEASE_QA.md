@@ -1,6 +1,6 @@
 # Release Checks
 
-This document summarizes the public release package for Codex Premium Website Skills and the checks used to verify it.
+This document summarizes the original public release package for Codex-Skills and the checks used to verify it. See [Evidence](EVIDENCE.md) for current benchmark coverage.
 
 ## Package Summary
 

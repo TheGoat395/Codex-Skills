@@ -1,17 +1,17 @@
-# Codex Premium Website Skills
+# Codex-Skills
 
 [![Validate Skills](https://github.com/TheGoat395/Codex-Skills/actions/workflows/validate.yml/badge.svg)](https://github.com/TheGoat395/Codex-Skills/actions/workflows/validate.yml)
 [![Latest Release](https://img.shields.io/github/v/release/TheGoat395/Codex-Skills?label=release)](https://github.com/TheGoat395/Codex-Skills/releases/latest)
 
-A carefully crafted, open-source library of portable Agent Skills for design, frontend engineering, accessibility, and QA. Each skill turns expert guidance into practical steps, with the references and checks you need to put it to work.
+An open-source library of 80 individually tailored Agent Skills for agency, SaaS, and frontend work. Use the same skill folders in Codex, Claude Code, Gemini CLI, and other compatible agents.
 
-Start with the collection that fits your project, or explore the full public library of 80 skills covering design direction, motion, copy, implementation, testing, and handoff.
+Each skill is crafted around a professional specialty. The library captures the decisions experienced practitioners make in design, frontend engineering, accessibility, and quality assurance, with concrete procedures, references, and checks you can use on a real project.
 
-![Codex Skills modular capabilities visualized](assets/codex_skills_modular_capabilities_visualized.png)
+![Portable Agent Skills crafted for professional workflows, shown as a modular SKILL.md package](assets/codex_skills_modular_capabilities_visualized.png)
 
 ## Works With
 
-The library uses the open Agent Skills format. Choose your agent below or use the skill directory supported by your `SKILL.md`-compatible host.
+The library uses the open Agent Skills format. Choose an install path for your agent.
 
 | Tool | Support Level | Path |
 |---|---|---|
@@ -24,40 +24,31 @@ Installation paths, tool requirements, and runtime behavior vary by host. See [C
 
 ## Quick Start
 
-Get value in under 3 minutes:
+Clone the repository and preview a focused collection:
 
 ```bash
 git clone https://github.com/TheGoat395/Codex-Skills.git
 cd Codex-Skills
-python3 scripts/install_skills.py --dry-run
-python3 scripts/install_skills.py
+python3 scripts/install_skills.py --collection taste-and-build-gates --dry-run
 ```
 
-Start a new Codex conversation so skill discovery refreshes, then ask:
+Rerun without `--dry-run` for the default Codex destination. For another agent, add `--dest` with its skill directory from [the setup guides](adapters/README.md). Once your agent discovers the skills, give it a task with a real outcome:
 
 ```text
-Use the Codex website skills to review my homepage and tell me the highest-impact improvements before launch.
-```
-
-For a smaller first install:
-
-```bash
-python3 scripts/install_skills.py --collection taste-and-build-gates
+Review our SaaS landing page for launch. Check the mobile layout, keyboard access, and primary call to action. Prioritize the changes that would make the page more usable, and show how you would verify them.
 ```
 
 For the newest reviewed skill changes, use the current `main` branch. Published release archives are versioned snapshots and may predate later fixes. To use a specific published snapshot, download it from [GitHub Releases](https://github.com/TheGoat395/Codex-Skills/releases/latest), extract it, then run the same install commands from the extracted folder.
 
 ## Premium Website Showcase
 
-This repository includes a proof-of-output demo gallery:
+Explore nine local previews, including SaaS landing pages, creative studio sites, and portfolios:
 
 ```text
 examples/premium-website-showcase/gallery/index.html
 ```
 
-The showcase contains nine confirmed local websites and hero/portfolio demos generated through the premium website skill workflow. They are meant to show practical potential: install the skills, provide a prompt/reference/spec, and use the workflow to produce polished local frontend artifacts quickly.
-
-See `DEMOS.md` for the complete list, `EVIDENCE.md` for the current evidence summary, and `INSTALL.md` for local install and preview instructions.
+Inspect the source and try the pages locally. See the [demo index](DEMOS.md), [evidence summary](EVIDENCE.md), and [preview instructions](INSTALL.md#preview-the-showcase-demos).
 
 ## Measured Benchmarks
 
@@ -76,23 +67,9 @@ Used these skills on a real project? [Open a Showcase issue](https://github.com/
 
 For stronger evidence, submit a measured benchmark using `examples/benchmarks/measured-premium-website-template/`.
 
-## What This Is
-
-- A curated collection of workflows for modern website and app work.
-- A practical toolkit for React, Next.js, Tailwind, GSAP/Motion, QA, copy, accessibility, source research, visual polish, and evidence-led agent work.
-- A repo designed to be inspected, installed selectively, benchmarked, and improved in public.
-
-## What This Is Not
-
-- Not an official OpenAI project.
-- Not a guarantee that Codex will produce perfect design or production-ready code without review.
-- Not a replacement for project context, real assets, rendered browser inspection, accessibility testing, or engineering judgment.
-- Not a reason to install every skill at once. The default install is `public-core`.
-- Not a security guarantee. Inspect the repo and installer before running anything.
-
 ## Repository Contents
 
-- `skills/` contains individual Codex skill folders.
+- `skills/` contains individual Agent Skills with their supporting files.
 - `COMPATIBILITY.md` documents discovery, setup, and portability for supported Agent Skills hosts.
 - `CATALOG.md` gives a cleaner audience-facing map of collections and high-value skills.
 - `adapters/` contains native setup guidance and optional Cursor/Gemini summary adapters.
@@ -106,42 +83,15 @@ For stronger evidence, submit a measured benchmark using `examples/benchmarks/me
 - `INSTALL.md` gives a compact install and demo-preview flow.
 - `MAINTAINERS.md`, `docs/maintainer-workflow.md`, and `docs/usage-signals.md` document release checks, evidence levels, and public usage signals.
 
-## Install
+## Installation and Recovery
 
-Clone the repo, inspect it, then dry-run the default public core:
-
-```bash
-python3 scripts/install_skills.py --dry-run
-```
-
-Install the default 80-skill public core:
-
-```bash
-python3 scripts/install_skills.py
-```
-
-Install a focused collection:
-
-```bash
-python3 scripts/install_skills.py --collection motion-core --dry-run
-python3 scripts/install_skills.py --collection motion-core
-```
-
-List available collections:
+Inspect the installer, then list the available collections:
 
 ```bash
 python3 scripts/install_skills.py --list-collections
 ```
 
-Replace existing skills only after review:
-
-```bash
-python3 scripts/install_skills.py --replace
-```
-
-The installer uses `$CODEX_HOME/skills` when `CODEX_HOME` is set, otherwise `~/.codex/skills`; an explicit `--dest` takes precedence. It skips existing skills by default. When `--replace` is used, existing skill folders are moved into a timestamped backup folder inside the selected destination.
-
-After installing, start a new Codex conversation so skill discovery refreshes.
+The installer skips existing skills by default. Preview any replacement before using `--replace`. It stages the incoming skill and saves the existing folder to a timestamped backup. See [install and preview](INSTALL.md) and [recovery details](SECURITY.md#replacement-recovery).
 
 ## Public Core Collections
 
@@ -157,9 +107,13 @@ After installing, start a new Codex conversation so skill discovery refreshes.
 
 See `CATALOG.md` for the audience-facing catalog and `CURATED_COLLECTIONS.md` for the full map.
 
-## Quality Bar
+## The Craft Behind Each Skill
 
-Every skill should have:
+Professional guidance is specific. A motion skill should explain timing, interaction, and reduced-motion behavior. An accessibility skill should guide the agent through a keyboard check and show what evidence to report. A handoff skill should make ownership and outstanding verification clear.
+
+The public quality audit reviewed all 80 skills, including their instructions, metadata, references, and executable helpers. See the [audit findings and checks](docs/public-quality-audit-2026-09-08.md).
+
+We review each skill against the same quality standard:
 
 - a narrow trigger and clear description
 - concrete actions rather than vague taste language
@@ -168,7 +122,7 @@ Every skill should have:
 - project-local dependency guidance
 - verification steps when it changes code, frontend output, or agent workflow state
 
-See `SKILL_QUALITY_STANDARD.md` for contribution criteria.
+Before shipping client or production work, review the actual experience and run the checks relevant to your project. See the [skill quality standard](SKILL_QUALITY_STANDARD.md).
 
 ## Licensing
 

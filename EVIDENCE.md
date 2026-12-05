@@ -1,6 +1,6 @@
 # Evidence
 
-This repository is an unofficial open-source Codex skill library. Its evidence is organized so users and reviewers can distinguish existing output proof from estimated impact and future measured benchmarks.
+Inspect how the public skills are packaged, what the demos show, and what the paired benchmarks measure. Each form of evidence supports a different conclusion about the library.
 
 ## Current Evidence Status
 

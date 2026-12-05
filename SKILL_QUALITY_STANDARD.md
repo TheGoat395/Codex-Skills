@@ -1,6 +1,6 @@
 # Skill Quality Standard
 
-This repository treats Codex skills as public workflow infrastructure. A skill should make Codex more reliable in a specific situation, not merely add another style preference.
+Each skill encodes the decisions and review habits of a professional specialty in the open Agent Skills format. A skill should improve a specific workflow by explaining when to act, what to inspect, and how to verify the result.
 
 ## Required Metadata
 

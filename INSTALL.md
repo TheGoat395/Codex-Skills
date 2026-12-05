@@ -2,11 +2,19 @@
 
 ## Install the skill library
 
-Clone the repository, inspect the scripts, then dry-run the default public core:
+Choose a skill collection and the destination your agent supports. Clone the repository and inspect the installer before running it:
 
 ```bash
 git clone https://github.com/TheGoat395/Codex-Skills.git
 cd Codex-Skills
+python3 scripts/install_skills.py --list-collections
+```
+
+## Codex destination
+
+Preview the default `public-core` collection:
+
+```bash
 python3 scripts/install_skills.py --dry-run
 ```
 
@@ -23,15 +31,9 @@ python3 scripts/install_skills.py --collection taste-and-build-gates --dry-run
 python3 scripts/install_skills.py --collection taste-and-build-gates
 ```
 
-List available collections:
-
-```bash
-python3 scripts/install_skills.py --list-collections
-```
-
 After installing, start a new Codex conversation so skill discovery refreshes.
 
-## Other agent environments
+## Select a destination for your agent
 
 From this repository, select a destination for a focused install:
 
