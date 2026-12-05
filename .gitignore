@@ -3,3 +3,10 @@ __MACOSX/
 __pycache__/
 *.pyc
 /skills.zip
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+bench/node_modules/
+bench/results/*/raw/

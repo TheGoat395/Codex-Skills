@@ -1,6 +1,6 @@
 # Repository Operating Notes
 
-Codex-Skills is a public, Codex-first Agent Skills library. Keep the public core curated, installable, inspectable, and honest about evidence.
+Agent-Skills is a public library of portable Agent Skills for compatible agents. Keep the public core curated, installable, inspectable, and honest about evidence.
 
 ## Required Checks
 

@@ -38,11 +38,7 @@ Lock the plan before coding so the build does not drift into generic filler.
 - For visual-first work, consider a generated image or mockup only when it clarifies the direction.
 
 ## Useful Patterns
-
-- Homepage blueprint: hero, proof, offer/value, detail sections, conversion, footer.
-- Product blueprint: product UI hero, workflow proof, use cases, integrations, pricing, docs/trust.
-- Portfolio blueprint: selected work, case study rhythm, about, process, contact.
-- Luxury blueprint: scene, material detail, story, gallery, offering, booking/purchase.
+- Start from the argument (claims with proof), not from a section template. Typical needs by site type, to check against the argument rather than copy: product (the product itself, the workflow it changes, proof, pricing, docs); service business (what, for whom, where, price, how to book); portfolio (the work first, then who and how to contact); hospitality (the place, the offering, booking).
 
 ## Anti-Patterns
 
@@ -53,6 +49,7 @@ Lock the plan before coding so the build does not drift into generic filler.
 ## QA Checklist
 
 - Compare final page to blueprint section by section.
+- Verify that each published claim still has the evidence identified in the blueprint and that the rendered section answers its intended visitor question.
 - Confirm visual lane, asset strategy, and motion model survived implementation.
 - Report intentional deviations.
 

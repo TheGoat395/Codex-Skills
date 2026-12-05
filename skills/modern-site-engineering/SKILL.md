@@ -13,6 +13,8 @@ Inspect relevant structure, framework, entry files, styling and interaction syst
 
 Retain the selected framework and existing package manager. For a new project with an unresolved choice, use `route-enterprise-web-stack` if installed. Otherwise, compare the actual rendering, interaction, hosting and maintenance requirements, and choose the smallest compatible stack. Select only dependencies required by the actual components. The roles below are optional capabilities, not an installation list.
 
+Before changing a version-sensitive API or convention, confirm the installed version from the package manager or lockfile. Consult documentation bundled with that version when available, or the matching official docs.
+
 ## Dependency Roles
 
 - Next.js: routing, metadata, optimized images/fonts, production build.

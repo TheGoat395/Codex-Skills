@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerline — Checkout</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <img class="logo" src="logo.svg" width="132" height="28">
+    <span class="secure">Secure checkout</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h1>Start your Ledgerline plan</h1>
+      <p class="lede">Invoicing, reminders, and reconciliation for independent studios. Cancel any time.</p>
+
+      <h4 class="step">1. Choose a plan</h4>
+      <div class="plans">
+        <div class="plan selected" data-plan="starter" data-price="19" onclick="selectPlan(this)">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">$19<span>/mo</span></div>
+          <div class="plan-note">Up to 20 invoices a month</div>
+        </div>
+        <div class="plan" data-plan="team" data-price="49" onclick="selectPlan(this)">
+          <div class="plan-name">Team <span class="badge">Popular</span></div>
+          <div class="plan-price">$49<span>/mo</span></div>
+          <div class="plan-note">Unlimited invoices, 5 seats</div>
+        </div>
+        <div class="plan" data-plan="studio" data-price="99" onclick="selectPlan(this)">
+          <div class="plan-name">Studio</div>
+          <div class="plan-price">$99<span>/mo</span></div>
+          <div class="plan-note">Unlimited seats, priority support</div>
+        </div>
+      </div>
+
+      <h4 class="step">2. Your details</h4>
+      <form id="checkout" novalidate>
+        <div class="field">
+          <input id="email" type="email" placeholder="Work email">
+        </div>
+        <div class="field">
+          <input id="card" type="text" placeholder="Card number">
+        </div>
+        <div class="field-row">
+          <input id="exp" type="text" placeholder="MM / YY">
+          <input id="cvc" type="text" placeholder="CVC">
+        </div>
+        <div class="terms">
+          <input id="agree" type="checkbox">
+          <span>I agree to the <a href="#" id="open-terms">terms of service</a>.</span>
+        </div>
+        <div class="error" id="form-error"></div>
+        <div class="pay" id="pay" onclick="submitForm()">Pay <span id="pay-amount">$19</span></div>
+        <p class="fine-print">You will be charged today and on the same date each month. Prices exclude applicable tax.</p>
+      </form>
+      <div class="success" id="success" hidden>
+        <h2>You're all set</h2>
+        <p>We sent a receipt to <strong id="receipt-email"></strong>.</p>
+      </div>
+    </section>
+
+    <aside class="summary">
+      <h2>Order summary</h2>
+      <dl>
+        <div><dt>Plan</dt><dd id="summary-plan">Starter</dd></div>
+        <div><dt>Billing</dt><dd>Monthly</dd></div>
+        <div class="total"><dt>Due today</dt><dd id="summary-total">$19</dd></div>
+      </dl>
+      <p class="fine-print">Ledgerline is a fictional product used for testing.</p>
+    </aside>
+  </main>
+
+  <div class="overlay" id="terms" hidden>
+    <div class="sheet">
+      <div class="close" onclick="closeTerms()"><span>&times;</span></div>
+      <h3>Terms of service</h3>
+      <p>Ledgerline subscriptions renew monthly until cancelled. You can cancel from Settings at any time; access continues until the end of the paid period.</p>
+      <p>Refunds are available within 14 days of the first charge.</p>
+      <button type="button" class="sheet-ok" onclick="closeTerms()">Got it</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -13,7 +13,7 @@ Evaluate the claim the change is supposed to support, not the amount of new prom
 - **Skill behavior:** test whether the skill triggers on the right requests, stays out of unrelated requests, cooperates with adjacent skills, and improves outcomes without excessive context or rigidity.
 - **Release comparison:** hold the harness constant and compare the current baseline with the proposed change.
 
-For evaluating a skill creation or behavior-bearing modification, read [skill behavior evaluation](references/skill-behavior-evaluation.md). Use [the regression corpus](references/regression-corpus.json) when testing synthetic public agent and Codex operating behavior. Validate the corpus with `python3 "${CODEX_HOME:-$HOME/.codex}/skills/agent-evaluation-operations/scripts/validate_regression_corpus.py"`.
+For evaluating a skill creation or behavior-bearing modification, read [skill behavior evaluation](references/skill-behavior-evaluation.md). Use [the regression corpus](references/regression-corpus.json) when testing synthetic public agent behavior. Locate the directory containing this loaded `SKILL.md`. From that directory, run the [bundled validator](scripts/validate_regression_corpus.py) with `python3 scripts/validate_regression_corpus.py`.
 
 ## Specify before measuring
 
@@ -41,7 +41,7 @@ Measure:
 
 ## Test collisions, not only positive triggers
 
-Run positive, negative, adjacent, overlap, precedence, and co-invocation cases. Use `python3 "${CODEX_HOME:-$HOME/.codex}/skills/agent-evaluation-operations/scripts/analyze_skill_collisions.py" --root "${CODEX_HOME:-$HOME/.codex}/skills"` only to generate candidate pairs; lexical similarity is discovery evidence, not proof of a semantic collision.
+Run positive, negative, adjacent, overlap, precedence, and co-invocation cases. From the loaded skill directory, run the [bundled collision analyzer](scripts/analyze_skill_collisions.py) with `python3 scripts/analyze_skill_collisions.py --root "$skills_root"`, setting `skills_root` to the absolute path of the skill tree under review. Review candidate pairs semantically before concluding that two skills collide.
 
 Reject a skill change when it attracts unrelated work, duplicates an existing owner without a routing reason, weakens a capability floor, improves only the curated examples, or adds more context cost than demonstrated value.
 

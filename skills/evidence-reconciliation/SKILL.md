@@ -1,6 +1,6 @@
 ---
 name: evidence-reconciliation
-description: "Resolve stale facts and authority conflicts."
+description: "Resolve conflicting sources, stale facts and authority ambiguity before relying on them. Use when documents, status files, prior assistants or vendor pages disagree about current state."
 ---
 
 # Evidence Reconciliation

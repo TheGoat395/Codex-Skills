@@ -1,0 +1,145 @@
+/* ATMOSPHERE lane system v2 (Dec 4 2026; v1 Oct 9 2026). A photographic or procedural landscape sets the mood, and real product UI floats on it.
+   Measured basis:
+   - Mercury: canvas #171721, card #1e1e2a, ivory text, a single cobalt CTA, display 480, no shadows, pill controls, 72px rhythm.
+   - @uisabor landing pages: Opero, MeetSense, Fintec. Dusk mountains, green hills, a hand holding a card.
+   - Kargul brand work: Folk, Sovlix, Neurox, Ostium.
+   - Naty: Scribblit (sky, peaks, floating notes).
+   - MengTo ThreeUI: procedural Landscape and Sylva.
+   - Hamad: the blur-field recipe.
+   Use with ../core/components.css. Dark-first; the light mirror is for daylight photography.
+   CLIENT SLOTS:
+   - --font-sans;
+   - --accent* (one CTA colour taken from the photograph);
+   - the hero image or scene: ONE art direction, ONE Midjourney sref or photographer per client.
+   v2 (Dec 4 2026): three token layers, Kargul Studio's method.
+     1. Foundations: every raw colour, named once by hue family and CIE L* x 10 (--neutral-944 is #EFEFEF).
+     2. Purpose tokens: the names components bind to (--bg, --ink, --accent, --text-*, --radius-*). Same names and values as v1.
+     3. Components: ../core/components.css binds to purpose tokens only.
+   Client colours: add them as foundations (measure the L*, name the family) and point the purpose tokens at them.
+   Never write a hex in Layer 2 or in a component. v2 changes no rendered value (verified Dec 4 2026: 20 screenshots and
+   every element's computed style, light and dark, 1440 and 390). */
+
+:root {
+  /* ══ Layer 1 · Foundations: every raw colour, named once (hue family + CIE L* x 10; -aNN = alpha %). Only this file uses them. ══ */
+  --neutral-1000:     #FFFFFF;
+  --neutral-962:      #F4F4F6;
+  --neutral-959:      #F3F3F5;
+  --neutral-935:      #ECECF0;
+  --neutral-917:      #E7E7EB;
+  --neutral-679:      #A4A5AF;
+  --neutral-580:      #8A8B94;
+  --neutral-471:      #6E6F79;
+  --neutral-405:      #5E5F69;
+  --neutral-104:      #1B1C23;
+  --neutral-83:       #17181D;
+  --neutral-60:       #121318;
+  --neutral-36:       #0C0D10;
+  --neutral-935-a9:   rgba(236,236,240,.09);
+  --neutral-935-a18:  rgba(236,236,240,.18);
+  --neutral-108-a40:  rgba(29, 29, 31, .4);
+  --neutral-83-a6:    rgba(23,24,29,.06);
+  --neutral-83-a8:    rgba(23,24,29,.08);
+  --neutral-83-a15:   rgba(23,24,29,.15);
+  --neutral-83-a25:   rgba(23,24,29,.25);
+  --neutral-36-a15:   rgba(12,13,16,.15);
+  --neutral-36-a35:   rgba(12,13,16,.35);
+  --neutral-36-a85:   rgba(12,13,16,.85);
+  --white-a7:         rgba(255,255,255,.07);
+  --black-a0:         rgba(0,0,0,0);
+  --black-a20:        rgba(0,0,0,.2);
+  --black-a50:        rgba(0,0,0,.5);
+  --black-a60:        rgba(0, 0, 0, .6);
+  --black-a75:        rgba(0,0,0,.75);
+  --red-628:          #F0716A;
+  --red-447:          #C2362F;
+  --amber-709:        #E0A23A;
+  --amber-503:        #A86A12;
+  --green-675:        #3FB97F;
+  --green-471:        #1E7F55;
+  --blue-668:         #8E9BFF;
+  --blue-456:         #4E5EE0;
+  --blue-408:         #3F50D8;
+  --blue-359:         #3445C4;
+  --blue-456-a18:     rgba(78,94,224,.18);
+  --blue-408-a10:     rgba(63,80,216,.10);
+}
+
+/* ══ Layer 2 · Purpose tokens ══ */
+:root {
+  --font-sans: "Geist", "Inter Display", ui-sans-serif, system-ui, sans-serif;  /* alternatives: Söhne, Saans, ABC Diatype; a wide face such as Söhne Breit may use slight positive tracking */
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --weight-light: 300; --weight-regular: 400; --weight-medium: 500; --weight-display: 480;   /* Mercury restraint: never bold display over a photograph */
+  --text-display: clamp(2.75rem, 1.4rem + 5.6vw, 5.5rem);
+  --text-h1: clamp(2.25rem, 1.45rem + 3.4vw, 4rem);
+  --text-h2: clamp(1.75rem, 1.3rem + 1.9vw, 2.75rem);
+  --text-h3: clamp(1.1875rem, 1.1rem + .4vw, 1.375rem);
+  --text-lead: clamp(1.0625rem, 1rem + .35vw, 1.3125rem);
+  --text-body: 1rem; --text-small: .875rem; --text-micro: .75rem;
+  --leading-display: 1.04; --leading-heading: 1.1; --leading-body: 1.55;
+  --tracking-display: -0.025em; --tracking-heading: -0.02em; --tracking-body: -0.005em; --tracking-micro: .01em;
+  --measure: 58ch;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 72px; --space-9: 112px; --space-10: 160px;
+  --section-y: clamp(64px, 3rem + 4vw, 112px);
+  --section-y-showcase: clamp(96px, 2rem + 9vw, 200px); /* Showcase mode: 120-200px on desktop */ --gutter: clamp(16px, .5rem + 3vw, 48px);
+  --rhythm-minor: 24px;   /* Josh Puckett: one major (--section-y) and one minor unit for vertical rhythm */
+  --container: 1200px; --container-wide: 1440px;
+
+  /* Shape: pill controls, 12px cards, framed floating UI */
+  --radius-frame: 18px; --radius-card: 12px; --radius-input: 999px; --radius-pill: 999px; --frame-border: 1px;
+
+  --ease-out: cubic-bezier(.23,1,.32,1); --ease-in-out: cubic-bezier(.77,0,.175,1); --ease-drawer: cubic-bezier(.32,.72,0,1);
+  --dur-press: 120ms; --dur-fast: 180ms; --dur-base: 240ms; --dur-slow: 900ms; --press-scale: .97;
+
+  /* Colour: deep cool canvas, ivory text (never pure white), one CTA colour */
+  --bg: var(--neutral-60); --bg-raised: var(--neutral-104); --bg-sunken: var(--neutral-36);
+  --ink: var(--neutral-935); --ink-2: var(--neutral-679); --ink-3: var(--neutral-471);
+  --line: var(--neutral-935-a9); --line-strong: var(--neutral-935-a18);
+  --on-ink: var(--neutral-60);
+  --accent: var(--blue-456);          /* CLIENT SLOT: the one CTA colour, sampled from the photograph (dusk blue, moss, ember) */
+  --accent-strong: var(--blue-668);   /* accent as text on the canvas, ≥ 4.5:1 */
+  --accent-soft: var(--blue-456-a18);
+  --on-accent: var(--neutral-1000);
+  --focus: var(--blue-668);
+  --success: var(--green-675); --warning: var(--amber-709); --danger: var(--red-628);
+  --scrim: linear-gradient(180deg, var(--neutral-36-a15) 0%, var(--neutral-36-a35) 55%, var(--neutral-36-a85) 100%);
+  --on-image: var(--neutral-962);
+  --shadow-float: 0 0 0 1px var(--white-a7), 0 24px 60px -24px var(--black-a75);
+  color-scheme: dark;
+
+  /* Component sizes (Dec 4 2026, v2): the literals core/components.css used, now named. Same in every lane; a lane may tune them. */
+  --text-ui-lg: 16px; --text-ui: 15px; --text-ui-sm: 14px; --text-ui-xs: 13px; --text-ui-2xs: 12px;   /* large button; buttons, inputs, checks; labels, nav, tables, menus; help, errors, table heads, dense controls; tooltips */
+  --radius-popover: 12px; --radius-sm: 8px; --radius-dense: 10px; --radius-tag: 6px; --radius-check: 5px;   /* toasts and menus; menu items, skeletons, tooltips, dense inputs; dense buttons; dense chips and focus rings; checkboxes */
+  --on-danger: var(--neutral-1000);
+  --backdrop: var(--neutral-108-a40);
+  --shadow-knob: 0 1px 2px var(--black-a20);
+}
+:root[data-theme="light"] {
+  --bg: var(--neutral-959); --bg-raised: var(--neutral-1000); --bg-sunken: var(--neutral-917);
+  --ink: var(--neutral-83); --ink-2: var(--neutral-405); --ink-3: var(--neutral-580);
+  --line: var(--neutral-83-a8); --line-strong: var(--neutral-83-a15); --on-ink: var(--neutral-1000);
+  --accent: var(--blue-408); --accent-strong: var(--blue-359); --accent-soft: var(--blue-408-a10); --focus: var(--blue-408);
+  --success: var(--green-471); --warning: var(--amber-503); --danger: var(--red-447);
+  --scrim: linear-gradient(180deg, var(--black-a0) 40%, var(--black-a50) 100%);
+  --shadow-float: 0 1px 2px var(--neutral-83-a6), 0 18px 40px -18px var(--neutral-83-a25);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --backdrop: var(--black-a60);   /* dialog backdrop in the dark theme (components v1.5 behaviour, kept) */
+}
+/* Lane helpers */
+/* 1. Full-bleed hero: image or canvas behind, scrim, centred stack, product UI floating at the bottom edge */
+.ds-atmos { position: relative; isolation: isolate; min-height: min(92vh, 960px); display: grid; align-content: center; justify-items: center; text-align: center; padding: calc(var(--section-y) + 40px) var(--gutter) var(--section-y); color: var(--on-image); overflow: hidden; }
+.ds-atmos__media { position: absolute; inset: 0; z-index: -2; }
+.ds-atmos__media > img, .ds-atmos__media > video, .ds-atmos__media > canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ds-atmos::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--scrim); }
+.ds-atmos .ds-lead { color: color-mix(in srgb, var(--on-image) 82%, transparent); margin-inline: auto; }
+/* 2. Floating product UI: real screenshot or component, hairline frame, one soft shadow */
+.ds-float { background: color-mix(in srgb, var(--bg-raised) 92%, transparent); border: 1px solid var(--line-strong); border-radius: var(--radius-frame); box-shadow: var(--shadow-float); overflow: hidden; backdrop-filter: blur(20px) saturate(1.2); -webkit-backdrop-filter: blur(20px) saturate(1.2); }
+.ds-float > img { display: block; width: 100%; height: auto; }
+/* 3. Primary CTA uses the accent in this lane (Mercury). Secondary stays ghost. */
+.ds-atmos .ds-btn--primary, .ds-btn--accent { background: var(--accent); color: var(--on-accent); }
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-press: 0ms; --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --press-scale: 1; }
+  .ds-atmos__media > video { display: none; }   /* poster image stays */
+}

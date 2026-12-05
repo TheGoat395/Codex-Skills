@@ -1,14 +1,14 @@
 # Quick Start
 
-This guide installs the default public skill collection and gives Codex a practical first task.
+Install a public skill collection and give your agent a practical first task.
 
 ## Install
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/TheGoat395/Codex-Skills.git
-cd Codex-Skills
+git clone https://github.com/TheGoat395/Agent-Skills.git
+cd Agent-Skills
 ```
 
 Preview the default install:
@@ -23,14 +23,14 @@ Install the default public core:
 python3 scripts/install_skills.py
 ```
 
-Start a new Codex conversation so skill discovery refreshes.
+These commands use the default Codex skill directory. For another agent, add `--dest` with its skill directory and follow its discovery instructions. See the [agent setup guides](../adapters/README.md).
 
 ## First Prompt
 
 Use the installed skills on a real frontend project:
 
 ```text
-Use the Codex website skills to review my homepage and tell me the highest-impact improvements before launch.
+Use the website skills to review my homepage before launch. Check the mobile layout, keyboard navigation, and primary call to action. Show the highest-impact improvements and how you would verify each one.
 ```
 
 ## Smaller First Install

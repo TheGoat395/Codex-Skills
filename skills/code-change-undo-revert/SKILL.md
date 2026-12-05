@@ -21,6 +21,8 @@ Use these phrases only when the surrounding request establishes code/repository 
 - bring back deleted code
 - compare against the checkpoint
 
+In Claude Code, the session keeps checkpoints of Claude's own file edits (Esc twice from an empty prompt, or `/rewind`, in the terminal app). They restore files Claude edited with its edit tools in this session; they do not cover changes made by shell commands, by other sessions or by the user, so git and backups remain the main route. See the [checkpointing documentation](https://code.claude.com/docs/en/checkpointing).
+
 ## Workflow
 
 1. Inspect the current state.

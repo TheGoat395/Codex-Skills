@@ -7,7 +7,7 @@ description: "Analyze selected sources: Viktor or MotionSites."
 
 ## Purpose
 
-Convert taste references into concrete, verifiable design decisions.
+A reference is useful only once it becomes rules another builder could follow without the link: type, layout, density, media, motion, copy, proof, navigation, rhythm, phone behaviour, and what not to copy.
 
 ## Scoped execution
 
@@ -30,3 +30,11 @@ Resolve `<skill-root>` to this skill folder's actual absolute location; preserve
 ## Optional specialists
 
 reference-motion-reconstruction is optional. Without it, use the bundled reconstruction-manifest guide to record observed phases, trigger, timing, responsive/reduced-motion behavior and missing evidence; do not invent unseen motion.
+
+## Choose and read references
+
+1. Name the site category and the open decision (the whole direction, one section, one interaction).
+2. Pick enough distinct references for that decision; three to seven for a direction study, one for a supplied exact reference.
+3. Open each one in the browser and record what is actually there. Never describe a site from memory or from its reputation; an inaccessible source is reported as inaccessible.
+4. Write steal / adapt / avoid notes per reference, translated to the client's category (a hotel does not become a developer homepage because Vercel was mentioned).
+5. Add the selected traits to the shared design spec. A reference-only request ends with the study.

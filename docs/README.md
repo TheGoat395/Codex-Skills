@@ -1,11 +1,13 @@
 # Documentation
 
-This folder contains practical documentation for installing, evaluating, and maintaining Codex Premium Website Skills.
+Install, evaluate, and maintain the Agent-Skills library in the agent environment you use.
 
 ## Guides
 
-- `quick-start.md` - compact install and first-use flow.
-- `maintainer-workflow.md` - validation, release checks, and evidence levels.
-- `usage-signals.md` - public actions that help users and reviewers evaluate project activity.
-- `../COMPATIBILITY.md` - Codex, Claude Code, Cursor, and Gemini CLI support levels.
-- `../CATALOG.md` - audience-facing catalog of collections and high-value skills.
+- [Quick start](quick-start.md) for installation and a first project task.
+- [Skill catalog](../CATALOG.md) for choosing a collection.
+- [Compatibility](../COMPATIBILITY.md) for installation paths and tool requirements.
+- [Design system](../design-system/README.md) for reusable visual foundations and component styles.
+- [Public catalog review](public-catalog-review.md) for source coverage and selection criteria.
+- [Maintainer workflow](maintainer-workflow.md) for validation, release checks, and evidence.
+- [Usage signals](usage-signals.md) for interpreting public project activity.

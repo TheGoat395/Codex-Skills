@@ -59,7 +59,7 @@ The corpus repeatedly connects visual direction and motion with AI-assisted prod
 - `sellable-web-prompts` searches 1,320 reusable prompt/spec outputs: 440 MotionSites-grounded original reconstructions at each of the three defined sellable tiers.
 - Tier 1 is regular wow-effect; Tier 2 is agency/SaaS; Tier 3 is enterprise design.
 - Every variant carries a public Refero style-system overlay, its source mode, its visual-confidence boundary, and a tier-specific delivery/verification gate.
-- Eleven existing prompt or demo records from a user-owned `Codex-Skills` repository are indexed separately as exact user-owned sources. They remain visually unqualified until inspected.
+- Eleven existing prompt or demo records from a user-owned `Agent-Skills` repository (formerly `Codex-Skills`) are indexed separately as exact user-owned sources. They remain visually unqualified until inspected.
 
 The historical `sellable-web-prompts` tool and its database are not included here. These counts describe the original environment, not installed public capability. Use the bundled catalogs as leads and inspect selected public sources directly.
 

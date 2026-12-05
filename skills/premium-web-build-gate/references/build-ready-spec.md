@@ -58,7 +58,7 @@ Premium pages fail when they become content dumps. Enforce these rules:
 
 Prefer a few decisive moves over many decorative ones:
 
-- Use at most two type families unless a brand system already requires more.
+- One type family by default; two only with a real editorial reason, unless a brand system already requires more.
 - Keep display type meaningful. Do not use huge words as filler or status noise.
 - Avoid repeated card grids, repeated circles, random dots, blobs, generic glowing lines, and decorative effects that do not support the concept.
 - Use visual assets, product UI, geometry, video, or spatial scenes when they clarify the business or motion idea.

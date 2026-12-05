@@ -1,191 +1,75 @@
-# Codex Premium Website Skills
+# Agent-Skills
 
-[![Validate Skills](https://github.com/TheGoat395/Codex-Skills/actions/workflows/validate.yml/badge.svg)](https://github.com/TheGoat395/Codex-Skills/actions/workflows/validate.yml)
-[![Latest Release](https://img.shields.io/github/v/release/TheGoat395/Codex-Skills?label=release)](https://github.com/TheGoat395/Codex-Skills/releases/latest)
+[![Validate Skills](https://github.com/TheGoat395/Agent-Skills/actions/workflows/validate.yml/badge.svg)](https://github.com/TheGoat395/Agent-Skills/actions/workflows/validate.yml)
+[![Latest Release](https://img.shields.io/github/v/release/TheGoat395/Agent-Skills?label=release)](https://github.com/TheGoat395/Agent-Skills/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-An unofficial, open-source, Codex-first Agent Skills library for premium frontend, website, design-engineering, and reliable agent workflows.
+**80 Agent Skills for frontend, accessibility, motion and QA work, and a public benchmark that measures what they change.**
 
-This repository is prepared around a curated `public-core` collection of 80 skills: design direction, frontend implementation, motion, accessibility, QA, content polish, maintainer safety, and agent-quality workflows.
+Each skill captures how an experienced practitioner handles one kind of task: what to check first, which steps to take, what "done" looks like, and how to prove it. They use the open `SKILL.md` format, so the same folders work in Codex, Claude Code, Grok Build, Gemini CLI, Cursor and other compatible agents.
 
-![Codex Skills modular capabilities visualized](assets/codex_skills_modular_capabilities_visualized.png)
+[![The Agent-Skills benchmark site: hidden checks passed with and without the skills](assets/site-hero.png)](https://thegoat395.github.io/Agent-Skills/)
 
-## Works With
+## Measured, not claimed
 
-Built for Codex first. Portable to Agent Skills-compatible workflows and adaptable for Claude Code, Cursor, and Gemini CLI.
+We gave the same coding agent the same three tasks, with and without the library installed, and graded every run with hidden checks it never sees: Playwright, axe-core and Node tests. No human scoring.
 
-| Tool | Support Level | Path |
-|---|---|---|
-| Codex | Native supported | `scripts/install_skills.py` |
-| Claude Code | Native-compatible `SKILL.md` folders | `adapters/claude-code/` |
-| Cursor | Project rules adapter | `adapters/cursor/` |
-| Gemini CLI | Project context adapter | `adapters/gemini-cli/` |
+<!-- RESULTS:START -->
+The first results set publishes on December 5, 2026. The graders are already validated: each task's untouched starting project fails most checks and its reference solution passes all of them.
+<!-- RESULTS:END -->
 
-See `COMPATIBILITY.md` for support levels and setup notes.
-
-## Quick Start
-
-Get value in under 3 minutes:
-
-```bash
-git clone https://github.com/TheGoat395/Codex-Skills.git
-cd Codex-Skills
-python3 scripts/install_skills.py --dry-run
-python3 scripts/install_skills.py
-```
-
-Start a new Codex conversation so skill discovery refreshes, then ask:
-
-```text
-Use the Codex website skills to review my homepage and tell me the highest-impact improvements before launch.
-```
-
-For a smaller first install:
-
-```bash
-python3 scripts/install_skills.py --collection taste-and-build-gates
-```
-
-For the newest reviewed skill changes, use the current `main` branch. Published release archives are versioned snapshots and may predate later fixes. To use a specific published snapshot, download it from [GitHub Releases](https://github.com/TheGoat395/Codex-Skills/releases/latest), extract it, then run the same install commands from the extracted folder.
-
-## Premium Website Showcase
-
-This repository includes a proof-of-output demo gallery:
-
-```text
-examples/premium-website-showcase/gallery/index.html
-```
-
-The showcase contains nine confirmed local websites and hero/portfolio demos generated through the premium website skill workflow. They are meant to show practical potential: install the skills, provide a prompt/reference/spec, and use the workflow to produce polished local frontend artifacts quickly.
-
-See `DEMOS.md` for the complete list, `EVIDENCE.md` for the current evidence summary, and `INSTALL.md` for local install and preview instructions.
-
-## Measured Benchmarks
-
-Two paired baseline-vs-skill-assisted runs are checked in with fixed prompts, saved source, explicit limitations, and scoring against `BENCHMARKS.md`.
-
-| Run | Baseline | Skill-assisted | Change | Evidence |
-|---|---:|---:|---:|---|
-| [Atlas](examples/benchmarks/measured-premium-website-template/runs/2026-07-10-atlas/) | 19/30 | 23/30 | +4 | Source and structural checks |
-| [Signal / Matter](examples/benchmarks/measured-premium-website-template/runs/2026-07-10-signal-matter/) | 23/30 | 28/30 | +5 | Desktop/mobile screenshots and automated Chromium QA |
-
-The Signal / Matter run used the same prompt, model, and three-file constraint in isolated directories. Both conditions were capable; the assisted workflow produced stronger visual differentiation, implementation detail, accessible state language, and first-viewport behavior. These are repository rubric scores, not an OpenAI evaluation, endorsement, or universal causal claim.
-
-## Share Your Work
-
-Used these skills on a real project? [Open a Showcase issue](https://github.com/TheGoat395/Codex-Skills/issues/new?template=showcase.yml) with the skills used, what changed, and any screenshots, links, or workflow notes that would help others evaluate the library.
-
-For stronger evidence, submit a measured benchmark using `examples/benchmarks/measured-premium-website-template/`.
-
-## What This Is
-
-- A domain-specific Codex skill pack for modern website and app work.
-- A Codex-first skill library with adapter paths for Claude Code, Cursor, and Gemini CLI workflows.
-- A curated public core, not a loose dump of every local skill.
-- A practical toolkit for React, Next.js, Tailwind, GSAP/Motion, QA, copy, accessibility, source research, visual polish, and evidence-led agent work.
-- A repo designed to be inspected, installed selectively, benchmarked, and improved in public.
-
-## What This Is Not
-
-- Not an official OpenAI project.
-- Not a guarantee that Codex will produce perfect design or production-ready code without review.
-- Not a replacement for project context, real assets, rendered browser inspection, accessibility testing, or engineering judgment.
-- Not a reason to install every skill at once. The default install is `public-core`.
-- Not a security guarantee. Inspect the repo and installer before running anything.
-
-## Repository Contents
-
-- `skills/` contains individual Codex skill folders.
-- `COMPATIBILITY.md` documents Codex, Claude Code, Cursor, and Gemini CLI usage paths.
-- `CATALOG.md` gives a cleaner audience-facing map of collections and high-value skills.
-- `adapters/` contains Claude Code, Cursor, and Gemini CLI adapter guidance.
-- `curated_collections.json` defines the default 80-skill public core and smaller installable subcollections.
-- `scripts/install_skills.py` installs `public-core` by default or selected collections with `--collection`.
-- `THIRD_PARTY_NOTICES.md` records license and notice expectations for the public core.
-- `EVIDENCE.md`, `BENCHMARKS.md`, `SKILL_QUALITY_STANDARD.md`, and `SECURITY.md` define how this repo should be evaluated and maintained.
-- `manifest.json` and `SKILL_INVENTORY.md` are generated inventory files and should be regenerated before a public release.
-- `examples/premium-website-showcase/` contains the local proof-of-output gallery and demo preview files.
-- `DEMOS.md` documents the confirmed demo set and local preview paths.
-- `INSTALL.md` gives a compact install and demo-preview flow.
-- `MAINTAINERS.md`, `docs/maintainer-workflow.md`, and `docs/usage-signals.md` document release checks, evidence levels, and public usage signals.
+Every check from every run, the agent's actual output, the method and the limits are on the **[benchmark site](https://thegoat395.github.io/Agent-Skills/)**. The harness is in [`bench/`](bench/), so you can rerun it, or add a task of your own.
 
 ## Install
 
-Clone the repo, inspect it, then dry-run the default public core:
-
 ```bash
-python3 scripts/install_skills.py --dry-run
+git clone https://github.com/TheGoat395/Agent-Skills.git
+cd Agent-Skills
+python3 scripts/install_skills.py --dry-run     # preview
+python3 scripts/install_skills.py               # all 80 skills, into Codex
 ```
 
-Install the default 80-skill public core:
+For another agent, point `--dest` at its skill folder, for example `~/.grok/skills` for Grok Build or `~/.claude/skills` for Claude Code. The installer never overwrites an existing skill unless you pass `--replace`, and backs up anything it replaces. Setup for each agent: [COMPATIBILITY.md](COMPATIBILITY.md).
 
-```bash
-python3 scripts/install_skills.py
+Then give your agent a real job:
+
+```text
+Review our SaaS landing page for launch. Check the mobile layout, keyboard access and the primary call to action. Fix what would block a customer, and show how you verified it.
 ```
 
-Install a focused collection:
+## What's inside
 
-```bash
-python3 scripts/install_skills.py --collection motion-core --dry-run
-python3 scripts/install_skills.py --collection motion-core
-```
+Install everything, or only the collection a project needs with `--collection <name>`.
 
-List available collections:
+| Collection | Skills | For |
+|---|---:|---|
+| `taste-and-build-gates` | 13 | Design direction, build gates, anti-generic review, browser inspection, handoff |
+| `visual-direction` | 12 | References, art direction, typography, color, layout, imagery |
+| `frontend-implementation` | 15 | React, Next.js, Tailwind, UI primitives, state, forms, accessibility |
+| `qa-production-core` | 8 | Accessibility, performance, responsive, cross-browser, visual regression, SEO |
+| `motion-core` | 12 | Motion language, easing, jank prevention, reduced motion, GSAP performance |
+| `content-conversion-core` | 7 | Specific copy, information architecture, CTA language, proof without fabrication |
+| `maintainer-safety-core` | 3 | Checkpoints before risky edits, safe undo and revert, install-safety review |
+| `agent-quality-core` | 10 | Critical thinking, research, debugging, evaluation, verification before "done" |
 
-```bash
-python3 scripts/install_skills.py --list-collections
-```
+The full map is in [CATALOG.md](CATALOG.md). The repository also ships a framework-independent [design system](design-system/README.md): five interchangeable token foundations and one shared component layer.
 
-Replace existing skills only after review:
+## How each skill is held to account
 
-```bash
-python3 scripts/install_skills.py --replace
-```
+Every skill in the public core is reviewed against the [skill quality standard](SKILL_QUALITY_STANDARD.md):
 
-The installer uses `$CODEX_HOME/skills` when `CODEX_HOME` is set, otherwise `~/.codex/skills`; an explicit `--dest` takes precedence. It skips existing skills by default. When `--replace` is used, existing skill folders are moved into a timestamped backup folder inside the selected destination.
+- a narrow trigger, so agents load it only when it applies;
+- concrete steps instead of taste words;
+- explicit limits on when it should not run;
+- no hidden network, filesystem or dependency side effects;
+- a way to verify the result when it changes code, UI or workflow state.
 
-After installing, start a new Codex conversation so skill discovery refreshes.
+The [quality audit](docs/public-quality-audit-2026-09-08.md) reviewed all 80 skills, their references and their helper scripts. CI validates the catalog on every push, and CodeQL scans the code.
 
-## Public Core Collections
+## Contributing
 
-- `public-core`: the full 80-skill public release.
-- `taste-and-build-gates`: design direction, build gates, anti-generic review, browser inspection, handoff.
-- `visual-direction`: references, art direction, typography, color, layout, imagery.
-- `frontend-implementation`: React, Next.js, Tailwind, primitives, states, forms, accessibility.
-- `qa-production-core`: accessibility, performance, responsive, cross-browser, visual regression, SEO.
-- `motion-core`: motion language, React motion, easing, jank prevention, reduced motion, GSAP performance.
-- `content-conversion-core`: copy, IA, CTA language, conversion polish, proof.
-- `maintainer-safety-core`: checkpoint, undo/revert, install-safety review.
-- `agent-quality-core`: critical and logical thinking, creativity, research, evidence reconciliation, debugging, agent architecture, memory provenance, evaluation, and completion verification.
+The most useful contributions are evidence: a benchmark task that the skills should help with (fixture, prompt, hidden grader and a reference that scores 100%), or a report of a skill that misfired in a real project. See [CONTRIBUTING.md](CONTRIBUTING.md) and [open an issue](https://github.com/TheGoat395/Agent-Skills/issues/new/choose).
 
-See `CATALOG.md` for the audience-facing catalog and `CURATED_COLLECTIONS.md` for the full map.
+## License
 
-## Quality Bar
-
-Every skill should have:
-
-- a narrow trigger and clear description
-- concrete actions rather than vague taste language
-- explicit boundaries for when it should not run
-- no hidden network, filesystem, or dependency side effects
-- project-local dependency guidance
-- verification steps when it changes code, frontend output, or agent workflow state
-
-See `SKILL_QUALITY_STANDARD.md` for contribution criteria.
-
-## Licensing
-
-The root `LICENSE` covers original repository packaging, docs, scripts, and skills that do not carry separate notices. If a skill folder includes a more specific notice, that notice controls for that folder. See `THIRD_PARTY_NOTICES.md`.
-
-## Benchmarking
-
-The goal is not to claim that more skills automatically make better output. The goal is to show measurable workflow improvement. Benchmarks should compare the same task with and without selected skill collections, including screenshots, build logs, accessibility checks, browser QA notes, and final code links.
-
-Use `BENCHMARKS.md`, `examples/README.md`, and `examples/benchmarks/measured-premium-website-template/` as the reporting protocol. Atlas is the first source-checked comparison; Signal / Matter adds rendered desktop/mobile evidence and automated Chromium QA. Future runs should preserve the same controls and disclose operator corrections and browser limitations.
-
-## Open Source Positioning
-
-This project is best described as:
-
-> An open-source Codex skill library for premium frontend, website, design-engineering, and evidence-led agent workflows.
-
-The strongest public contribution is not the size of the library. It is the curation: an installable public core, focused groups, quality standards, safety policy, benchmarks, examples, and real maintenance practices for people building with Codex.
+MIT for this repository's packaging, documentation, scripts and original skills. Some skills carry their own notices; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The benchmark site uses Geist under the SIL Open Font License.

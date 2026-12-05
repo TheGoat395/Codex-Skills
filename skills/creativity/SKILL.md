@@ -31,6 +31,8 @@ Identify what kind of change is needed:
 
 If installed, `creative-direction-divergence` can own a formal website direction study and `cross-domain-creative-divergence` a business or campaign brief. Neither is required by this public collection. Otherwise use the search, development and selection references below, adapting evaluation criteria to the brief. Preserve an already selected direction unless revisiting it is in scope.
 
+For a formal business, campaign or brand creative brief (three to five independent directions from the audience tension, critiqued, then one brief), read [business, campaign and brand concepts](references/business-and-brand-concepts.md).
+
 ## Frame a useful search space
 
 Record:

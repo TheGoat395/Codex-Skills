@@ -1,0 +1,243 @@
+/* Shared component layer for the lane systems (paper, ink, gallery, linen, atmosphere). Requires one lane tokens.css, v2 or later. Prefix: ds-.
+   v1.6 (Dec 4 2026): Layer 3 of the three token layers. Binds to purpose tokens only: no raw colour, type size or radius here.
+   Spacing policy: 4px steps, 2px half-steps up to 16px inside controls; statement 28 → 44.
+   Apart from those, every value is the one v1.5 used (verified by screenshot and computed-style diff); v1.5 hard-coded them, v2 lanes name them (--text-ui*, --radius-popover/sm/dense/tag/check, --on-danger, --backdrop, --shadow-knob). */
+
+/* Base */
+.ds-root, .ds-root body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: var(--text-body); line-height: var(--leading-body); letter-spacing: var(--tracking-body); -webkit-font-smoothing: antialiased; }
+.ds-root :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+/* v1.3: lanes may set --font-display (a second family for display, H1 and H2) and --radius-btn; both fall back to the single-family, pill defaults. */
+.ds-display, .ds-h1, .ds-h2 { font-family: var(--font-display, inherit); }
+.ds-display { font-size: var(--text-display); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); line-height: var(--leading-display); text-wrap: balance; }
+.ds-h1 { font-size: var(--text-h1); font-weight: var(--weight-display); letter-spacing: -0.035em; line-height: 1.05; text-wrap: balance; }
+.ds-h2 { font-size: var(--text-h2); font-weight: var(--weight-display); letter-spacing: var(--tracking-heading); line-height: var(--leading-heading); text-wrap: balance; }
+.ds-h3 { font-size: var(--text-h3); font-weight: var(--weight-medium); letter-spacing: -0.02em; line-height: 1.25; }
+.ds-statement { font-size: var(--text-statement, var(--text-h2)); font-weight: var(--weight-regular); letter-spacing: -0.03em; line-height: 1.15; }   /* 28 → 44 with the h2 size (v1.6; was a 22 → 36 literal) */
+@media (min-width: 64rem) { .ds-statement { font-weight: var(--weight-light); } }   /* light only where the size passes 40px */
+.ds-lead { font-size: var(--text-lead); color: var(--ink-2); line-height: 1.5; max-width: 46ch; text-wrap: pretty; }
+.ds-body { max-width: var(--measure); text-wrap: pretty; }
+.ds-small { font-size: var(--text-small); color: var(--ink-2); line-height: 1.45; }
+.ds-num { font-variant-numeric: tabular-nums; }
+.ds-container { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.ds-section { padding-block: var(--section-y); }
+.ds-section--showcase { padding-block: var(--section-y-showcase, clamp(96px, 2rem + 9vw, 200px)); } /* Showcase mode */
+
+/* Button */
+.ds-btn { --h: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--h); padding: 0 20px; border-radius: var(--radius-btn, var(--radius-pill)); border: 1px solid transparent; font: var(--weight-medium) var(--text-ui)/1 var(--font-sans); letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.ds-btn:active { transform: scale(var(--press-scale)); }
+.ds-btn--sm { --h: 36px; padding: 0 14px; font-size: var(--text-ui-sm); }
+.ds-btn--lg { --h: 52px; padding: 0 24px; font-size: var(--text-ui-lg); }
+.ds-btn--primary { background: var(--ink); color: var(--on-ink); }
+.ds-btn--primary:hover { background: color-mix(in srgb, var(--ink) 86%, var(--bg)); }
+.ds-btn--secondary { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); } /* tone fill, no outline (Oct 21 2026 decision 3) */
+.ds-btn--secondary:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.ds-btn--ghost { background: transparent; color: var(--ink-2); }
+.ds-btn--ghost:hover { color: var(--ink); }
+.ds-btn--danger { background: var(--danger); color: var(--on-danger); }
+.ds-btn:disabled, .ds-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; transform: none; }
+.ds-btn[aria-busy="true"] { cursor: progress; }
+.ds-btn[aria-busy="true"]::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: ds-spin .7s linear infinite; }
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+
+/* Link */
+.ds-link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; text-underline-offset: .3em; transition: text-decoration-color var(--dur-fast) var(--ease-out); }
+.ds-link:hover { text-decoration-color: currentColor; }
+
+/* Field */
+.ds-field { display: grid; gap: 6px; }
+.ds-field > label { font-size: var(--text-ui-sm); font-weight: var(--weight-medium); }
+.ds-input, .ds-select, .ds-textarea { width: 100%; font: 400 var(--text-ui)/1.4 var(--font-sans); color: var(--ink); background: var(--bg-raised); border: 1px solid var(--line-strong); border-radius: var(--radius-input); min-height: 44px; padding: 0 14px;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
+.ds-card .ds-input, .ds-card .ds-select, .ds-card .ds-textarea { background: var(--bg); }
+.ds-textarea { min-height: 96px; padding: 12px 14px; resize: vertical; }
+.ds-input::placeholder, .ds-textarea::placeholder { color: var(--ink-3); }
+.ds-input:focus, .ds-select:focus, .ds-textarea:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px var(--accent-soft); }
+.ds-input[aria-invalid="true"], .ds-textarea[aria-invalid="true"] { border-color: var(--danger); }
+.ds-input:disabled, .ds-select:disabled, .ds-textarea:disabled { background: var(--bg-sunken); color: var(--ink-3); }
+.ds-help { font-size: var(--text-ui-xs); color: var(--ink-2); }
+.ds-error { font-size: var(--text-ui-xs); color: var(--danger); }
+
+/* Checkbox / radio */
+.ds-check { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--text-ui); cursor: pointer; }
+.ds-check input { appearance: none; margin: 0; width: 18px; height: 18px; border: 1.5px solid var(--line-strong); border-radius: var(--radius-check); background: var(--bg-raised); display: grid; place-content: center; transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+.ds-check input[type="radio"] { border-radius: 50%; }
+.ds-check input:checked { background: var(--ink); border-color: var(--ink); }
+.ds-check input[type="checkbox"]:checked::after { content: ""; width: 9px; height: 5px; border: 2px solid var(--on-ink); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.ds-check input[type="radio"]:checked::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--on-ink); }
+
+/* Chip / badge */
+.ds-chip { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-micro); font-weight: var(--weight-medium); letter-spacing: var(--tracking-micro); line-height: 1.3; color: var(--ink-2); background: var(--bg-raised); border-radius: var(--radius-pill); padding: 4px 10px; }
+.ds-card .ds-chip { background: var(--bg); }
+.ds-chip[data-status]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); }
+.ds-chip[data-status="success"]::before { background: var(--success); }
+.ds-chip[data-status="warning"]::before { background: var(--warning); }
+.ds-chip[data-status="danger"]::before { background: var(--danger); }
+.ds-chip[data-status="new"]::before { background: var(--accent); }
+
+/* Card / frame */
+.ds-card { background: var(--bg-raised); border-radius: var(--radius-card); padding: 24px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.ds-card--bordered { background: var(--bg-sunken); } /* kept name; now a tone step, no line */
+a.ds-card { color: inherit; text-decoration: none; transition: background-color var(--dur-fast) var(--ease-out); }
+a.ds-card:hover { background: color-mix(in srgb, var(--ink) 4%, var(--bg-raised)); }
+.ds-card__footer { padding-top: 12px; margin-top: 4px; }
+.ds-frame { background: var(--bg-raised); border-radius: var(--radius-frame); padding: var(--frame-border); margin: 0; }
+.ds-frame > img, .ds-frame > video, .ds-frame__media { display: block; width: 100%; height: auto; border-radius: calc(var(--radius-frame) - var(--frame-border)); background: var(--bg-sunken); }
+.ds-frame > figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 12px 10px 6px; font-size: var(--text-ui-sm); color: var(--ink-2); }
+.ds-frame > figcaption b { color: var(--ink); font-weight: var(--weight-medium); }
+@media (max-width: 767px) { .ds-card { padding: 20px; } }
+
+/* Nav */
+.ds-nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; display: flex; justify-content: center; gap: 8px; padding-block: 12px; }
+.ds-nav__group { display: flex; align-items: center; gap: 2px; background: var(--bg-raised); border-radius: var(--radius-pill); padding: 4px; }
+.ds-nav__group a:not(.ds-btn) { font-size: var(--text-ui-sm); font-weight: var(--weight-medium); color: var(--ink-2); text-decoration: none; padding: 8px 12px; border-radius: var(--radius-pill); transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+.ds-nav__group a:not(.ds-btn):hover { color: var(--ink); background: var(--bg); }
+.ds-nav__group a[aria-current="page"] { color: var(--ink); }
+@media (max-width: 767px) { .ds-nav__links { display: none; } }
+
+/* Table / list */
+.ds-table { width: 100%; border-collapse: collapse; font-size: var(--text-ui-sm); font-variant-numeric: tabular-nums; }
+.ds-table th { font-size: var(--text-ui-xs); font-weight: var(--weight-medium); color: var(--ink-2); text-align: left; background: var(--bg-sunken); padding: 10px 14px; }
+.ds-table th:first-child { border-top-left-radius: var(--radius-input); border-bottom-left-radius: var(--radius-input); }
+.ds-table th:last-child { border-top-right-radius: var(--radius-input); border-bottom-right-radius: var(--radius-input); }
+.ds-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.ds-table td[data-num], .ds-table th[data-num] { text-align: right; }
+.ds-table tbody tr:hover td { background: var(--bg); }
+.ds-table-wrap { overflow-x: auto; }
+
+/* Segmented control / tabs */
+.ds-segmented { justify-self: start; align-self: start; display: inline-flex; gap: 2px; padding: 4px; background: var(--bg-sunken); border-radius: var(--radius-pill); }
+.ds-segmented button { appearance: none; border: 0; background: transparent; font: var(--weight-medium) var(--text-ui-sm)/1 var(--font-sans); color: var(--ink-2); padding: 8px 14px; border-radius: var(--radius-pill); cursor: pointer; transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+.ds-segmented button[aria-pressed="true"], .ds-segmented button[aria-selected="true"] { background: var(--bg-raised); color: var(--ink); }
+.ds-tabs { overflow-x: auto; display: flex; gap: 20px; border-bottom: 1px solid var(--line); }
+.ds-tabs a, .ds-tabs button { appearance: none; background: none; border: 0; font: var(--weight-medium) var(--text-ui-sm)/1 var(--font-sans); color: var(--ink-2); padding: 12px 0; text-decoration: none; box-shadow: inset 0 -2px 0 transparent; cursor: pointer; }
+.ds-tabs [aria-selected="true"], .ds-tabs [aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+
+/* Toast / dialog / menu */
+.ds-toast { display: flex; align-items: center; gap: 12px; background: var(--bg-raised); color: var(--ink); border-radius: var(--radius-popover); box-shadow: var(--shadow-float); padding: 12px 16px; font-size: var(--text-ui-sm); animation: ds-toast-in var(--dur-base) var(--ease-out); }
+@keyframes ds-toast-in { from { opacity: 0; transform: translateY(8px); } }
+.ds-dialog { border: 0; background: var(--bg-raised); color: var(--ink); border-radius: var(--radius-frame); box-shadow: var(--shadow-float); width: min(520px, calc(100% - 32px)); padding: 28px; }
+.ds-dialog[open] { animation: ds-pop var(--dur-base) var(--ease-out); }
+.ds-dialog::backdrop { background: var(--backdrop); }   /* each lane sets --backdrop per theme */
+.ds-dialog__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
+.ds-menu { background: var(--bg-raised); border-radius: var(--radius-popover); box-shadow: var(--shadow-float); padding: 4px; min-width: 200px; transform-origin: var(--transform-origin, top left); animation: ds-pop var(--dur-fast) var(--ease-out); }
+.ds-menu a, .ds-menu button { display: block; width: 100%; text-align: left; appearance: none; border: 0; background: none; font: 400 var(--text-ui-sm)/1.3 var(--font-sans); color: var(--ink); padding: 8px 12px; border-radius: var(--radius-sm); text-decoration: none; cursor: pointer; }
+.ds-menu a:hover, .ds-menu button:hover { background: var(--bg); }
+@keyframes ds-pop { from { opacity: 0; transform: scale(.96); } }
+
+/* Skeleton / empty */
+.ds-skeleton { background: var(--bg-sunken); border-radius: var(--radius-sm); position: relative; overflow: hidden; }
+.ds-skeleton::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--bg-raised) 55%, transparent), transparent); transform: translateX(-100%); animation: ds-shimmer 1.4s infinite; }
+@keyframes ds-shimmer { to { transform: translateX(100%); } }
+.ds-empty { display: grid; gap: 12px; justify-items: start; padding: 32px; background: var(--bg-sunken); border-radius: var(--radius-card); color: var(--ink-2); font-size: var(--text-ui-sm); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-skeleton::after, .ds-btn[aria-busy="true"]::before { animation: none; }
+  .ds-toast, .ds-dialog[open], .ds-menu { animation: none; }
+}
+
+/* v1.1 additions (Oct 9 2026 research round 2) */
+/* App density (rico's cheatsheet; Kargul app repos): 32px controls, radius 10, 40px rows. Use inside dashboards only; marketing keeps 44px targets. */
+.ds-dense .ds-btn { --h: 32px; padding: 0 12px; font-size: var(--text-ui-xs); border-radius: var(--radius-dense); }
+.ds-dense .ds-input, .ds-dense .ds-select { min-height: 32px; font-size: var(--text-ui-xs); border-radius: var(--radius-sm); padding: 0 10px; }
+.ds-dense .ds-table td { padding: 0 12px; height: 40px; }
+.ds-dense .ds-chip { height: 20px; padding: 0 8px; border-radius: var(--radius-tag); }
+/* Blur field (Hamad): 2-3 soft shapes blurred into a calm backdrop. Static by default. Colours come from tokens. */
+.ds-blurfield { position: relative; isolation: isolate; overflow: hidden; }
+.ds-blurfield::before { content: ""; position: absolute; inset: -20%; z-index: -1; filter: blur(clamp(60px, 9vw, 120px)); opacity: .55;
+  background: radial-gradient(40% 50% at 25% 35%, var(--accent-soft), transparent 70%), radial-gradient(35% 45% at 75% 65%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%); }
+/* Wordmark footer (footer.design / Trove / uisabor Fintec): one oversized faded brand name, not decoration elsewhere */
+.ds-footer-wordmark { font-size: clamp(4rem, 18vw, 16rem); font-weight: var(--weight-display); letter-spacing: -0.05em; line-height: .8; color: var(--line-strong); user-select: none; overflow: hidden; white-space: nowrap; }
+
+/* v1.2 additions: checklist gaps (designsystemchecklist.com audit, Oct 9 2026) */
+/* Accordion: native <details>. FAQ default for client sites. Icon rotates; content keeps its own rhythm. */
+.ds-accordion { display: grid; gap: 8px; }
+.ds-accordion details { background: var(--bg-raised); border-radius: var(--radius-card); padding-inline: 20px; }
+.ds-accordion summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; padding: 12px 0; font-weight: var(--weight-medium); cursor: pointer; }
+.ds-accordion summary::-webkit-details-marker { display: none; }
+.ds-accordion summary::after { content: ""; width: 10px; height: 10px; flex: none; border-right: 1.5px solid var(--ink-2); border-bottom: 1.5px solid var(--ink-2); transform: rotate(45deg) translateY(-3px); transition: transform var(--dur-fast) var(--ease-out); }
+.ds-accordion details[open] summary::after { transform: rotate(-135deg) translateY(-3px); }
+.ds-accordion summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-tag); }
+.ds-accordion details > :not(summary) { margin: 0 0 20px; color: var(--ink-2); max-width: var(--measure); }
+/* Alert: inline, persistent message. Toasts are only for transient confirmations. */
+.ds-alert { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding: 14px 16px; border-radius: var(--radius-card); background: var(--bg-raised); border: 1px solid var(--line-strong); font-size: var(--text-small); }
+.ds-alert::before { content: ""; grid-row: span 2; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--ink-2); }
+.ds-alert[data-tone="success"]::before { background: var(--success); } .ds-alert[data-tone="warning"]::before { background: var(--warning); } .ds-alert[data-tone="danger"]::before { background: var(--danger); }
+.ds-alert > b { font-weight: var(--weight-medium); color: var(--ink); } .ds-alert > p { margin: 0; color: var(--ink-2); }
+/* Avatar: photo or initials; never a generic silhouette icon. */
+.ds-avatar { --s: 32px; width: var(--s); height: var(--s); border-radius: 50%; display: inline-grid; place-items: center; overflow: hidden; flex: none; background: var(--bg-sunken); color: var(--ink-2); font-size: calc(var(--s) * .4); /* ds-audit: allow off-size initials scale with the avatar */ font-weight: var(--weight-medium); }
+.ds-avatar > img { width: 100%; height: 100%; object-fit: cover; }
+/* Breadcrumbs: <nav aria-label="Breadcrumb"><ol>. Separator is a slash in ink-3, not a decorative glyph. */
+.ds-breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; font-size: var(--text-small); color: var(--ink-2); }
+.ds-breadcrumbs li + li::before { content: "/"; margin-right: 6px; color: var(--ink-3); }
+.ds-breadcrumbs a { color: inherit; text-decoration: none; } .ds-breadcrumbs a:hover { color: var(--ink); }
+.ds-breadcrumbs [aria-current="page"] { color: var(--ink); }
+/* Divider */
+.ds-divider { border: 0; height: 1px; background: var(--line); margin: var(--rhythm-minor, 24px) 0; }
+/* Switch: a checkbox with role="switch"; 44px hit area via the label. */
+.ds-switch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-size: var(--text-ui); }
+.ds-switch input { appearance: none; margin: 0; width: 36px; height: 22px; border-radius: var(--radius-pill); background: var(--line-strong); position: relative; flex: none; transition: background-color var(--dur-fast) var(--ease-out); }
+.ds-switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg-raised); box-shadow: var(--shadow-knob); transition: transform var(--dur-fast) var(--ease-out); }
+.ds-switch input:checked { background: var(--ink); } .ds-switch input:checked::after { transform: translateX(14px); }
+.ds-switch input:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+/* Tooltip: hover/focus label for icon-only controls. Delay first, instant after (Emil). Use title-less markup: <span class="ds-tooltip" data-tip="Copy link">. */
+.ds-tooltip { position: relative; display: inline-flex; }
+.ds-tooltip::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translate(-50%, 4px) scale(.97); transform-origin: bottom center; white-space: nowrap; font-size: var(--text-ui-2xs); font-weight: var(--weight-medium); color: var(--on-ink); background: var(--ink); padding: 6px 8px; border-radius: var(--radius-sm); opacity: 0; pointer-events: none; transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); transition-delay: 0ms; z-index: 30; }
+.ds-tooltip:hover::after, .ds-tooltip:focus-within::after { opacity: 1; transform: translate(-50%, 0) scale(1); transition-delay: 400ms; }
+/* Progress */
+.ds-progress { appearance: none; width: 100%; height: 6px; border: 0; border-radius: var(--radius-pill); background: var(--bg-sunken); overflow: hidden; }
+.ds-progress::-webkit-progress-bar { background: var(--bg-sunken); } .ds-progress::-webkit-progress-value { background: var(--ink); border-radius: var(--radius-pill); } .ds-progress::-moz-progress-bar { background: var(--ink); border-radius: var(--radius-pill); }
+/* Pagination: numbers in tabular figures; current page is ink-filled. */
+.ds-pagination { display: flex; gap: 4px; align-items: center; font-variant-numeric: tabular-nums; }
+.ds-pagination a, .ds-pagination span { min-width: 36px; height: 36px; display: inline-grid; place-items: center; padding: 0 8px; border-radius: var(--radius-pill); color: var(--ink-2); text-decoration: none; font-size: var(--text-small); }
+.ds-pagination a:hover { background: var(--bg-sunken); color: var(--ink); }
+.ds-pagination [aria-current="page"] { background: var(--ink); color: var(--on-ink); }
+/* Carousel: CSS scroll-snap, no JS required; arrows optional. Never auto-advance. */
+.ds-carousel { display: grid; grid-auto-flow: column; grid-auto-columns: min(85%, 380px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); padding-bottom: 8px; scrollbar-width: thin; overscroll-behavior-x: contain; }
+.ds-carousel > * { scroll-snap-align: start; min-width: 0; }
+
+/* v1.4 motion layer (Oct 12 2026). Values measured in the browser on 15 reference sites:
+   kargul.studio, amtrades.com (Kargul), linear.app, vercel.com, intercom.com, attio.com, mercury.com, apple.com/iphone,
+   stripe.com, antimetal.com, heidihealth.com, lassie.ai, owner.com, webflow.com, framer.com.
+   What they share:
+   - two tiers: state changes at 100–300 ms (product sites 100–160, marketing sites 200–300); entrances at 500–1200 ms;
+   - a standard curve for state changes and a strong ease-out (quart or quint) for entrances;
+   - colour and opacity are animated far more than transform; layout properties almost never;
+   - at most one slow ambient loop per view (Linear's grid dots 2.8 s, Attio's radar 3.6 s, Antimetal's pulse 2 s);
+   - no animation library on most of them (GSAP only on the two Webflow builds). CSS and the Web Animations API are enough.
+   Lanes may override any of these tokens. */
+:where(:root) {
+  --dur-hover: 150ms;                               /* colour, opacity, border on hover and focus */
+  --dur-reveal: 700ms;                              /* an element entering the viewport (Kargul 500–650, Antimetal 700, Heidi 800) */
+  --dur-scene: 1000ms;                              /* one orchestrated page moment (AM Trades 900–1200, Stripe 1200) */
+  --ease-standard: cubic-bezier(.4, 0, .2, 1);      /* Vercel, Mercury, Heidi, Antimetal, Lassie */
+  --ease-out-quart: cubic-bezier(.25, 1, .5, 1);    /* Stripe, Kargul */
+  --stagger: 60ms; --reveal-y: 12px; --ambient-period: 3600ms;
+}
+.ds-hover { transition: color var(--dur-hover) var(--ease-standard), background-color var(--dur-hover) var(--ease-standard), border-color var(--dur-hover) var(--ease-standard), opacity var(--dur-hover) var(--ease-standard); }
+/* Reveal on scroll. Content is hidden only when the page has confirmed that scripting works (html.ds-motion), so nothing stays invisible if the script fails.
+   Script: document.documentElement.classList.add('ds-motion');
+           const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+           document.querySelectorAll('.ds-reveal').forEach(el => io.observe(el)); */
+.ds-motion .ds-reveal { opacity: 0; transform: translateY(var(--reveal-y)); transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); transition-delay: calc(var(--i, 0) * var(--stagger)); }
+.ds-motion .ds-reveal.is-in { opacity: 1; transform: none; }
+.ds-stagger > :nth-child(2) { --i: 1; } .ds-stagger > :nth-child(3) { --i: 2; } .ds-stagger > :nth-child(4) { --i: 3; } .ds-stagger > :nth-child(5) { --i: 4; } .ds-stagger > :nth-child(n+6) { --i: 5; }
+/* One ambient loop per view at most, on the hero visual only. Never on text or buttons. */
+.ds-ambient { animation: ds-ambient var(--ambient-period) ease-in-out infinite; }
+@keyframes ds-ambient { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) {
+  :where(:root) { --dur-hover: 0ms; --dur-reveal: 0ms; --dur-scene: 0ms; --stagger: 0ms; --reveal-y: 0px; }
+  .ds-motion .ds-reveal { opacity: 1; transform: none; transition: none; }
+  .ds-ambient { animation: none; }
+  .ds-hover { transition: none; }
+}
+
+
+[data-mode="showcase"] { --section-y: var(--section-y-showcase, clamp(96px, 2rem + 9vw, 200px)); --stagger: 70ms; --reveal-y: 20px; }
+[data-mode="showcase"] .ds-display--statement { font-size: clamp(3rem, 1.4rem + 5.6vw, 6.25rem); letter-spacing: -0.045em; line-height: 0.96; }
+.ds-motion[data-mode="showcase"] .ds-section > *, .ds-motion [data-mode="showcase"] .ds-section > * { opacity: 0; transform: translateY(var(--reveal-y)); transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); transition-delay: calc(var(--i, 0) * var(--stagger)); }
+.ds-motion[data-mode="showcase"] .ds-section > .is-in, .ds-motion [data-mode="showcase"] .ds-section > .is-in { opacity: 1; transform: none; }
+[data-mode="showcase"] .ds-section > :nth-child(2) { --i: 1; } [data-mode="showcase"] .ds-section > :nth-child(3) { --i: 2; } [data-mode="showcase"] .ds-section > :nth-child(n+4) { --i: 3; }
+@media (prefers-reduced-motion: reduce) {
+  .ds-motion[data-mode="showcase"] .ds-section > *, .ds-motion [data-mode="showcase"] .ds-section > * { opacity: 1; transform: none; transition: none; }
+}

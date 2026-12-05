@@ -1,4 +1,4 @@
-# Codex Premium Website Skills Context
+# Agent-Skills Context for Gemini CLI
 
 Use this context when working on websites, landing pages, portfolios, product UI, frontend components, motion systems, accessibility, responsive QA, or final delivery.
 

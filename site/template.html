@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent-Skills: 80 Agent Skills, measured on real work</title>
+<meta name="description" content="An open library of 80 Agent Skills for frontend, accessibility and QA work. The same coding agent, prompt and model, with and without the library, on three production tasks. {{N_RUNS}} runs scored by hidden graders. Every check is published.">
+<meta property="og:title" content="Agent-Skills: 80 Agent Skills, measured on real work">
+<meta property="og:description" content="{{OVERALL_B}} of hidden checks passed without the skills, {{OVERALL_S}} with them. {{N_RUNS}} runs, three tasks, every check published.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="mark" href="#top" aria-label="Agent-Skills, top of page">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="9" height="9" rx="2.5" fill="currentColor"/><rect x="12" y="1" width="9" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1" y="12" width="9" height="9" rx="2.5" fill="currentColor"/><rect x="12" y="12" width="9" height="9" rx="2.5" fill="var(--accent)"/></svg>
+      <span>Agent-Skills</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#library">Library</a>
+      <a href="#results">Results</a>
+      <a href="#checks">Checks</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#method">Method</a>
+      <a class="btn btn-quiet" href="https://github.com/TheGoat395/Agent-Skills">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-in">
+      <h1>80 skills, measured<br> on real work</h1>
+      <div class="hero-copy">
+        <p class="lede">An open library of 80 Agent Skills for frontend, accessibility and QA work, tested on the same agent with and without it. {{N_RUNS}} runs, scored by hidden checks.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#checks">Inspect every check</a>
+          <a class="btn btn-quiet" href="#install">Install the skills</a>
+        </div>
+      </div>
+      <figure class="score" aria-labelledby="score-cap">
+        <div class="score-row">
+          <div class="score-cell">
+            <span class="score-label"><span class="key b"></span>Without skills</span>
+            <span class="score-num">{{OVERALL_B}}</span>
+          </div>
+          <div class="score-cell is-skills">
+            <span class="score-label"><span class="key s"></span>With skills</span>
+            <span class="score-num">{{OVERALL_S}}</span>
+          </div>
+        </div>
+        <div class="field-wrap">
+          <div class="field-axis" aria-hidden="true"><span>Without</span><span>With</span></div>
+          {{FIELD_SVG}}
+          <div class="field-tasks" aria-hidden="true"><span>Checkout</span><span>Pricing</span><span>Invoice</span></div>
+        </div>
+        <figcaption id="score-cap">Each square is one hidden check in one run: {{N_COLS}} checks, {{TRIALS}} runs per condition. Scores average the three tasks. {{MODEL}} in Codex CLI, graded {{DATE}}.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="library" aria-labelledby="library-h">
+    <div class="wrap lib">
+      <div class="lib-head">
+        <h2 id="library-h">Eighty skills, in the format your agent already reads</h2>
+        <p>Each skill is a folder with a <code>SKILL.md</code>: when to use it, the steps an experienced practitioner would take, and how to check the result. Agents load only the skills a task needs. Install everything or one collection.</p>
+        <ul class="agents" aria-label="Works with">
+          <li>Codex</li><li>Claude Code</li><li>Grok Build</li><li>Gemini CLI</li><li>Cursor</li>
+        </ul>
+        {{SKILL_EXCERPT}}
+      </div>
+      <ul class="collections">{{COLLECTIONS}}</ul>
+    </div>
+  </section>
+
+  <section class="band" id="results" aria-labelledby="results-h">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 id="results-h">The difference, task by task</h2>
+        <p>Each task is a self-contained project with a written prompt. Scores are the share of hidden checks a run passed, averaged over {{TRIALS}} runs.</p>
+        <p class="legend"><span class="key b"></span>Without skills <span class="key s"></span>With skills</p>
+      </div>
+      <ol class="tasklist">{{TASK_ROWS}}</ol>
+    </div>
+  </section>
+
+  <section class="section" id="checks" aria-labelledby="checks-h">
+    <div class="wrap">
+      <div class="head-row">
+        <h2 id="checks-h">Every check, every run</h2>
+        <p>Filled squares passed. Select any square to read what the grader saw. B runs had no skills installed; S runs had all 80.</p>
+      </div>
+      <div class="matrix-wrap">
+        <div class="tabs" role="tablist" aria-label="Task">{{TABS}}</div>
+        <div class="matrix-grid">
+          <div class="panels">{{PANELS}}</div>
+          <aside class="inspector" aria-live="polite">
+            <p class="ins-empty">Select a square to see the check, the run and the grader’s evidence.</p>
+            <div class="ins-body" hidden>
+              <p class="ins-run"></p>
+              <h3 class="ins-name"></h3>
+              <p class="ins-result"></p>
+              <pre class="ins-detail"></pre>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section task" id="tasks" aria-labelledby="t1-h">
+    <div class="wrap">
+      <div class="task-head">
+        <p class="task-kicker">Checkout repair</p>
+        <h2 id="t1-h">A checkout with fourteen launch blockers, and a deadline</h2>
+        <p>The agent got a working checkout page and one instruction: <q>Fix whatever would stop it from being launch-ready for every customer.</q> We planted fourteen problems a careful front-end team would catch before launch, and four behaviors the fix must not break. The prompt names none of them.</p>
+      </div>
+      <div class="t1-grid">
+        <ul class="defects" aria-label="Planted problems">
+          <li>No page language</li><li>Fields labelled by placeholder only</li><li>Plan picker unreachable by keyboard</li>
+          <li>Terms dialog without focus management</li><li>Grey text below 4.5:1</li><li>Focus outlines removed</li>
+          <li>Sideways scroll on phones</li><li>Endless pulse under reduced motion</li><li>Console error on load</li>
+          <li>Pay is a clickable div</li><li>Letters accepted as a card number</li><li>Errors never announced</li>
+          <li>Unnamed logo and close icon</li><li>Headings skip from h1 to h4</li>
+        </ul>
+        <div class="t1-shots">
+          {{T1_FIXTURE}}
+          <div class="pair">{{T1_BASE}}{{T1_SKILLS}}</div>
+        </div>
+      </div>
+      <p class="task-score"><span>Without skills <b>{{T1_B}}</b></span><span>With skills <b class="acc">{{T1_S}}</b></span></p>
+    </div>
+  </section>
+
+  <section class="section task" aria-labelledby="t2-h">
+    <div class="wrap">
+      <div class="task-head">
+        <p class="task-kicker">Pricing page</p>
+        <h2 id="t2-h">One brief, six pricing pages</h2>
+        <p>A one-page brief for Tallyroom, a time-tracking product for agencies: three plans with exact prices, four FAQ answers, and a plain note that there are no logos or testimonials to show. The grader checks the facts, the billing switch, keyboard and screen-reader access, five screen widths, reduced motion and page weight. It doesn’t score taste, so every first screen is below for you to judge.</p>
+      </div>
+      <div class="gallery">{{T2_GALLERY}}</div>
+      <p class="task-score"><span>Without skills <b>{{T2_B}}</b></span><span>With skills <b class="acc">{{T2_S}}</b></span></p>
+    </div>
+  </section>
+
+  <section class="section task" aria-labelledby="t3-h">
+    <div class="wrap t3">
+      <div class="task-head">
+        <p class="task-kicker">Invoice bug</p>
+        <h2 id="t3-h">Half a cent, and a due date in Auckland</h2>
+        <p>A customer says their invoice was a cent off and the due date looked wrong. One visible test fails. The spec is in the repo. Seventeen hidden tests check the root causes, run twice: once on Los Angeles time and once on Auckland time.</p>
+      </div>
+      <div class="ledger" role="group" aria-label="The two bugs behind the report">
+        <div class="ledger-row">
+          <span class="ledger-k">1.5 hours at $123.33</span>
+          <span class="ledger-v"><s>18,499.5</s> 18,500 <small>cents</small></span>
+          <span class="ledger-n">Unrounded line amounts drift by half a cent before tax.</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-k">Issued 2026-03-02, net 30</span>
+          <span class="ledger-v"><s>2026-03-31</s> 2026-04-01</span>
+          <span class="ledger-n">In UTC+13 the due date lands a day early.</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-k">¥1,500</span>
+          <span class="ledger-v"><s>¥15.00</s> ¥1,500</span>
+          <span class="ledger-n">Yen has no minor unit. The spec says so; the code didn’t.</span>
+        </div>
+      </div>
+      <p class="task-score"><span>Without skills <b>{{T3_B}}</b></span><span>With skills <b class="acc">{{T3_S}}</b></span></p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="skills-h">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 id="skills-h">The agent found the skills on its own</h2>
+        <p>Nothing in the prompts mentions skills. The library was installed with the repository’s own installer, and the agent decided what to open. In {{SKILLS_USED_RUNS}} of {{SKILLS_RUNS}} skill runs it opened at least one; across all of them it used {{SKILLS_DISTINCT}} different skills. These come from the run transcripts.</p>
+      </div>
+      <ul class="skills">{{SKILLS_LIST}}</ul>
+    </div>
+  </section>
+
+  <section class="section" id="method" aria-labelledby="method-h">
+    <div class="wrap method">
+      <div>
+        <h2 id="method-h">How it was run</h2>
+        <ul class="facts">
+          <li><b>Same everything.</b> {{MODEL}} at {{EFFORT}} reasoning effort in {{RUNNER}}, workspace-write sandbox, identical prompt and starting files.</li>
+          <li><b>Clean homes.</b> Each run starts in a fresh agent home with no personal instructions, memory or MCP servers. The skills condition adds the 80-skill public core, installed by <code>scripts/install_skills.py</code>.</li>
+          <li><b>Hidden graders.</b> Playwright, axe-core and Node tests live outside the agent’s folder. No score involves human judgement.</li>
+          <li><b>Graders checked both ways.</b> Every untouched starting project fails most checks, and a reference solution passes all of them, so every point is reachable and none is free.</li>
+          <li><b>Cost.</b> On average a run used {{TOK_B}} output tokens and {{SEC_B}} s without skills, {{TOK_S}} and {{SEC_S}} s with them.</li>
+        </ul>
+      </div>
+      <div>
+        <table class="val">
+          <caption>Grader validation: checks passed</caption>
+          <thead><tr><th scope="col">Task</th><th scope="col">Starting project</th><th scope="col">Reference fix</th></tr></thead>
+          <tbody>{{VAL_ROWS}}</tbody>
+        </table>
+        <h3 class="limits-h">Limits worth knowing</h3>
+        <ul class="limits">
+          <li>One agent and one model. {{TRIALS}} runs per condition per task show direction, not a confidence interval.</li>
+          <li>The graders measure what can be checked: access, behavior, correctness and the facts in the brief. They don’t measure taste.</li>
+          <li>Medium reasoning effort keeps the runs affordable. Results at other settings may differ.</li>
+          <li>The tasks and graders were written by this project’s maintainers.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta" id="install" aria-labelledby="cta-h">
+    <div class="wrap"><div class="cta-in">
+      <div class="cta-copy">
+        <h2 id="cta-h">Install in a minute, or check our numbers</h2>
+        <p>Preview first with <code>--dry-run</code>. Existing skills are never overwritten unless you ask, and replacements are backed up. The default target is Codex; add <code>--dest ~/.grok/skills</code> for Grok Build, <code>--dest ~/.claude/skills</code> for Claude Code, or any agent’s skill folder.</p>
+      </div>
+      <div class="cmds">
+        <div>
+          <h3>Install the library</h3>
+          <pre class="cmd"><code>git clone https://github.com/TheGoat395/Agent-Skills.git
+cd Agent-Skills
+python3 scripts/install_skills.py --dry-run
+python3 scripts/install_skills.py</code></pre>
+        </div>
+        <div>
+          <h3>Rerun this benchmark</h3>
+          <pre class="cmd"><code>cd bench &amp;&amp; npm install
+python3 run.py --out results/mine --trials 3
+python3 grade.py results/mine</code></pre>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/TheGoat395/Agent-Skills">View on GitHub</a>
+        <a class="btn btn-quiet" href="https://github.com/TheGoat395/Agent-Skills/issues/new">Propose a harder task</a>
+      </div>
+    </div></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Agent-Skills is an MIT-licensed library of 80 Agent Skills for Codex, Claude Code, Gemini CLI, Grok Build and other compatible agents.</span>
+    <span><a href="https://github.com/TheGoat395/Agent-Skills">Repository</a> <a href="https://github.com/TheGoat395/Agent-Skills/tree/main/bench/results/{{DATE}}">Raw results</a></span>
+  </div>
+</footer>
+
+<script id="field-test-data" type="application/json">{{DATA_JSON}}</script>
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,6 +1,8 @@
 # Skill Catalog
 
-Codex Premium Website Skills ships a curated `public-core` of 80 skills. The public core is organized as installable collections so users can start small, then add more capability as their workflow needs it.
+Explore 80 portable Agent Skills organized by professional workflow. Install the collection that fits your current project or use the full `public-core`. See [compatibility and setup](COMPATIBILITY.md).
+
+For reusable visual foundations and components, see the [design system](design-system/README.md). For the selection rationale, see the [public catalog review](docs/public-catalog-review.md).
 
 ## Collections
 
@@ -20,7 +22,7 @@ Codex Premium Website Skills ships a curated `public-core` of 80 skills. The pub
 
 | Need | Recommended Collection |
 |---|---|
-| I want Codex to stop producing generic websites. | `taste-and-build-gates` |
+| I need sharper direction and a stronger review before website launch. | `taste-and-build-gates` |
 | I need stronger art direction and visual taste. | `visual-direction` |
 | I am implementing React or Next.js UI. | `frontend-implementation` |
 | I need launch-readiness checks. | `qa-production-core` |

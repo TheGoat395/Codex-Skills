@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent-Skills: 80 Agent Skills, measured on real work</title>
+<meta name="description" content="An open library of 80 Agent Skills for frontend, accessibility and QA work. The same coding agent, prompt and model, with and without the library, on three production tasks. 18 runs scored by hidden graders. Every check is published.">
+<meta property="og:title" content="Agent-Skills: 80 Agent Skills, measured on real work">
+<meta property="og:description" content="An open library of 80 Agent Skills for Codex, Claude Code, Grok Build and Gemini CLI, with a public benchmark graded by hidden checks.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="mark" href="#top" aria-label="Agent-Skills, top of page">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="1" width="9" height="9" rx="2.5" fill="currentColor"/><rect x="12" y="1" width="9" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="1" y="12" width="9" height="9" rx="2.5" fill="currentColor"/><rect x="12" y="12" width="9" height="9" rx="2.5" fill="var(--accent)"/></svg>
+      <span>Agent-Skills</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#library">Library</a>
+            <a href="#method">Method</a>
+      <a class="btn btn-quiet" href="https://github.com/TheGoat395/Agent-Skills">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-in">
+      <h1>80 skills, measured<br> on real work</h1>
+      <div class="hero-copy">
+        <p class="lede">An open library of 80 Agent Skills for frontend, accessibility and QA work, tested on the same agent with and without it and scored by hidden checks.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#install">Install the skills</a>
+          <a class="btn btn-quiet" href="#method">How it’s measured</a>
+        </div>
+      </div>
+      <div class="score pending">
+        <p class="pending-label"><span class="pulse" aria-hidden="true"></span>First results publish December 5, 2026</p>
+        <p class="pending-text">Three tasks, run with and without the skills on the same agent, graded by hidden Playwright, axe-core and Node checks. The graders are already validated: every starting project fails most checks, and every reference solution passes all of them.</p>
+        <a class="btn btn-quiet" href="https://github.com/TheGoat395/Agent-Skills/tree/main/bench">Read the harness</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="library" aria-labelledby="library-h">
+    <div class="wrap lib">
+      <div class="lib-head">
+        <h2 id="library-h">Eighty skills, in the format your agent already reads</h2>
+        <p>Each skill is a folder with a <code>SKILL.md</code>: when to use it, the steps an experienced practitioner would take, and how to check the result. Agents load only the skills a task needs. Install everything or one collection.</p>
+        <ul class="agents" aria-label="Works with">
+          <li>Codex</li><li>Claude Code</li><li>Grok Build</li><li>Gemini CLI</li><li>Cursor</li>
+        </ul>
+        <figure class="skillfile"><figcaption><code>skills/frontend-quality-auditor/SKILL.md</code><a href="https://github.com/TheGoat395/Agent-Skills/blob/main/skills/frontend-quality-auditor/SKILL.md">Full file</a></figcaption><pre><code>---
+name: frontend-quality-auditor
+description: &quot;Audit launch readiness; report ship/no-ship.&quot;
+---
+
+# Frontend Quality Auditor
+
+Use this skill to decide whether a frontend is ready to ship and what should be fixed first.
+
+## Core Contract
+
+Produce a concise, evidence-based quality report. Do not redesign the product unless the user explicitly asks for fixes. The default output is an audit, not a rebuild.
+
+## Audit Workflow
+
+1. Identify the project type, framework, entry routes, styling system, scripts, and available preview or deployment URL.
+2. Inspect source structure first, then inspect rendered output when a browser or screenshot workflow is available.
+3. Review desktop and mobile breakpoints before judging visual quality.
+4. Check the launch-critical surfaces: hero or first screen, navigation, primary CTA, forms, media, interactive states, footer, error/loading/empty states, and any checkout, booking, pricing, or dashboard flows.
+5. Classify issues by severity:
+   - **Blocker**: likely broken, inaccessible, misleading, unusable, or launch-damaging.
+…</code></pre></figure>
+      </div>
+      <ul class="collections"><li><span class="c-count">13</span><strong>Taste and build gates</strong><span class="c-desc">High-level operating rules, brief inference, visual direction, anti-generic review, browser inspection, and final handoff.</span></li><li><span class="c-count">12</span><strong>Visual direction</strong><span class="c-desc">Reference translation, art direction, typography, color, layout, media, cropping, and screenshot composition.</span></li><li><span class="c-count">15</span><strong>Frontend implementation</strong><span class="c-desc">React, Next.js, Tailwind, UI primitives, responsive components, state, forms, and accessibility implementation.</span></li><li><span class="c-count">8</span><strong>QA and production core</strong><span class="c-desc">Accessibility, performance, mobile, cross-browser, visual regression, and SEO QA.</span></li><li><span class="c-count">12</span><strong>Motion core</strong><span class="c-desc">Motion language, React motion, page/layout transitions, animation routing, easing, jank prevention, reduced motion, and GSAP performance.</span></li><li><span class="c-count">7</span><strong>Content and conversion core</strong><span class="c-desc">Non-generic copy, IA, content pruning, voice, CTA language, conversion polish, and proof systems.</span></li><li><span class="c-count">3</span><strong>Maintainer safety core</strong><span class="c-desc">Rollback/checkpoint behavior and install-safety review for frontend tooling and skills.</span></li><li><span class="c-count">10</span><strong>Agent quality core</strong><span class="c-desc">Evidence-led reasoning, research, debugging, agent architecture, memory provenance, evaluation, and completion verification.</span></li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="method" aria-labelledby="method-h">
+    <div class="wrap method">
+      <div>
+        <h2 id="method-h">How it was run</h2>
+        <ul class="facts">
+          <li><b>Same everything.</b> gpt-6.2-sol at medium reasoning effort in Codex CLI, workspace-write sandbox, identical prompt and starting files.</li>
+          <li><b>Clean homes.</b> Each run starts in a fresh agent home with no personal instructions, memory or MCP servers. The skills condition adds the 80-skill public core, installed by <code>scripts/install_skills.py</code>.</li>
+          <li><b>Hidden graders.</b> Playwright, axe-core and Node tests live outside the agent’s folder. No score involves human judgement.</li>
+          <li><b>Graders checked both ways.</b> Every untouched starting project fails most checks, and a reference solution passes all of them, so every point is reachable and none is free.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="limits-h">Limits worth knowing</h3>
+        <ul class="limits">
+          <li>One agent and one model. 3 runs per condition per task show direction, not a confidence interval.</li>
+          <li>The graders measure what can be checked: access, behavior, correctness and the facts in the brief. They don’t measure taste.</li>
+          <li>Medium reasoning effort keeps the runs affordable. Results at other settings may differ.</li>
+          <li>The tasks and graders were written by this project’s maintainers.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta" id="install" aria-labelledby="cta-h">
+    <div class="wrap"><div class="cta-in">
+      <div class="cta-copy">
+        <h2 id="cta-h">Install in a minute, or check our numbers</h2>
+        <p>Preview first with <code>--dry-run</code>. Existing skills are never overwritten unless you ask, and replacements are backed up. The default target is Codex; add <code>--dest ~/.grok/skills</code> for Grok Build, <code>--dest ~/.claude/skills</code> for Claude Code, or any agent’s skill folder.</p>
+      </div>
+      <div class="cmds">
+        <div>
+          <h3>Install the library</h3>
+          <pre class="cmd"><code>git clone https://github.com/TheGoat395/Agent-Skills.git
+cd Agent-Skills
+python3 scripts/install_skills.py --dry-run
+python3 scripts/install_skills.py</code></pre>
+        </div>
+        <div>
+          <h3>Rerun this benchmark</h3>
+          <pre class="cmd"><code>cd bench &amp;&amp; npm install
+python3 run.py --out results/mine --trials 3
+python3 grade.py results/mine</code></pre>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/TheGoat395/Agent-Skills">View on GitHub</a>
+        <a class="btn btn-quiet" href="https://github.com/TheGoat395/Agent-Skills/issues/new">Propose a harder task</a>
+      </div>
+    </div></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Agent-Skills is an MIT-licensed library of 80 Agent Skills for Codex, Claude Code, Gemini CLI, Grok Build and other compatible agents.</span>
+    <span><a href="https://github.com/TheGoat395/Agent-Skills">Repository</a> <a href="https://github.com/TheGoat395/Agent-Skills/tree/main/bench">Benchmark</a></span>
+  </div>
+</footer>
+
+
+</body>
+</html>

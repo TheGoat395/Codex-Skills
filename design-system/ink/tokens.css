@@ -1,0 +1,106 @@
+/* INK lane system v2 (Dec 4 2026; v1 Oct 9 2026). Dark-first, precise, product-led.
+   Measured basis: Linear (#0F1011/#08090A, Inter 510/−2.2%, ink-2 #8A8F98, 8/12 radii, 128px sections),
+   Vercel (Geist 64/400/−6%, #000/#EDEDED/#A1A1A1), Raycast (#07080A, light CTA), ruben.sh (#050505).
+   Use with ../core/components.css. CLIENT SLOTS: --font-sans, --accent*.
+   Guardrail: dark + ONE saturated accent is an AI default. Keep the accent low-chroma and rare; let product UI be the colour.
+   v2 (Dec 4 2026): three token layers, Kargul Studio's method.
+     1. Foundations: every raw colour, named once by hue family and CIE L* x 10 (--neutral-944 is #EFEFEF).
+     2. Purpose tokens: the names components bind to (--bg, --ink, --accent, --text-*, --radius-*). Same names and values as v1.
+     3. Components: ../core/components.css binds to purpose tokens only.
+   Client colours: add them as foundations (measure the L*, name the family) and point the purpose tokens at them.
+   Never write a hex in Layer 2 or in a component. v2 changes no rendered value (verified Dec 4 2026: 20 screenshots and
+   every element's computed style, light and dark, 1440 and 390). */
+
+:root {
+  /* ══ Layer 1 · Foundations: every raw colour, named once (hue family + CIE L* x 10; -aNN = alpha %). Only this file uses them. ══ */
+  --neutral-1000:     #FFFFFF;
+  --neutral-990:      #FCFCFD;
+  --neutral-975:      #F7F8F8;
+  --neutral-965:      #F4F5F8;
+  --neutral-593:      #8A8F98;
+  --neutral-431:      #62666D;
+  --neutral-54:       #111214;
+  --neutral-46:       #0F1011;
+  --neutral-24:       #08090A;
+  --neutral-14:       #050506;
+  --neutral-108-a40:  rgba(29, 29, 31, .4);
+  --neutral-46-a6:    rgba(15,16,17,.06);
+  --neutral-46-a8:    rgba(15,16,17,.08);
+  --neutral-46-a14:   rgba(15,16,17,.14);
+  --neutral-46-a18:   rgba(15,16,17,.18);
+  --white-a7:         rgba(255,255,255,.07);
+  --white-a8:         rgba(255,255,255,.08);
+  --white-a12:        rgba(255,255,255,.12);
+  --black-a20:        rgba(0,0,0,.2);
+  --black-a60:        rgba(0, 0, 0, .6);
+  --black-a85:        rgba(0,0,0,.85);
+  --red-572:          #EB5757;
+  --amber-825:        #F2C94C;
+  --green-673:        #4CB782;
+  --blue-635:         #8B93E8;
+  --blue-487:         #5E6AD2;
+  --blue-392:         #4652B8;
+  --blue-487-a10:     rgba(94,106,210,.10);
+  --blue-487-a16:     rgba(94,106,210,.16);
+}
+
+/* ══ Layer 2 · Purpose tokens ══ */
+:root {
+  --font-sans: "Inter Variable", "Inter", "Geist", ui-sans-serif, system-ui, sans-serif;  /* alternatives: Geist, Söhne, Suisse Int'l */
+  --font-mono: "Geist Mono", "Berkeley Mono", ui-monospace, monospace;
+  --weight-light: 300; --weight-regular: 400; --weight-medium: 510; --weight-display: 520;
+  --text-display: clamp(2.75rem, 1.4rem + 5.6vw, 5rem);
+  --text-h1: clamp(2.25rem, 1.45rem + 3.4vw, 4rem);
+  --text-h2: clamp(1.75rem, 1.3rem + 1.9vw, 3rem);
+  --text-h3: clamp(1.125rem, 1.05rem + .35vw, 1.3125rem);
+  --text-lead: clamp(1.0625rem, 1rem + .3vw, 1.1875rem);
+  --text-body: .9375rem; --text-small: .8125rem; --text-micro: .75rem;   /* Linear runs 15px body */
+  --leading-display: 1.0; --leading-heading: 1.08; --leading-body: 1.6;
+  --tracking-display: -0.03em; --tracking-heading: -0.022em; --tracking-body: -0.005em; --tracking-micro: .01em;
+  --measure: 60ch;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px; --space-10: 128px;
+  --section-y: clamp(72px, 3rem + 6vw, 128px);
+  --section-y-showcase: clamp(96px, 2rem + 9vw, 200px); /* Showcase mode: 120-200px on desktop */ --gutter: clamp(16px, .5rem + 3vw, 40px);
+  --container: 1200px; --container-wide: 1400px;
+
+  /* Shape: tighter, hairline-framed (no white mats on dark) */
+  --radius-frame: 12px; --radius-card: 10px; --radius-input: 8px; --radius-pill: 999px; --frame-border: 1px;
+
+  --ease-out: cubic-bezier(.23,1,.32,1); --ease-in-out: cubic-bezier(.77,0,.175,1); --ease-drawer: cubic-bezier(.32,.72,0,1);
+  --dur-press: 120ms; --dur-fast: 150ms; --dur-base: 200ms; --dur-slow: 480ms; --press-scale: .97;
+
+  /* Colour: near-black layers separated by 2–8% white overlays; primary CTA is light, not accent */
+  --bg: var(--neutral-24); --bg-raised: var(--neutral-54); --bg-sunken: var(--neutral-14);
+  --ink: var(--neutral-975); --ink-2: var(--neutral-593); --ink-3: var(--neutral-431);     /* ink 18.7:1, ink-2 6.1:1 on bg, 5.8:1 on raised */
+  --line: var(--white-a7); --line-strong: var(--white-a12);
+  --on-ink: var(--neutral-24);
+  --accent: var(--blue-487);         /* CLIENT SLOT: low-chroma brand colour, used rarely */
+  --accent-strong: var(--blue-635);  /* accent as text on dark, ≥ 4.5:1 */
+  --accent-soft: var(--blue-487-a16);
+  --focus: var(--accent-strong);
+  --success: var(--green-673); --warning: var(--amber-825); --danger: var(--red-572);
+  --shadow-float: 0 0 0 1px var(--white-a8), 0 16px 48px -16px var(--black-a85);
+  color-scheme: dark;
+
+  /* Component sizes (Dec 4 2026, v2): the literals core/components.css used, now named. Same in every lane; a lane may tune them. */
+  --text-ui-lg: 16px; --text-ui: 15px; --text-ui-sm: 14px; --text-ui-xs: 13px; --text-ui-2xs: 12px;   /* large button; buttons, inputs, checks; labels, nav, tables, menus; help, errors, table heads, dense controls; tooltips */
+  --radius-popover: 12px; --radius-sm: 8px; --radius-dense: 10px; --radius-tag: 6px; --radius-check: 5px;   /* toasts and menus; menu items, skeletons, tooltips, dense inputs; dense buttons; dense chips and focus rings; checkboxes */
+  --on-danger: var(--neutral-1000);
+  --backdrop: var(--neutral-108-a40);
+  --shadow-knob: 0 1px 2px var(--black-a20);
+}
+:root[data-theme="light"] {   /* mirror for docs/app light mode */
+  --bg: var(--neutral-990); --bg-raised: var(--neutral-1000); --bg-sunken: var(--neutral-965);
+  --ink: var(--neutral-46); --ink-2: var(--neutral-431); --ink-3: var(--neutral-593);
+  --line: var(--neutral-46-a8); --line-strong: var(--neutral-46-a14); --on-ink: var(--neutral-1000);
+  --accent: var(--blue-487); --accent-strong: var(--blue-392); --accent-soft: var(--blue-487-a10);
+  --shadow-float: 0 1px 2px var(--neutral-46-a6), 0 8px 24px -12px var(--neutral-46-a18);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --backdrop: var(--black-a60);   /* dialog backdrop in the dark theme (components v1.5 behaviour, kept) */
+}
+/* Frames on dark use a hairline instead of a mat */
+.ds-frame { box-shadow: inset 0 0 0 1px var(--line-strong); }
+@media (prefers-reduced-motion: reduce) { :root { --dur-press: 0ms; --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --press-scale: 1; } }
