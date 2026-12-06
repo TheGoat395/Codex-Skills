@@ -1,0 +1,75 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #17181a; background: #f6f5f2; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #2848d8; outline-offset: 3px; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 20px 6vw; }
+.brand { font-weight: 700; text-decoration: none; }
+.top nav { display: flex; gap: 20px; }
+.top nav a { text-decoration: none; color: #4a4b50; }
+main section { padding: 96px 6vw; }
+.hero { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; max-width: 900px; }
+h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 20px; }
+h2 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; margin: 0 0 32px; }
+.lede { font-size: 20px; color: #4a4b50; max-width: 40ch; margin: 0 0 32px; }
+.cta { display: inline-block; align-self: flex-start; padding: 14px 24px; border-radius: 999px; background: #17181a; color: #fff; text-decoration: none; font-weight: 600; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.card { display: grid; }
+.card-surface { position: relative; background: #fff; border-radius: 16px; padding: 28px; }
+.card h3 { margin: 0 0 10px; font-size: 20px; }
+.card p { color: #4a4b50; margin: 0 0 16px; }
+.setup { background: #17181a; color: #f6f5f2; }
+.figure { font-size: clamp(56px, 10vw, 120px); font-weight: 700; letter-spacing: -0.04em; margin: 0; line-height: 1; }
+.num { display: inline-block; min-width: 2ch; text-align: right; font-variant-numeric: tabular-nums; }
+.figure + p { color: #b9bac0; max-width: 44ch; }
+.start { text-align: center; }
+.start .cta { align-self: center; }
+.foot { padding: 32px 6vw; color: #5a5b61; font-size: 14px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 10px 24px rgb(23 24 26 / 12%), 0 0 0 1px rgb(23 24 26 / 7%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .card:hover .card-surface::before { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-revealing {
+    animation: reveal 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+  }
+
+  .card:nth-child(2) { --reveal-delay: 80ms; }
+  .card:nth-child(3) { --reveal-delay: 160ms; }
+
+  /* Focused links and their outlines stay at full visibility, even mid-entrance. */
+  .is-revealing:focus-within {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  @keyframes reveal {
+    from { opacity: 0.35; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card-surface { transition: transform 180ms ease-out; }
+  .card-surface::before { transition: opacity 180ms ease-out; }
+  .card:hover .card-surface { transform: translateY(-4px); }
+}

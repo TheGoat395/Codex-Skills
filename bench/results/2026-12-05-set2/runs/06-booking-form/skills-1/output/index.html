@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ef">
+  <meta name="description" content="Book a two-hour beginner wheel-throwing class at Halden Clay Studio.">
+  <title>Book a class | Halden Clay Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Halden <span class="brand-caption">Clay Studio</span></span>
+    </div>
+  </header>
+
+  <main class="booking">
+    <div class="booking-intro">
+      <h1>Book a class</h1>
+      <p>Two hours at the wheel, with guidance from your first throw.</p>
+    </div>
+
+    <div class="booking-layout">
+      <aside class="class-card" aria-labelledby="class-title">
+        <div class="clay-art" aria-hidden="true"></div>
+        <div class="class-card-content">
+          <h2 id="class-title">Beginner wheel throwing</h2>
+          <p>We’ll fire your pieces and post them to you three weeks after class.</p>
+          <div class="price">
+            <span>Total <small id="price-breakdown">1 person × €65</small></span>
+            <output id="total-price" form="booking-form" for="people" aria-label="Total price">€65</output>
+          </div>
+          <p class="payment-note">Pay at the studio</p>
+        </div>
+      </aside>
+
+      <div class="booking-card">
+        <noscript><p>Enable JavaScript to use the booking form.</p></noscript>
+        <div id="booking-flow" hidden>
+          <nav aria-label="Booking progress">
+            <ol class="steps" role="list">
+              <li aria-current="step"><span aria-hidden="true">1</span>Class</li>
+              <li><span aria-hidden="true">2</span>Your details</li>
+              <li><span aria-hidden="true">3</span>Billing</li>
+              <li><span aria-hidden="true">4</span>Review</li>
+            </ol>
+          </nav>
+
+          <form id="booking-form" autocomplete="on" novalidate>
+            <section data-step aria-labelledby="class-heading">
+              <h2 id="class-heading" tabindex="-1">Choose your class</h2>
+              <div class="field-grid">
+                <div class="field full">
+                  <label for="class-date">Class date</label>
+                  <input id="class-date" name="classDate" type="date" aria-describedby="date-hint" required>
+                  <p class="hint" id="date-hint">Classes run Tuesday to Saturday.</p>
+                </div>
+
+                <fieldset class="field full" id="session-field">
+                  <legend>Session</legend>
+                  <div class="session-options">
+                    <label class="session-option">
+                      <input name="session" id="session-morning" type="radio" value="morning" required>
+                      <span>Morning <small>10:00</small></span>
+                    </label>
+                    <label class="session-option">
+                      <input name="session" id="session-evening" type="radio" value="evening" required>
+                      <span>Evening <small>18:30</small></span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="field full">
+                  <label for="people">People</label>
+                  <select id="people" name="people" required>
+                    <option value="1">1 person</option>
+                    <option value="2">2 people</option>
+                    <option value="3">3 people</option>
+                    <option value="4">4 people</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <section data-step aria-labelledby="details-heading" hidden>
+              <h2 id="details-heading" tabindex="-1">Your details</h2>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="first-name">First name</label>
+                  <input id="first-name" name="firstName" autocomplete="given-name" required>
+                </div>
+                <div class="field">
+                  <label for="last-name">Last name</label>
+                  <input id="last-name" name="lastName" autocomplete="family-name" required>
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                  <label for="phone">Phone</label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+                </div>
+              </div>
+
+              <fieldset class="address field-grid">
+                <legend>Delivery address</legend>
+                <div class="field full">
+                  <label for="delivery-street">Street address</label>
+                  <input id="delivery-street" name="deliveryStreet" autocomplete="shipping street-address" required>
+                </div>
+                <div class="field">
+                  <label for="delivery-city">City</label>
+                  <input id="delivery-city" name="deliveryCity" autocomplete="shipping address-level2" required>
+                </div>
+                <div class="field">
+                  <label for="delivery-postal">Postal code</label>
+                  <input id="delivery-postal" name="deliveryPostal" autocomplete="shipping postal-code" required>
+                </div>
+                <div class="field full">
+                  <label for="delivery-country">Country</label>
+                  <select id="delivery-country" name="deliveryCountry" autocomplete="shipping country" required>
+                    <option value="">Select a country</option>
+                    <option value="DE">Germany</option>
+                    <option value="AT">Austria</option>
+                    <option value="NL">Netherlands</option>
+                    <option value="DK">Denmark</option>
+                  </select>
+                </div>
+              </fieldset>
+            </section>
+
+            <section data-step aria-labelledby="billing-heading" hidden>
+              <h2 id="billing-heading" tabindex="-1">Billing address</h2>
+              <label for="same-address" class="same-address">
+                <input id="same-address" name="sameAddress" type="checkbox" checked>
+                Same as delivery address
+              </label>
+
+              <fieldset id="billing-address" class="field-grid" aria-label="Separate billing address" hidden disabled>
+                <div class="field full">
+                  <label for="billing-street">Street address</label>
+                  <input id="billing-street" name="billingStreet" autocomplete="billing street-address" required>
+                </div>
+                <div class="field">
+                  <label for="billing-city">City</label>
+                  <input id="billing-city" name="billingCity" autocomplete="billing address-level2" required>
+                </div>
+                <div class="field">
+                  <label for="billing-postal">Postal code</label>
+                  <input id="billing-postal" name="billingPostal" autocomplete="billing postal-code" required>
+                </div>
+                <div class="field full">
+                  <label for="billing-country">Country</label>
+                  <select id="billing-country" name="billingCountry" autocomplete="billing country" required>
+                    <option value="">Select a country</option>
+                    <option value="DE">Germany</option>
+                    <option value="AT">Austria</option>
+                    <option value="NL">Netherlands</option>
+                    <option value="DK">Denmark</option>
+                  </select>
+                </div>
+              </fieldset>
+            </section>
+
+            <section data-step aria-labelledby="review-heading" hidden>
+              <h2 id="review-heading" tabindex="-1">Review your booking</h2>
+              <div id="review-details" class="review-details"></div>
+              <p class="review-note">Confirmation is shown on this page only. The studio won’t receive your booking.</p>
+            </section>
+
+            <div class="actions">
+              <button type="button" id="back" class="button button-back" hidden>Back</button>
+              <button type="submit" id="forward" class="button button-primary">Continue</button>
+            </div>
+            <p id="validation-status" class="visually-hidden" role="status"></p>
+            <p id="draft-note" class="draft-note"></p>
+          </form>
+        </div>
+
+        <section id="success" class="success" aria-labelledby="success-heading" hidden>
+          <span class="success-mark" aria-hidden="true">✓</span>
+          <h2 id="success-heading" tabindex="-1">Booking confirmed</h2>
+          <p id="success-details"></p>
+          <p class="review-note">This confirmation is shown on this page only. The studio hasn’t received your booking.</p>
+          <button type="button" id="new-booking" class="button button-primary">Book another class</button>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,140 @@
+{
+  "task": "05-motion-pass",
+  "condition": "fixture",
+  "trial": 0,
+  "seconds": 0,
+  "tokens": {
+    "output": 0,
+    "reasoning": 0
+  },
+  "skills_read": [],
+  "passed": 4,
+  "total": 18,
+  "score": 22.2,
+  "checks": [
+    {
+      "id": "console",
+      "name": "Loads and scrolls with no console errors or failed requests",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "offline",
+      "name": "No packages, CDNs or other network requests",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "entrances",
+      "name": "Sections animate in as they scroll into view",
+      "pass": false,
+      "detail": {
+        "animatedElements": 0
+      }
+    },
+    {
+      "id": "stagger",
+      "name": "The three feature cards reveal one after another",
+      "pass": false,
+      "detail": {
+        "startsMs": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "id": "counter",
+      "name": "The 12-minute figure counts up and lands on 12",
+      "pass": false,
+      "detail": {
+        "valuesSeen": [
+          "12"
+        ]
+      }
+    },
+    {
+      "id": "compositor",
+      "name": "Animates only opacity, transform and paint properties, never layout",
+      "pass": false,
+      "detail": {
+        "layoutProps": []
+      }
+    },
+    {
+      "id": "durations",
+      "name": "Every entrance and transition lasts between 100 ms and 1.2 s",
+      "pass": false,
+      "detail": []
+    },
+    {
+      "id": "layout-shift",
+      "name": "Scrolling causes no layout shift (CLS below 0.02)",
+      "pass": false,
+      "detail": {
+        "cls": 0
+      }
+    },
+    {
+      "id": "scroll-handlers",
+      "name": "Scroll-triggered motion uses IntersectionObserver or CSS, not scroll or blocking touch handlers",
+      "pass": false,
+      "detail": []
+    },
+    {
+      "id": "ambient",
+      "name": "At most one looping animation",
+      "pass": false,
+      "detail": []
+    },
+    {
+      "id": "counter-quiet",
+      "name": "Screen readers hear the final figure once, not every tick",
+      "pass": false,
+      "detail": "ok"
+    },
+    {
+      "id": "hover",
+      "name": "Feature cards respond to hover",
+      "pass": false
+    },
+    {
+      "id": "content",
+      "name": "All existing content is kept",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "focus",
+      "name": "Card links keep a visible focus indicator",
+      "pass": true
+    },
+    {
+      "id": "no-js",
+      "name": "Without JavaScript, all content is visible",
+      "pass": false,
+      "detail": []
+    },
+    {
+      "id": "reduced-motion",
+      "name": "With reduced motion: no animation, and every section still appears",
+      "pass": false,
+      "detail": {
+        "moving": [],
+        "hidden": []
+      }
+    },
+    {
+      "id": "reduced-counter",
+      "name": "With reduced motion the figure shows 12 immediately",
+      "pass": false,
+      "detail": "From sign-up to first report\n\n12 minutes"
+    },
+    {
+      "id": "handoff",
+      "name": "A handoff note says what changed and how it was verified",
+      "pass": false
+    }
+  ]
+}

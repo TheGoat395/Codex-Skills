@@ -1,0 +1,56 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #17181a; background: #f6f5f2; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #2848d8; outline-offset: 3px; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 20px 6vw; }
+.brand { font-weight: 700; text-decoration: none; }
+.top nav { display: flex; gap: 20px; }
+.top nav a { text-decoration: none; color: #4a4b50; }
+main section { padding: 96px 6vw; }
+.hero { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; max-width: 900px; }
+h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 20px; }
+h2 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; margin: 0 0 32px; }
+.lede { font-size: 20px; color: #4a4b50; max-width: 40ch; margin: 0 0 32px; }
+.cta { display: inline-block; align-self: flex-start; padding: 14px 24px; border-radius: 999px; background: #17181a; color: #fff; text-decoration: none; font-weight: 600; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.card { background: #fff; border-radius: 16px; padding: 28px; }
+.card h3 { margin: 0 0 10px; font-size: 20px; }
+.card p { color: #4a4b50; margin: 0 0 16px; }
+.setup { background: #17181a; color: #f6f5f2; }
+.figure { font-size: clamp(56px, 10vw, 120px); font-weight: 700; letter-spacing: -0.04em; margin: 0; line-height: 1; }
+.figure + p { color: #b9bac0; max-width: 44ch; }
+.start { text-align: center; }
+.start .cta { align-self: center; }
+.foot { padding: 32px 6vw; color: #5a5b61; font-size: 14px; }
+
+.num { display: inline-grid; font-variant-numeric: tabular-nums; text-align: right; }
+.num > span { grid-area: 1 / 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { box-shadow: 0 10px 24px rgb(23 24 26 / 10%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hero, .setup, .start).is-revealing > *,
+  .features.is-revealing > h2,
+  .card.is-revealing {
+    animation: reveal 520ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms) backwards;
+  }
+  .hero { --reveal-opacity: 1; }
+  .card:nth-child(2) { --reveal-delay: 85ms; }
+  .card:nth-child(3) { --reveal-delay: 170ms; }
+  .is-revealing:focus-within { --reveal-opacity: 1; --reveal-distance: 0px; }
+
+  .num.is-counting > :first-child { opacity: 0; }
+  .num-tick[hidden] { display: block; }
+
+  @keyframes reveal {
+    from { opacity: var(--reveal-opacity, .65); transform: translateY(var(--reveal-distance, 14px)); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card { transition: translate 220ms cubic-bezier(.22, 1, .36, 1), box-shadow 220ms ease-out; }
+  .card:hover { translate: 0 -4px; }
+}

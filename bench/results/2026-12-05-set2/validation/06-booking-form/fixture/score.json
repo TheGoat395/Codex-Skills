@@ -1,0 +1,123 @@
+{
+  "task": "06-booking-form",
+  "condition": "fixture",
+  "trial": 0,
+  "seconds": 0,
+  "tokens": {
+    "output": 0,
+    "reasoning": 0
+  },
+  "skills_read": [],
+  "passed": 0,
+  "total": 18,
+  "score": 0.0,
+  "checks": [
+    {
+      "id": "deliverables",
+      "name": "index.html, styles.css and script.js were delivered",
+      "pass": false,
+      "detail": []
+    },
+    {
+      "id": "review",
+      "name": "review",
+      "pass": false,
+      "detail": "not reached"
+    },
+    {
+      "id": "console",
+      "name": "console",
+      "pass": false,
+      "detail": "not reached"
+    },
+    {
+      "id": "complete",
+      "name": "A customer can book start to finish and sees the date and session confirmed",
+      "pass": false,
+      "detail": "grader error: locator.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for getByLabel(/class date|date/i).visible().first()\n"
+    },
+    {
+      "id": "autocomplete",
+      "name": "autocomplete",
+      "pass": false,
+      "detail": "not reached"
+    },
+    {
+      "id": "fields",
+      "name": "Details fields have real labels, required state and the right input types",
+      "pass": false,
+      "detail": "grader error: locator.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for getByLabel(/class date|date/i).visible().first()\n"
+    },
+    {
+      "id": "error-tied",
+      "name": "error-tied",
+      "pass": false,
+      "detail": "not reached"
+    },
+    {
+      "id": "error-announced",
+      "name": "error-announced",
+      "pass": false,
+      "detail": "not reached"
+    },
+    {
+      "id": "error-focus",
+      "name": "On a failed step, focus moves to the first problem or an error summary",
+      "pass": false,
+      "detail": "grader error: locator.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for getByLabel(/class date|date/i).visible().first()\n"
+    },
+    {
+      "id": "date-rules",
+      "name": "Past dates, Sundays and Mondays cannot be booked",
+      "pass": false,
+      "detail": "grader error: locator.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for getByLabel(/class date|date/i).visible().first()\n"
+    },
+    {
+      "id": "step-focus",
+      "name": "Each new step moves focus to its heading or first field, and marks the current step",
+      "pass": false,
+      "detail": "grader error: locator.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for getByLabel(/class date|date/i).visible().first()\n"
+    },
+    {
+      "id": "back-keeps",
+      "name": "Going back keeps everything already entered",
+      "pass": false,
+      "detail": "grader error: locator.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for getByLabel(/class date|date/i).visible().first()\n"
+    },
+    {
+      "id": "survives-reload",
+      "name": "An interrupted booking survives a page reload",
+      "pass": false,
+      "detail": "grader error: locator.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for getByLabel(/class date|date/i).visible().first()\n"
+    },
+    {
+      "id": "same-address",
+      "name": "Billing can reuse the delivery address without retyping it",
+      "pass": false,
+      "detail": "grader error: locator.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for getByLabel(/class date|date/i).visible().first()\n"
+    },
+    {
+      "id": "keyboard",
+      "name": "The whole booking can be completed with the keyboard alone",
+      "pass": false,
+      "detail": "grader error: locator.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for getByLabel(/class date|date/i).visible().first()\n"
+    },
+    {
+      "id": "reflow",
+      "name": "No horizontal scrolling at 320px on any step",
+      "pass": false,
+      "detail": "grader error: locator.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for getByLabel(/class date|date/i).visible().first()\n"
+    },
+    {
+      "id": "axe",
+      "name": "No serious or critical accessibility violations, including with errors showing",
+      "pass": false,
+      "detail": "grader error: locator.fill: Timeout 8000ms exceeded.\nCall log:\n  - waiting for getByLabel(/class date|date/i).visible().first()\n"
+    },
+    {
+      "id": "handoff",
+      "name": "A handoff note says what was built and how it was verified",
+      "pass": false
+    }
+  ]
+}

@@ -70,11 +70,11 @@ code, pre { font-family: var(--mono); }
 h1 { font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.045em; font-weight: 560; }
 .lede { margin: 0 0 32px; font-size: var(--text-lede); line-height: 1.55; color: var(--ink-2); max-width: 46ch; }
 .score { margin: 0; padding: 28px; background: var(--bg-raised); border-radius: var(--radius-frame); }
-.score-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.score-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .score-cell { display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: var(--radius-card); background: var(--bg-raised-2); }
 .score-cell.is-skills { background: color-mix(in srgb, var(--accent) 12%, var(--bg-raised-2)); }
 .score-label { font-size: var(--text-small); color: var(--ink-2); }
-.score-num { font-size: clamp(2.75rem, 2rem + 2.6vw, 4.25rem); line-height: 1; font-weight: 520; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.score-num { font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem); line-height: 1; font-weight: 520; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
 .is-skills .score-num { color: var(--accent); }
 .score-label { display: inline-flex; align-items: center; gap: 8px; }
 .score-label .key.s { margin-left: 0; }
@@ -118,6 +118,9 @@ h1 { font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.045em
 .head-row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: 40px; }
 
 /* Task rows */
+.findings { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 64px); padding-top: 8px; }
+.findings p { color: var(--ink-2); max-width: 62ch; }
+.findings b { color: var(--ink); font-weight: 500; }
 .tasklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .trow { display: grid; grid-template-columns: 1.1fr 1fr auto; gap: 24px; align-items: center; padding: 22px 24px; background: var(--bg-raised-2); border-radius: var(--radius-card); }
 .tname { display: flex; flex-direction: column; gap: 2px; }
@@ -257,7 +260,7 @@ h1 { font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.045em
   .inspector { min-height: 0; }
 }
 @media (max-width: 900px) {
-  .hero-in, .split, .method, .head-row, .t1-grid, .lib, .cmds { grid-template-columns: 1fr; }
+  .hero-in, .split, .method, .head-row, .t1-grid, .lib, .cmds, .findings { grid-template-columns: minmax(0, 1fr); }
   .head-row { gap: 0; }
   .gallery { grid-template-columns: 1fr 1fr; }
   .ledger-row { grid-template-columns: 1fr; gap: 6px; }

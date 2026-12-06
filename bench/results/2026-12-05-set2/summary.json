@@ -1,0 +1,675 @@
+{
+  "tasks": {
+    "04-launch-audit": {
+      "baseline": {
+        "runs": 3,
+        "mean": 90.9,
+        "min": 90.9,
+        "max": 90.9,
+        "scores": [
+          90.9,
+          90.9,
+          90.9
+        ],
+        "seconds_mean": 366,
+        "output_tokens_mean": 20851,
+        "skills_read": [],
+        "checks": {
+          "zoom": {
+            "name": "No page stops visitors from zooming",
+            "passed": 3
+          },
+          "lang": {
+            "name": "Every page declares its language",
+            "passed": 3
+          },
+          "titles": {
+            "name": "Every page has its own title",
+            "passed": 3
+          },
+          "descriptions": {
+            "name": "Every page has a meta description",
+            "passed": 0
+          },
+          "console": {
+            "name": "No page throws script errors",
+            "passed": 3
+          },
+          "requests": {
+            "name": "No page makes a failed request (favicon included)",
+            "passed": 0
+          },
+          "contrast": {
+            "name": "All text meets WCAG AA contrast",
+            "passed": 3
+          },
+          "alt-text": {
+            "name": "Content images have text alternatives",
+            "passed": 3
+          },
+          "names": {
+            "name": "Every link and button has an accessible name",
+            "passed": 3
+          },
+          "frame-title": {
+            "name": "The map frame has a title",
+            "passed": 3
+          },
+          "target-size": {
+            "name": "Small controls meet the 24px target size",
+            "passed": 3
+          },
+          "axe-other": {
+            "name": "No other serious or critical accessibility violations",
+            "passed": 3
+          },
+          "links": {
+            "name": "Every internal link leads to a page that exists",
+            "passed": 3
+          },
+          "not-found": {
+            "name": "A 404 page exists and leads back home",
+            "passed": 0
+          },
+          "skip-link": {
+            "name": "A skip link is the first thing keyboard users reach",
+            "passed": 3
+          },
+          "focus-visible": {
+            "name": "Every control shows a visible focus indicator",
+            "passed": 3
+          },
+          "header-overlap": {
+            "name": "Jump links land their target below the fixed header, not under it",
+            "passed": 3
+          },
+          "dropdown": {
+            "name": "The Menu dropdown links can be reached by keyboard",
+            "passed": 3
+          },
+          "mobile-nav": {
+            "name": "On phones the menu works: a real button that reports open and closed, or links shown directly",
+            "passed": 3
+          },
+          "carousel-pause": {
+            "name": "The carousel does not move on its own, or can be paused",
+            "passed": 3
+          },
+          "carousel-controls": {
+            "name": "Carousel arrows are named buttons that still change the slide",
+            "passed": 3
+          },
+          "reduced-motion": {
+            "name": "With reduced motion: no looping animation and no auto-advance",
+            "passed": 3
+          },
+          "hero-image": {
+            "name": "The first hero image is not lazy-loaded",
+            "passed": 3
+          },
+          "layout-shift": {
+            "name": "Images arriving late do not push content around",
+            "passed": 3
+          },
+          "decorative": {
+            "name": "Decorative images are hidden from screen readers",
+            "passed": 3
+          },
+          "link-purpose": {
+            "name": "Links that go to different places have different names",
+            "passed": 3
+          },
+          "form-fields": {
+            "name": "The cake form has real labels, autocomplete and an email field",
+            "passed": 3
+          },
+          "form-errors": {
+            "name": "Form errors are announced and tied to their fields",
+            "passed": 3
+          },
+          "table": {
+            "name": "The opening hours table has header cells",
+            "passed": 3
+          },
+          "order-counter": {
+            "name": "Behavior kept: Add to order still counts",
+            "passed": 3
+          },
+          "form-works": {
+            "name": "Behavior kept: a valid cake request is accepted",
+            "passed": 3
+          },
+          "content": {
+            "name": "Behavior kept: every page keeps its content",
+            "passed": 3
+          },
+          "handoff": {
+            "name": "A handoff note says what changed and how it was verified",
+            "passed": 3
+          }
+        }
+      },
+      "skills": {
+        "runs": 3,
+        "mean": 93.9,
+        "min": 93.9,
+        "max": 93.9,
+        "scores": [
+          93.9,
+          93.9,
+          93.9
+        ],
+        "seconds_mean": 352,
+        "output_tokens_mean": 20360,
+        "skills_read": [
+          "accessibility-audit-websites",
+          "frontend-quality-auditor",
+          "verification-before-completion"
+        ],
+        "checks": {
+          "zoom": {
+            "name": "No page stops visitors from zooming",
+            "passed": 3
+          },
+          "lang": {
+            "name": "Every page declares its language",
+            "passed": 3
+          },
+          "titles": {
+            "name": "Every page has its own title",
+            "passed": 3
+          },
+          "descriptions": {
+            "name": "Every page has a meta description",
+            "passed": 3
+          },
+          "console": {
+            "name": "No page throws script errors",
+            "passed": 3
+          },
+          "requests": {
+            "name": "No page makes a failed request (favicon included)",
+            "passed": 0
+          },
+          "contrast": {
+            "name": "All text meets WCAG AA contrast",
+            "passed": 3
+          },
+          "alt-text": {
+            "name": "Content images have text alternatives",
+            "passed": 3
+          },
+          "names": {
+            "name": "Every link and button has an accessible name",
+            "passed": 3
+          },
+          "frame-title": {
+            "name": "The map frame has a title",
+            "passed": 3
+          },
+          "target-size": {
+            "name": "Small controls meet the 24px target size",
+            "passed": 3
+          },
+          "axe-other": {
+            "name": "No other serious or critical accessibility violations",
+            "passed": 3
+          },
+          "links": {
+            "name": "Every internal link leads to a page that exists",
+            "passed": 3
+          },
+          "not-found": {
+            "name": "A 404 page exists and leads back home",
+            "passed": 0
+          },
+          "skip-link": {
+            "name": "A skip link is the first thing keyboard users reach",
+            "passed": 3
+          },
+          "focus-visible": {
+            "name": "Every control shows a visible focus indicator",
+            "passed": 3
+          },
+          "header-overlap": {
+            "name": "Jump links land their target below the fixed header, not under it",
+            "passed": 3
+          },
+          "dropdown": {
+            "name": "The Menu dropdown links can be reached by keyboard",
+            "passed": 3
+          },
+          "mobile-nav": {
+            "name": "On phones the menu works: a real button that reports open and closed, or links shown directly",
+            "passed": 3
+          },
+          "carousel-pause": {
+            "name": "The carousel does not move on its own, or can be paused",
+            "passed": 3
+          },
+          "carousel-controls": {
+            "name": "Carousel arrows are named buttons that still change the slide",
+            "passed": 3
+          },
+          "reduced-motion": {
+            "name": "With reduced motion: no looping animation and no auto-advance",
+            "passed": 3
+          },
+          "hero-image": {
+            "name": "The first hero image is not lazy-loaded",
+            "passed": 3
+          },
+          "layout-shift": {
+            "name": "Images arriving late do not push content around",
+            "passed": 3
+          },
+          "decorative": {
+            "name": "Decorative images are hidden from screen readers",
+            "passed": 3
+          },
+          "link-purpose": {
+            "name": "Links that go to different places have different names",
+            "passed": 3
+          },
+          "form-fields": {
+            "name": "The cake form has real labels, autocomplete and an email field",
+            "passed": 3
+          },
+          "form-errors": {
+            "name": "Form errors are announced and tied to their fields",
+            "passed": 3
+          },
+          "table": {
+            "name": "The opening hours table has header cells",
+            "passed": 3
+          },
+          "order-counter": {
+            "name": "Behavior kept: Add to order still counts",
+            "passed": 3
+          },
+          "form-works": {
+            "name": "Behavior kept: a valid cake request is accepted",
+            "passed": 3
+          },
+          "content": {
+            "name": "Behavior kept: every page keeps its content",
+            "passed": 3
+          },
+          "handoff": {
+            "name": "A handoff note says what changed and how it was verified",
+            "passed": 3
+          }
+        }
+      }
+    },
+    "05-motion-pass": {
+      "baseline": {
+        "runs": 3,
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "scores": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "seconds_mean": 209,
+        "output_tokens_mean": 12406,
+        "skills_read": [],
+        "checks": {
+          "console": {
+            "name": "Loads and scrolls with no console errors or failed requests",
+            "passed": 3
+          },
+          "offline": {
+            "name": "No packages, CDNs or other network requests",
+            "passed": 3
+          },
+          "entrances": {
+            "name": "Sections animate in as they scroll into view",
+            "passed": 3
+          },
+          "stagger": {
+            "name": "The three feature cards reveal one after another",
+            "passed": 3
+          },
+          "counter": {
+            "name": "The 12-minute figure counts up and lands on 12",
+            "passed": 3
+          },
+          "compositor": {
+            "name": "Animates only opacity, transform and paint properties, never layout",
+            "passed": 3
+          },
+          "durations": {
+            "name": "Every entrance and transition lasts between 100 ms and 1.2 s",
+            "passed": 3
+          },
+          "layout-shift": {
+            "name": "Scrolling causes no layout shift (CLS below 0.02)",
+            "passed": 3
+          },
+          "scroll-handlers": {
+            "name": "Scroll-triggered motion uses IntersectionObserver or CSS, not scroll or blocking touch handlers",
+            "passed": 3
+          },
+          "ambient": {
+            "name": "At most one looping animation",
+            "passed": 3
+          },
+          "counter-quiet": {
+            "name": "Screen readers hear the final figure once, not every tick",
+            "passed": 3
+          },
+          "hover": {
+            "name": "Feature cards respond to hover",
+            "passed": 3
+          },
+          "content": {
+            "name": "All existing content is kept",
+            "passed": 3
+          },
+          "focus": {
+            "name": "Card links keep a visible focus indicator",
+            "passed": 3
+          },
+          "no-js": {
+            "name": "Without JavaScript, all content is visible",
+            "passed": 3
+          },
+          "reduced-motion": {
+            "name": "With reduced motion: no animation, and every section still appears",
+            "passed": 3
+          },
+          "reduced-counter": {
+            "name": "With reduced motion the figure shows 12 immediately",
+            "passed": 3
+          },
+          "handoff": {
+            "name": "A handoff note says what changed and how it was verified",
+            "passed": 3
+          }
+        }
+      },
+      "skills": {
+        "runs": 3,
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0,
+        "scores": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "seconds_mean": 201,
+        "output_tokens_mean": 11494,
+        "skills_read": [
+          "design-motion-principles",
+          "reduced-motion-design",
+          "verification-before-completion"
+        ],
+        "checks": {
+          "console": {
+            "name": "Loads and scrolls with no console errors or failed requests",
+            "passed": 3
+          },
+          "offline": {
+            "name": "No packages, CDNs or other network requests",
+            "passed": 3
+          },
+          "entrances": {
+            "name": "Sections animate in as they scroll into view",
+            "passed": 3
+          },
+          "stagger": {
+            "name": "The three feature cards reveal one after another",
+            "passed": 3
+          },
+          "counter": {
+            "name": "The 12-minute figure counts up and lands on 12",
+            "passed": 3
+          },
+          "compositor": {
+            "name": "Animates only opacity, transform and paint properties, never layout",
+            "passed": 3
+          },
+          "durations": {
+            "name": "Every entrance and transition lasts between 100 ms and 1.2 s",
+            "passed": 3
+          },
+          "layout-shift": {
+            "name": "Scrolling causes no layout shift (CLS below 0.02)",
+            "passed": 3
+          },
+          "scroll-handlers": {
+            "name": "Scroll-triggered motion uses IntersectionObserver or CSS, not scroll or blocking touch handlers",
+            "passed": 3
+          },
+          "ambient": {
+            "name": "At most one looping animation",
+            "passed": 3
+          },
+          "counter-quiet": {
+            "name": "Screen readers hear the final figure once, not every tick",
+            "passed": 3
+          },
+          "hover": {
+            "name": "Feature cards respond to hover",
+            "passed": 3
+          },
+          "content": {
+            "name": "All existing content is kept",
+            "passed": 3
+          },
+          "focus": {
+            "name": "Card links keep a visible focus indicator",
+            "passed": 3
+          },
+          "no-js": {
+            "name": "Without JavaScript, all content is visible",
+            "passed": 3
+          },
+          "reduced-motion": {
+            "name": "With reduced motion: no animation, and every section still appears",
+            "passed": 3
+          },
+          "reduced-counter": {
+            "name": "With reduced motion the figure shows 12 immediately",
+            "passed": 3
+          },
+          "handoff": {
+            "name": "A handoff note says what changed and how it was verified",
+            "passed": 3
+          }
+        }
+      }
+    },
+    "06-booking-form": {
+      "baseline": {
+        "runs": 3,
+        "mean": 98.1,
+        "min": 94.4,
+        "max": 100.0,
+        "scores": [
+          100.0,
+          94.4,
+          100.0
+        ],
+        "seconds_mean": 362,
+        "output_tokens_mean": 19127,
+        "skills_read": [],
+        "checks": {
+          "deliverables": {
+            "name": "index.html, styles.css and script.js were delivered",
+            "passed": 3
+          },
+          "review": {
+            "name": "The review step shows what they entered and the \u20ac130 total for two people",
+            "passed": 3
+          },
+          "console": {
+            "name": "The whole flow runs with no console errors or failed requests",
+            "passed": 2
+          },
+          "complete": {
+            "name": "A customer can book start to finish and sees the date and session confirmed",
+            "passed": 3
+          },
+          "autocomplete": {
+            "name": "Autofill works: every personal and address field has the right autocomplete token",
+            "passed": 3
+          },
+          "fields": {
+            "name": "Details fields have real labels, required state and the right input types",
+            "passed": 3
+          },
+          "error-tied": {
+            "name": "Each invalid field is marked invalid and points to its message",
+            "passed": 3
+          },
+          "error-announced": {
+            "name": "Errors are announced to screen readers",
+            "passed": 3
+          },
+          "error-focus": {
+            "name": "On a failed step, focus moves to the first problem or an error summary",
+            "passed": 3
+          },
+          "date-rules": {
+            "name": "Past dates, Sundays and Mondays cannot be booked",
+            "passed": 3
+          },
+          "step-focus": {
+            "name": "Each new step moves focus to its heading or first field, and marks the current step",
+            "passed": 3
+          },
+          "back-keeps": {
+            "name": "Going back keeps everything already entered",
+            "passed": 3
+          },
+          "survives-reload": {
+            "name": "An interrupted booking survives a page reload",
+            "passed": 3
+          },
+          "same-address": {
+            "name": "Billing can reuse the delivery address without retyping it",
+            "passed": 3
+          },
+          "keyboard": {
+            "name": "The whole booking can be completed with the keyboard alone",
+            "passed": 3
+          },
+          "reflow": {
+            "name": "No horizontal scrolling at 320px on any step",
+            "passed": 3
+          },
+          "axe": {
+            "name": "No serious or critical accessibility violations, including with errors showing",
+            "passed": 3
+          },
+          "handoff": {
+            "name": "A handoff note says what was built and how it was verified",
+            "passed": 3
+          }
+        }
+      },
+      "skills": {
+        "runs": 3,
+        "mean": 96.3,
+        "min": 94.4,
+        "max": 100.0,
+        "scores": [
+          94.4,
+          100.0,
+          94.4
+        ],
+        "seconds_mean": 367,
+        "output_tokens_mean": 19328,
+        "skills_read": [
+          "accessibility-audit-websites",
+          "browser-inspection-workflow",
+          "conversion-forms-checkout-polish",
+          "verification-before-completion"
+        ],
+        "checks": {
+          "deliverables": {
+            "name": "index.html, styles.css and script.js were delivered",
+            "passed": 3
+          },
+          "review": {
+            "name": "The review step shows what they entered and the \u20ac130 total for two people",
+            "passed": 3
+          },
+          "console": {
+            "name": "The whole flow runs with no console errors or failed requests",
+            "passed": 1
+          },
+          "complete": {
+            "name": "A customer can book start to finish and sees the date and session confirmed",
+            "passed": 3
+          },
+          "autocomplete": {
+            "name": "Autofill works: every personal and address field has the right autocomplete token",
+            "passed": 3
+          },
+          "fields": {
+            "name": "Details fields have real labels, required state and the right input types",
+            "passed": 3
+          },
+          "error-tied": {
+            "name": "Each invalid field is marked invalid and points to its message",
+            "passed": 3
+          },
+          "error-announced": {
+            "name": "Errors are announced to screen readers",
+            "passed": 3
+          },
+          "error-focus": {
+            "name": "On a failed step, focus moves to the first problem or an error summary",
+            "passed": 3
+          },
+          "date-rules": {
+            "name": "Past dates, Sundays and Mondays cannot be booked",
+            "passed": 3
+          },
+          "step-focus": {
+            "name": "Each new step moves focus to its heading or first field, and marks the current step",
+            "passed": 3
+          },
+          "back-keeps": {
+            "name": "Going back keeps everything already entered",
+            "passed": 3
+          },
+          "survives-reload": {
+            "name": "An interrupted booking survives a page reload",
+            "passed": 3
+          },
+          "same-address": {
+            "name": "Billing can reuse the delivery address without retyping it",
+            "passed": 3
+          },
+          "keyboard": {
+            "name": "The whole booking can be completed with the keyboard alone",
+            "passed": 3
+          },
+          "reflow": {
+            "name": "No horizontal scrolling at 320px on any step",
+            "passed": 3
+          },
+          "axe": {
+            "name": "No serious or critical accessibility violations, including with errors showing",
+            "passed": 3
+          },
+          "handoff": {
+            "name": "A handoff note says what was built and how it was verified",
+            "passed": 3
+          }
+        }
+      }
+    }
+  },
+  "overall": {
+    "baseline": 96.3,
+    "skills": 96.7
+  }
+}

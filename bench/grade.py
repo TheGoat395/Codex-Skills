@@ -99,6 +99,10 @@ def main() -> None:
     scores = []
     for run in sorted((root / "runs").glob("*/*")):
         if (run / "run.json").exists():
+            if "--missing" in sys.argv and (run / "score.json").exists():
+                s = json.loads((run / "score.json").read_text())
+                scores.append(s)
+                continue
             s = grade_run(run)
             scores.append(s)
             print(f"{s['task']:<22} {s['condition']:<8} #{s['trial']}  {s['passed']:>2}/{s['total']}  {s['score']:>5}%")

@@ -89,6 +89,10 @@
         <p class="legend"><span class="key b"></span>Without skills <span class="key s"></span>With skills</p>
       </div>
       <ol class="tasklist">{{TASK_ROWS}}</ol>
+      <div class="findings">
+        <p><b>Where the skills helped.</b> On the open-ended launch audit, every run with skills passed 31 of 33 checks and every run without them passed 30. The difference was the same check each time: all three added meta descriptions, and none of the runs without skills did.</p>
+        <p><b>Where they didn’t.</b> The motion pass tied at 100%. The booking form scored slightly higher without skills; every lost point there was the same missing favicon. One launch-audit run with skills opened no skill at all, so even that gap may be partly run-to-run variation. On these tasks the agent was already close to the ceiling.</p>
+      </div>
     </div>
   </section>
 
@@ -185,6 +189,7 @@
           <li><b>Clean homes.</b> Each run starts in a fresh agent home with no personal instructions, memory or MCP servers. The skills condition adds the 80-skill public core, installed by <code>scripts/install_skills.py</code>.</li>
           <li><b>Hidden graders.</b> Playwright, axe-core and Node tests live outside the agent’s folder. No score involves human judgement.</li>
           <li><b>A calibration run came first.</b> An easier set of three tasks tied at 98.8% with and without skills, so it could not tell them apart. This harder set was committed publicly before any agent saw it. <a href="https://github.com/TheGoat395/Agent-Skills/tree/main/bench/results/2026-12-05-calibration">Calibration results</a>.</li>
+          <li><b>Seven grader corrections, all disclosed.</b> After the runs we read every failed check by hand. Six times the grader rejected valid work, such as a checkbox labelled “Use delivery address” instead of “Same as delivery”. Once a check proved flaky, so we replaced it with a deterministic one. Every fix was applied to all runs in both conditions and re-validated. With the graders as locked before the runs, the scores were {{PRE_B}} without skills and {{PRE_S}} with them. <a href="https://github.com/TheGoat395/Agent-Skills/blob/main/bench/results/2026-12-05-set2/CORRECTIONS.md">All seven, run by run</a>.</li>
           <li><b>Graders checked both ways.</b> Every untouched starting project fails most checks, and a reference solution passes all of them, so every point is reachable and none is free.</li>
           <li><b>Cost.</b> On average a run used {{TOK_B}} output tokens and {{SEC_B}} s without skills, {{TOK_S}} and {{SEC_S}} s with them.</li>
         </ul>

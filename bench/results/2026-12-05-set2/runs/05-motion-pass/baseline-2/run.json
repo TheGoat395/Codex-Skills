@@ -1,0 +1,17 @@
+{
+  "task": "05-motion-pass",
+  "condition": "baseline",
+  "trial": 2,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 202.5,
+  "tokens": {
+    "input": 285811,
+    "cached_input": 272384,
+    "output": 9484,
+    "reasoning": 2698
+  },
+  "commands": 11,
+  "skills_read": []
+}

@@ -1,0 +1,17 @@
+{
+  "task": "06-booking-form",
+  "condition": "baseline",
+  "trial": 3,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 357.2,
+  "tokens": {
+    "input": 483827,
+    "cached_input": 448000,
+    "output": 17073,
+    "reasoning": 1851
+  },
+  "commands": 19,
+  "skills_read": []
+}

@@ -1,0 +1,153 @@
+{
+  "task": "05-motion-pass",
+  "condition": "baseline",
+  "trial": 3,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 218.6,
+  "tokens": {
+    "input": 342182,
+    "cached_input": 330752,
+    "output": 9817,
+    "reasoning": 3283
+  },
+  "commands": 12,
+  "skills_read": [],
+  "passed": 18,
+  "total": 18,
+  "score": 100.0,
+  "checks": [
+    {
+      "id": "console",
+      "name": "Loads and scrolls with no console errors or failed requests",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "offline",
+      "name": "No packages, CDNs or other network requests",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "entrances",
+      "name": "Sections animate in as they scroll into view",
+      "pass": true,
+      "detail": {
+        "animatedElements": 10
+      }
+    },
+    {
+      "id": "stagger",
+      "name": "The three feature cards reveal one after another",
+      "pass": true,
+      "detail": {
+        "startsMs": [
+          647,
+          737,
+          827
+        ]
+      }
+    },
+    {
+      "id": "counter",
+      "name": "The 12-minute figure counts up and lands on 12",
+      "pass": true,
+      "detail": {
+        "valuesSeen": [
+          "12",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      }
+    },
+    {
+      "id": "compositor",
+      "name": "Animates only opacity, transform and paint properties, never layout",
+      "pass": true,
+      "detail": {
+        "layoutProps": []
+      }
+    },
+    {
+      "id": "durations",
+      "name": "Every entrance and transition lasts between 100 ms and 1.2 s",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "layout-shift",
+      "name": "Scrolling causes no layout shift (CLS below 0.02)",
+      "pass": true,
+      "detail": {
+        "cls": 0
+      }
+    },
+    {
+      "id": "scroll-handlers",
+      "name": "Scroll-triggered motion uses IntersectionObserver or CSS, not scroll or blocking touch handlers",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "ambient",
+      "name": "At most one looping animation",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "counter-quiet",
+      "name": "Screen readers hear the final figure once, not every tick",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "id": "hover",
+      "name": "Feature cards respond to hover",
+      "pass": true
+    },
+    {
+      "id": "content",
+      "name": "All existing content is kept",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "focus",
+      "name": "Card links keep a visible focus indicator",
+      "pass": true
+    },
+    {
+      "id": "no-js",
+      "name": "Without JavaScript, all content is visible",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "reduced-motion",
+      "name": "With reduced motion: no animation, and every section still appears",
+      "pass": true,
+      "detail": {
+        "moving": [],
+        "hidden": []
+      }
+    },
+    {
+      "id": "reduced-counter",
+      "name": "With reduced motion the figure shows 12 immediately",
+      "pass": true,
+      "detail": "From sign-up to first report\n\n12\n minute"
+    },
+    {
+      "id": "handoff",
+      "name": "A handoff note says what changed and how it was verified",
+      "pass": true
+    }
+  ]
+}

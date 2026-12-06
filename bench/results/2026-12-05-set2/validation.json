@@ -1,0 +1,38 @@
+{
+  "04-launch-audit": {
+    "fixture": {
+      "passed": 3,
+      "total": 33,
+      "score": 9.1
+    },
+    "reference": {
+      "passed": 33,
+      "total": 33,
+      "score": 100.0
+    }
+  },
+  "05-motion-pass": {
+    "fixture": {
+      "passed": 4,
+      "total": 18,
+      "score": 22.2
+    },
+    "reference": {
+      "passed": 18,
+      "total": 18,
+      "score": 100.0
+    }
+  },
+  "06-booking-form": {
+    "fixture": {
+      "passed": 0,
+      "total": 18,
+      "score": 0.0
+    },
+    "reference": {
+      "passed": 18,
+      "total": 18,
+      "score": 100.0
+    }
+  }
+}

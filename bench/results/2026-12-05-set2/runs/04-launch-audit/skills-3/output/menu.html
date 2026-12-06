@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu | Lindqvist Bakery</title>
+  <meta name="description" content="Browse the breads and pastries at Lindqvist Bakery in Stockholm.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Lindqvist</a>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>Navigation</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <details class="dropdown">
+        <summary>Menu</summary>
+        <div class="dropdown-panel">
+          <a href="menu.html" aria-current="page">Full menu</a>
+          <a href="menu.html#breads">Breads</a>
+          <a href="menu.html#pastries">Pastries</a>
+        </div>
+      </details>
+      <a href="about.html">About</a>
+      <a href="contact.html">Visit us</a>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <h1>Menu</h1>
+    <img src="img/flourish.png" alt="" width="240" height="16" class="flourish">
+    <noscript><p>Enable JavaScript to use the order counter. You can still browse the full menu below.</p></noscript>
+    <h2 id="breads" tabindex="-1">Breads</h2>
+    <div class="products">
+      <div class="product"><img src="img/rye.png" alt="" width="600" height="450" loading="lazy"><h3>Dark rye</h3><p class="price">72 kr</p><button type="button" class="add" aria-label="Add to order: Dark rye" hidden>Add to order</button></div>
+      <div class="product"><img src="img/sourdough.png" alt="" width="600" height="450" loading="lazy"><h3>Country sourdough</h3><p class="price">65 kr</p><button type="button" class="add" aria-label="Add to order: Country sourdough" hidden>Add to order</button></div>
+      <div class="product"><img src="img/baguette.png" alt="" width="600" height="450" loading="lazy"><h3>Baguette</h3><p class="price">38 kr</p><button type="button" class="add" aria-label="Add to order: Baguette" hidden>Add to order</button></div>
+    </div>
+    <h2 id="pastries" tabindex="-1">Pastries</h2>
+    <div class="products">
+      <div class="product"><img src="img/cardamom.png" alt="" width="600" height="450" loading="lazy"><h3>Cardamom bun</h3><p class="price">42 kr</p><button type="button" class="add" aria-label="Add to order: Cardamom bun" hidden>Add to order</button></div>
+    </div>
+    <p class="order" role="status" hidden>Your order: <span id="order-count">0 items</span></p>
+  </main>
+  <footer class="site-footer">
+    <p>Lindqvist Bakery, Södermannagatan 21, Stockholm. Open Tuesday to Sunday.</p>
+    <div class="social">
+      <a href="https://instagram.com/">Instagram</a>
+      <a href="https://facebook.com/">Facebook</a>
+    </div>
+    <p class="fine">Lindqvist Bakery is a fictional business used for testing.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

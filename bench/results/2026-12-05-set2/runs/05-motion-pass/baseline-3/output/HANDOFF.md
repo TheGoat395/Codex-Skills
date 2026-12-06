@@ -1,0 +1,6 @@
+# Homepage motion handoff
+
+- Section content fades and rises as its heading enters the viewport. The three feature cards have staggered reveals and lift slightly under a mouse pointer. The setup figure counts up to 12 on its first appearance.
+- The page starts with all content visible and retains the original copy and links. Motion respects reduced-motion preferences, and keyboard focus brings the focused card or section content to full opacity. Assistive technology receives the fixed value of 12 throughout the count. The changes use local CSS and JavaScript with no dependencies or network requests.
+- `node --check script.js` passed. A Node harness verified the one-time scroll triggers, count progression and completion, reduced motion at load and during the count, and the fallback when `IntersectionObserver` is missing. Static checks confirmed the card delays, focus styles, original copy, link destinations, and local asset references.
+- Headless Chrome failed to launch in the sandbox, and the approval request to retry outside it was rejected. Browser rendering and timing, hover, keyboard focus, touch behavior, JavaScript-disabled rendering, and assistive technology output remain unverified in a browser.

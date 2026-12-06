@@ -22,7 +22,7 @@ Regenerate `manifest.json` and `SKILL_INVENTORY.md` when skill folders change.
 ## Evidence Rules
 
 - Label measured results, estimates, owner-only GitHub metrics, and derived calculations separately.
-- Never invent users, forks, issues, benchmark results, testimonials, or adoption claims.
+- Never invent users, forks, issues, testimonials, or adoption claims.
 - Preserve the exact prompt, outputs, commands, and limitations for paired benchmarks.
 - Do not present fictional values inside a demo mockup as repository telemetry.
 - Treat browser, accessibility, performance, and security checks as unperformed until they actually run.

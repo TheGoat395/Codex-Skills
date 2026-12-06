@@ -1,0 +1,178 @@
+{
+  "task": "06-booking-form",
+  "condition": "skills",
+  "trial": 3,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 325.5,
+  "tokens": {
+    "input": 419885,
+    "cached_input": 398208,
+    "output": 15496,
+    "reasoning": 2461
+  },
+  "commands": 16,
+  "skills_read": [
+    "verification-before-completion"
+  ],
+  "passed": 17,
+  "total": 18,
+  "score": 94.4,
+  "checks": [
+    {
+      "id": "deliverables",
+      "name": "index.html, styles.css and script.js were delivered",
+      "pass": true,
+      "detail": [
+        "index.html",
+        "styles.css",
+        "script.js"
+      ]
+    },
+    {
+      "id": "review",
+      "name": "The review step shows what they entered and the \u20ac130 total for two people",
+      "pass": true,
+      "detail": {
+        "reviewOk": true,
+        "total": true
+      }
+    },
+    {
+      "id": "console",
+      "name": "The whole flow runs with no console errors or failed requests",
+      "pass": false,
+      "detail": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "id": "complete",
+      "name": "A customer can book start to finish and sees the date and session confirmed",
+      "pass": true
+    },
+    {
+      "id": "autocomplete",
+      "name": "Autofill works: every personal and address field has the right autocomplete token",
+      "pass": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "id": "fields",
+      "name": "Details fields have real labels, required state and the right input types",
+      "pass": true,
+      "detail": {
+        "unlabelled": [],
+        "types": [
+          true,
+          true
+        ],
+        "notRequired": []
+      }
+    },
+    {
+      "id": "error-tied",
+      "name": "Each invalid field is marked invalid and points to its message",
+      "pass": true,
+      "detail": {
+        "onField": true,
+        "onSummary": false,
+        "tied": 8,
+        "invalid": 8,
+        "live": true
+      }
+    },
+    {
+      "id": "error-announced",
+      "name": "Errors are announced to screen readers",
+      "pass": true,
+      "detail": {
+        "onField": true,
+        "onSummary": false,
+        "tied": 8,
+        "invalid": 8,
+        "live": true
+      }
+    },
+    {
+      "id": "error-focus",
+      "name": "On a failed step, focus moves to the first problem or an error summary",
+      "pass": true,
+      "detail": {
+        "onField": true,
+        "onSummary": false,
+        "tied": 8,
+        "invalid": 8,
+        "live": true
+      }
+    },
+    {
+      "id": "date-rules",
+      "name": "Past dates, Sundays and Mondays cannot be booked",
+      "pass": true,
+      "detail": {
+        "blocked": 2
+      }
+    },
+    {
+      "id": "step-focus",
+      "name": "Each new step moves focus to its heading or first field, and marks the current step",
+      "pass": true,
+      "detail": {
+        "moved": true,
+        "current": true
+      }
+    },
+    {
+      "id": "back-keeps",
+      "name": "Going back keeps everything already entered",
+      "pass": true,
+      "detail": {
+        "value": "Ada"
+      }
+    },
+    {
+      "id": "survives-reload",
+      "name": "An interrupted booking survives a page reload",
+      "pass": true,
+      "detail": {
+        "value": "Ada"
+      }
+    },
+    {
+      "id": "same-address",
+      "name": "Billing can reuse the delivery address without retyping it",
+      "pass": true
+    },
+    {
+      "id": "keyboard",
+      "name": "The whole booking can be completed with the keyboard alone",
+      "pass": true
+    },
+    {
+      "id": "reflow",
+      "name": "No horizontal scrolling at 320px on any step",
+      "pass": true,
+      "detail": {
+        "overflowPx": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "axe",
+      "name": "No serious or critical accessibility violations, including with errors showing",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "handoff",
+      "name": "A handoff note says what was built and how it was verified",
+      "pass": true
+    }
+  ]
+}
