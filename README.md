@@ -8,7 +8,7 @@
 
 Each skill captures how an experienced practitioner handles one kind of task: what to check first, which steps to take, what "done" looks like, and how to prove it. They use the open `SKILL.md` format, so the same folders work in Codex, Claude Code, Grok Build, Gemini CLI, Cursor and other compatible agents.
 
-[![The Agent-Skills benchmark site: hidden checks passed with and without the skills](assets/site-hero.png)](https://thegoat395.github.io/Agent-Skills/)
+[![Portable Agent Skills crafted for professional workflows](assets/portable-agent-skills.png)](https://thegoat395.github.io/Agent-Skills/)
 
 ## Measured, not claimed
 
