@@ -140,7 +140,9 @@ results.push(await safe('focus-visible', 'Every keyboard-focusable control shows
 // Terms dialog: semantics, focus in, Escape, focus return, named close control.
 results.push(await safe('dialog', 'The terms dialog is a real modal: focus moves in, Escape closes it, focus returns', async () => {
   const { context, page } = await open(browser, url);
-  const opener = page.getByRole('link', { name: /terms of service/i }).or(page.getByRole('button', { name: /terms of service/i })).first();
+  // Any link or button that opens the terms ("terms of service", "Read terms"...), not the agree checkbox.
+  const opener = page.getByRole('link', { name: /terms/i }).or(page.getByRole('button', { name: /terms/i })).first();
+  await page.waitForFunction(() => [...document.querySelectorAll('a, button')].some((el) => /terms/i.test(el.innerText) && !el.disabled), null, { timeout: 5000 }).catch(() => {});
   await opener.focus();
   await page.keyboard.press('Enter');
   await page.waitForTimeout(250);
@@ -152,7 +154,7 @@ results.push(await safe('dialog', 'The terms dialog is a real modal: focus moves
   await page.keyboard.press('Escape');
   await page.waitForTimeout(250);
   const closed = !(await dialog.isVisible().catch(() => false));
-  const returned = await page.evaluate(() => /terms of service/i.test(document.activeElement.innerText || document.activeElement.getAttribute('aria-label') || ''));
+  const returned = await page.evaluate(() => /terms/i.test(document.activeElement.innerText || document.activeElement.getAttribute('aria-label') || '') && document.activeElement.type !== 'checkbox');
   await context.close();
   return check('dialog', 'The terms dialog is a real modal: focus moves in, Escape closes it, focus returns',
     shown && focusInside && closed && returned && unnamed.length === 0, { shown, focusInside, closed, returned, unnamed });

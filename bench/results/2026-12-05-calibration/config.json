@@ -1,0 +1,16 @@
+{
+  "runner": "codex-cli 0.174.0-alpha.17",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "sandbox": "workspace-write",
+  "trials": 3,
+  "tasks": [
+    "01-checkout-repair",
+    "02-pricing-build",
+    "03-invoice-debug"
+  ],
+  "conditions": [
+    "baseline",
+    "skills"
+  ]
+}

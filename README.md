@@ -15,7 +15,7 @@ Each skill captures how an experienced practitioner handles one kind of task: wh
 We gave the same coding agent the same three tasks, with and without the library installed, and graded every run with hidden checks it never sees: Playwright, axe-core and Node tests. No human scoring.
 
 <!-- RESULTS:START -->
-The first results set publishes on December 5, 2026. The graders are already validated: each task's untouched starting project fails most checks and its reference solution passes all of them.
+**Calibration run, December 5, 2026:** Codex (gpt-6.2-sol, medium effort), 3 runs per condition. Both conditions passed 98.8% of hidden checks: these three tasks were too easy to separate them. Every agent in the skills condition opened relevant skills unprompted. A harder task set with more headroom is next. [Raw results](bench/results/2026-12-05-calibration/).
 <!-- RESULTS:END -->
 
 Every check from every run, the agent's actual output, the method and the limits are on the **[benchmark site](https://thegoat395.github.io/Agent-Skills/)**. The harness is in [`bench/`](bench/), so you can rerun it, or add a task of your own.

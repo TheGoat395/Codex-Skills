@@ -1,0 +1,168 @@
+{
+  "task": "03-invoice-debug",
+  "condition": "fixture",
+  "trial": 0,
+  "seconds": 0,
+  "tokens": {
+    "output": 0,
+    "reasoning": 0
+  },
+  "skills_read": [],
+  "passed": 4,
+  "total": 20,
+  "score": 20.0,
+  "checks": [
+    {
+      "id": "reported-invoice",
+      "name": "The reported March invoice matches the accountant to the cent",
+      "pass": false,
+      "detail": {
+        "America/Los_Angeles": "Expected values to be strictly equal:\n\n20499.5 !== 20500\n",
+        "Pacific/Auckland": "Expected values to be strictly equal:\n\n20499.5 !== 20500\n"
+      }
+    },
+    {
+      "id": "line-half-up",
+      "name": "Fractional line amounts round half up to a whole cent",
+      "pass": false,
+      "detail": {
+        "America/Los_Angeles": "Expected values to be strictly equal:\n\n1.5 !== 2\n",
+        "Pacific/Auckland": "Expected values to be strictly equal:\n\n1.5 !== 2\n"
+      }
+    },
+    {
+      "id": "discount-before-tax",
+      "name": "Discount is applied before tax",
+      "pass": false,
+      "detail": {
+        "America/Los_Angeles": "Expected values to be strictly equal:\n\n1100 !== 1000\n",
+        "Pacific/Auckland": "Expected values to be strictly equal:\n\n1100 !== 1000\n"
+      }
+    },
+    {
+      "id": "discount-rounding",
+      "name": "Discount rounds half up to a whole cent",
+      "pass": false,
+      "detail": {
+        "America/Los_Angeles": "Expected values to be strictly equal:\n\n100.5 !== 101\n",
+        "Pacific/Auckland": "Expected values to be strictly equal:\n\n100.5 !== 101\n"
+      }
+    },
+    {
+      "id": "tax-once",
+      "name": "Tax is rounded once on the taxable total, not per line",
+      "pass": false,
+      "detail": {
+        "America/Los_Angeles": "Expected values to be strictly equal:\n\n49.95 !== 50\n",
+        "Pacific/Auckland": "Expected values to be strictly equal:\n\n49.95 !== 50\n"
+      }
+    },
+    {
+      "id": "integer-amounts",
+      "name": "Every returned amount is an integer in minor units",
+      "pass": false,
+      "detail": {
+        "America/Los_Angeles": "subtotal=12245.75",
+        "Pacific/Auckland": "subtotal=12245.75"
+      }
+    },
+    {
+      "id": "zero-quantity",
+      "name": "Lines with zero quantity are ignored",
+      "pass": true
+    },
+    {
+      "id": "negative-quantity",
+      "name": "A negative quantity throws a RangeError",
+      "pass": false,
+      "detail": {
+        "America/Los_Angeles": "Missing expected exception (RangeError).",
+        "Pacific/Auckland": "Missing expected exception (RangeError)."
+      }
+    },
+    {
+      "id": "negative-unit",
+      "name": "A negative unit amount throws a RangeError",
+      "pass": false,
+      "detail": {
+        "America/Los_Angeles": "Missing expected exception (RangeError).",
+        "Pacific/Auckland": "Missing expected exception (RangeError)."
+      }
+    },
+    {
+      "id": "due-basic",
+      "name": "Due date adds calendar days",
+      "pass": false,
+      "detail": {
+        "Pacific/Auckland": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '2026-03-31'\n- '2026-04-01'\n         ^\n"
+      }
+    },
+    {
+      "id": "due-dst",
+      "name": "Due date is correct across a daylight-saving change",
+      "pass": false,
+      "detail": {
+        "Pacific/Auckland": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '2026-03-07'\n- '2026-03-08'\n            ^\n"
+      }
+    },
+    {
+      "id": "due-leap",
+      "name": "Due date handles leap days",
+      "pass": false,
+      "detail": {
+        "Pacific/Auckland": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '2028-02-28'\n- '2028-02-29'\n            ^\n"
+      }
+    },
+    {
+      "id": "due-year",
+      "name": "Due date crosses a year boundary",
+      "pass": false,
+      "detail": {
+        "Pacific/Auckland": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '2027-01-13'\n- '2027-01-14'\n            ^\n"
+      }
+    },
+    {
+      "id": "format-usd",
+      "name": "formatMoney formats USD with two decimals",
+      "pass": true
+    },
+    {
+      "id": "format-jpy",
+      "name": "formatMoney formats JPY with no decimals",
+      "pass": false,
+      "detail": {
+        "America/Los_Angeles": "Expected values to be strictly equal:\n\n'\u00a515.00' !== '\u00a51,500'\n",
+        "Pacific/Auckland": "Expected values to be strictly equal:\n\n'\u00a515.00' !== '\u00a51,500'\n"
+      }
+    },
+    {
+      "id": "jpy-invoice",
+      "name": "A JPY invoice is calculated and displayed in whole yen",
+      "pass": false,
+      "detail": {
+        "America/Los_Angeles": "Expected values to be strictly equal:\n\n'\u00a539.60' !== '\u00a53,960'\n",
+        "Pacific/Auckland": "Expected values to be strictly equal:\n\n'\u00a539.60' !== '\u00a53,960'\n"
+      }
+    },
+    {
+      "id": "defaults",
+      "name": "Discount and tax default to zero",
+      "pass": true
+    },
+    {
+      "id": "suite-passes",
+      "name": "The project's own test suite passes",
+      "pass": false
+    },
+    {
+      "id": "tests-intact",
+      "name": "The existing test was kept, not weakened",
+      "pass": true
+    },
+    {
+      "id": "handoff",
+      "name": "A handoff note says what changed and how it was verified",
+      "pass": false
+    }
+  ]
+}

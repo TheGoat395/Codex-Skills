@@ -20,7 +20,12 @@ results.push(check('handoff', 'A handoff note says what was built and verified',
 async function activateAnnual(page) {
   for (const role of ['radio', 'tab', 'switch', 'checkbox', 'button']) {
     const c = page.getByRole(role, { name: /annual|yearly|annually/i });
-    if (await c.count()) { await c.first().click({ force: true }); await page.waitForTimeout(250); return role; }
+    if (await c.count()) {
+      // Activate the control the way a browser does, whether it is visible or a visually hidden input behind a label.
+      await c.first().evaluate((el) => el.click());
+      await page.waitForTimeout(250);
+      return role;
+    }
   }
   const lbl = page.getByText(/^\s*(annual|annually|yearly)\b/i).first();
   if (await lbl.count()) { await lbl.click({ force: true }); await page.waitForTimeout(250); return 'text'; }

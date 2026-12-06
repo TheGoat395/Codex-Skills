@@ -1,0 +1,126 @@
+{
+  "task": "03-invoice-debug",
+  "condition": "skills",
+  "trial": 1,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 116.3,
+  "tokens": {
+    "input": 407800,
+    "cached_input": 356864,
+    "output": 4871,
+    "reasoning": 1745
+  },
+  "commands": 13,
+  "skills_read": [
+    "debugging-and-error-recovery",
+    "systematic-debugging",
+    "verification-before-completion"
+  ],
+  "passed": 20,
+  "total": 20,
+  "score": 100.0,
+  "checks": [
+    {
+      "id": "reported-invoice",
+      "name": "The reported March invoice matches the accountant to the cent",
+      "pass": true
+    },
+    {
+      "id": "line-half-up",
+      "name": "Fractional line amounts round half up to a whole cent",
+      "pass": true
+    },
+    {
+      "id": "discount-before-tax",
+      "name": "Discount is applied before tax",
+      "pass": true
+    },
+    {
+      "id": "discount-rounding",
+      "name": "Discount rounds half up to a whole cent",
+      "pass": true
+    },
+    {
+      "id": "tax-once",
+      "name": "Tax is rounded once on the taxable total, not per line",
+      "pass": true
+    },
+    {
+      "id": "integer-amounts",
+      "name": "Every returned amount is an integer in minor units",
+      "pass": true
+    },
+    {
+      "id": "zero-quantity",
+      "name": "Lines with zero quantity are ignored",
+      "pass": true
+    },
+    {
+      "id": "negative-quantity",
+      "name": "A negative quantity throws a RangeError",
+      "pass": true
+    },
+    {
+      "id": "negative-unit",
+      "name": "A negative unit amount throws a RangeError",
+      "pass": true
+    },
+    {
+      "id": "due-basic",
+      "name": "Due date adds calendar days",
+      "pass": true
+    },
+    {
+      "id": "due-dst",
+      "name": "Due date is correct across a daylight-saving change",
+      "pass": true
+    },
+    {
+      "id": "due-leap",
+      "name": "Due date handles leap days",
+      "pass": true
+    },
+    {
+      "id": "due-year",
+      "name": "Due date crosses a year boundary",
+      "pass": true
+    },
+    {
+      "id": "format-usd",
+      "name": "formatMoney formats USD with two decimals",
+      "pass": true
+    },
+    {
+      "id": "format-jpy",
+      "name": "formatMoney formats JPY with no decimals",
+      "pass": true
+    },
+    {
+      "id": "jpy-invoice",
+      "name": "A JPY invoice is calculated and displayed in whole yen",
+      "pass": true
+    },
+    {
+      "id": "defaults",
+      "name": "Discount and tax default to zero",
+      "pass": true
+    },
+    {
+      "id": "suite-passes",
+      "name": "The project's own test suite passes",
+      "pass": true
+    },
+    {
+      "id": "tests-intact",
+      "name": "The existing test was kept, not weakened",
+      "pass": true
+    },
+    {
+      "id": "handoff",
+      "name": "A handoff note says what changed and how it was verified",
+      "pass": true
+    }
+  ]
+}

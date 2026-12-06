@@ -1,0 +1,22 @@
+{
+  "task": "01-checkout-repair",
+  "condition": "skills",
+  "trial": 2,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 233.9,
+  "tokens": {
+    "input": 447731,
+    "cached_input": 388992,
+    "output": 10998,
+    "reasoning": 1741
+  },
+  "commands": 20,
+  "skills_read": [
+    "accessibility-audit-websites",
+    "browser-inspection-workflow",
+    "conversion-forms-checkout-polish",
+    "frontend-quality-auditor"
+  ]
+}

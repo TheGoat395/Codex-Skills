@@ -1,0 +1,93 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root {
+  color-scheme: light;
+  --ink: #1c1d21;
+  --muted: #5b5c63;
+  --accent: #2c4bd6;
+  --accent-hover: #223ca8;
+  --control-border: #85858d;
+  --error: #a92820;
+}
+body { margin: 0; font: 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #f4f4f2; }
+:focus { outline: 3px solid var(--accent-hover); outline-offset: 3px; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+.topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding: 18px clamp(16px, 4vw, 32px); background: #fff; border-bottom: 1px solid #e6e6e1; }
+.logo { display: block; max-width: 100%; }
+.checkout-label { font-size: .875rem; color: var(--muted); }
+.layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; gap: 24px; max-width: 1080px; margin: 40px auto; padding: 0 24px; }
+.panel, .summary { background: #fff; border: 1px solid #e6e6e1; border-radius: 14px; overflow-wrap: anywhere; }
+.panel { padding: 32px; }
+h1 { font-size: 1.75rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+.lede { margin: 0 0 24px; color: var(--muted); }
+fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.step { font-size: .875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 12px; padding: 0; color: var(--muted); }
+#checkout { margin-top: 28px; }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.plan { display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--control-border); border-radius: 10px; padding: 12px; cursor: pointer; }
+.plan-picker:disabled .plan { cursor: default; }
+.plan:has(input:checked) { border-color: var(--accent); background: #f5f7ff; box-shadow: inset 0 0 0 1px var(--accent); }
+.plan:focus-within { outline: 3px solid var(--accent-hover); outline-offset: 3px; }
+.plan input:focus { outline: none; }
+input[type=radio], input[type=checkbox] { inline-size: 1.125rem; block-size: 1.125rem; margin: 0; accent-color: var(--accent); }
+.plan input { margin-bottom: 8px; }
+.plan-name { font-weight: 600; }
+.plan-price { font-size: 1.5rem; font-weight: 700; margin: 4px 0; }
+.plan-price span { font-size: .875rem; font-weight: 400; color: var(--muted); }
+.plan-note { font-size: .875rem; color: var(--muted); }
+.badge { display: inline-block; padding: 2px 7px; font-size: .75rem; border-radius: 99px; background: var(--accent); color: #fff; }
+.checkout-notice { margin: 0 0 16px; color: var(--muted); font-size: .875rem; }
+.field { margin-bottom: 14px; min-width: 0; }
+.field label { display: block; margin-bottom: 4px; font-weight: 600; }
+.field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.field input { display: block; width: 100%; min-height: 44px; padding: 10px 12px; color: var(--ink); border: 1px solid var(--control-border); border-radius: 8px; background: #fff; }
+.terms { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; font-size: .875rem; }
+.terms label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.terms input { flex: none; }
+.terms-link { min-height: 44px; padding: 0 2px; border: 0; background: transparent; color: var(--accent-hover); text-decoration: underline; text-underline-offset: .15em; text-align: start; }
+.error { color: var(--error); font-size: .875rem; font-weight: 600; margin: 4px 0 0; }
+.form-status { margin: 0 0 12px; }
+.form-status:empty { margin: 0; }
+[aria-invalid=true] { border-color: var(--error) !important; }
+.pay { margin-top: 12px; min-height: 44px; padding: 12px 24px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; }
+.pay:enabled:hover { background: var(--accent-hover); }
+.pay:disabled { background: var(--muted); }
+.fine-print { font-size: .875rem; color: var(--muted); margin: 16px 0 0; }
+.field-hint { margin: 4px 0 0; }
+.summary { padding: 24px; }
+.summary h2 { font-size: 1.125rem; margin: 0 0 12px; }
+.summary dl { margin: 0; }
+.summary dl div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #efefea; }
+.summary dt { color: var(--muted); }
+.summary dd { margin: 0; font-weight: 600; text-align: end; }
+.summary .total { border-bottom: 0; font-size: 1.125rem; }
+.summary-status { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.success { margin-top: 28px; }
+.success h2 { margin: 0 0 8px; }
+.success p { margin: 0 0 8px; }
+.sheet { width: min(480px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; overflow-wrap: anywhere; background: #fff; color: var(--ink); border: 1px solid var(--control-border); border-radius: 14px; padding: 24px; }
+.sheet::backdrop { background: rgb(20 20 24 / 55%); }
+.sheet h2 { margin: 4px 48px 12px 0; font-size: 1.25rem; }
+.close { position: absolute; inset: 10px 10px auto auto; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: #f4f4f2; color: var(--ink); font-size: 1.5rem; }
+.sheet-ok { min-height: 44px; padding: 8px 18px; border: 0; border-radius: 8px; background: var(--ink); color: #fff; }
+
+@media (max-width: 800px) {
+  .layout { grid-template-columns: minmax(0, 1fr); max-width: 680px; margin: 20px auto; }
+}
+@media (max-width: 520px) {
+  .layout { gap: 16px; padding: 0 12px; }
+  .panel, .summary, .sheet { padding: 16px; }
+  .plans { grid-template-columns: 1fr; }
+  .plan { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; }
+  .plan input, .plan-price { margin: 0; }
+  .plan-note { grid-column: 2 / -1; }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .pay { width: 100%; }
+}
+@media (forced-colors: active) {
+  .plan:has(input:checked) { border-color: Highlight; }
+  .pay, .sheet-ok, .close { border: 1px solid ButtonText; }
+  :focus, .plan:focus-within { outline-color: Highlight; }
+}

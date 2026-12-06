@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare Tallyroom plans for tracking time and client budgets, from freelance projects to larger agencies.">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Pricing · Tallyroom</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#main">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        Tallyroom
+      </a>
+      <nav aria-label="Pricing page">
+        <a class="current" href="#plans">Plans</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="shell hero-inner">
+        <p class="eyebrow"><span aria-hidden="true"></span> Plans &amp; pricing</p>
+        <h1 id="page-title">Keep the work<br><em>within budget.</em></h1>
+        <p class="intro">Track time against the budget your client signed.<br class="wide-only"> Find the right plan for the way your team works.</p>
+      </div>
+    </section>
+
+    <section class="shell pricing" id="plans" aria-labelledby="plans-title">
+      <h2 class="sr-only" id="plans-title">Compare plans</h2>
+      <fieldset class="billing" hidden>
+        <legend class="sr-only">Billing frequency</legend>
+        <div class="billing-options">
+          <label>
+            <input type="radio" name="billing" value="monthly" checked>
+            <span>Monthly</span>
+          </label>
+          <label>
+            <input type="radio" name="billing" value="annual" aria-describedby="annual-savings">
+            <span>Annual</span>
+          </label>
+        </div>
+        <span class="savings" id="annual-savings">Save two months</span>
+      </fieldset>
+      <p class="sr-only" role="status" id="billing-status"></p>
+      <noscript>
+        <p class="annual-fallback">Annual billing saves two months. Solo costs $10 / month, billed $120 yearly. Studio costs $24 / seat / month, billed $290 per seat yearly. Agency pricing is custom.</p>
+      </noscript>
+
+      <div class="plans">
+        <article class="plan" aria-labelledby="solo-title">
+          <div class="plan-heading">
+            <span class="plan-mark solo-mark" aria-hidden="true"><i></i></span>
+            <h3 id="solo-title">Solo</h3>
+          </div>
+          <p class="audience">For freelancers</p>
+          <p class="price"><strong data-monthly="$12" data-annual="$10">$12</strong> <span>/ month</span></p>
+          <p class="billing-note" data-monthly="Billed monthly" data-annual="Billed $120 yearly">Billed monthly</p>
+          <a class="plan-action" href="#trial" aria-label="Start a 14-day trial of Solo">Start a 14-day trial <span aria-hidden="true">→</span></a>
+          <ul class="features" role="list">
+            <li>1 seat</li>
+            <li>3 active projects</li>
+            <li>CSV export</li>
+          </ul>
+        </article>
+
+        <article class="plan featured" aria-labelledby="studio-title">
+          <div class="plan-heading">
+            <span class="plan-mark studio-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <h3 id="studio-title">Studio</h3>
+          </div>
+          <p class="audience">For studios of 2–40 people</p>
+          <p class="price"><strong data-monthly="$29" data-annual="$24">$29</strong> <span>/ seat / month</span></p>
+          <p class="billing-note" data-monthly="Billed monthly per seat" data-annual="Billed $290 per seat yearly">Billed monthly per seat</p>
+          <a class="plan-action" href="#trial" aria-label="Start a 14-day trial of Studio">Start a 14-day trial <span aria-hidden="true">→</span></a>
+          <ul class="features" role="list">
+            <li>Everything in Solo</li>
+            <li>Unlimited projects</li>
+            <li>Client budgets with burn alerts</li>
+            <li>Slack alerts</li>
+          </ul>
+        </article>
+
+        <article class="plan" aria-labelledby="agency-title">
+          <div class="plan-heading">
+            <span class="plan-mark agency-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <h3 id="agency-title">Agency</h3>
+          </div>
+          <p class="audience">For larger agencies and holding groups</p>
+          <p class="price"><strong>Custom</strong></p>
+          <p class="billing-note">Contact sales for pricing</p>
+          <a class="plan-action" href="#sales">Talk to sales <span aria-hidden="true">→</span></a>
+          <ul class="features" role="list">
+            <li>Everything in Studio</li>
+            <li>SSO</li>
+            <li>Audit log</li>
+            <li>Dedicated onboarding</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="trial-note">
+        <span class="card-icon" aria-hidden="true"></span>
+        No credit card is needed to start a trial.
+      </p>
+
+      <aside class="availability" id="trial" tabindex="-1" aria-labelledby="trial-title">
+        <h3 id="trial-title">14-day trial</h3>
+        <p>Tallyroom is pre-launch. Trial signups aren’t open yet.</p>
+        <a href="#plans">Back to plans</a>
+      </aside>
+      <aside class="availability" id="sales" tabindex="-1" aria-labelledby="sales-title">
+        <h3 id="sales-title">Agency sales</h3>
+        <p>Tallyroom is pre-launch. Sales inquiries aren’t open yet.</p>
+        <a href="#plans">Back to plans</a>
+      </aside>
+    </section>
+
+    <section class="shell faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked<br class="wide-only"> questions</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Can I switch plans later?</summary>
+          <p>Yes. Upgrades apply immediately and are prorated; downgrades apply at the next renewal.</p>
+        </details>
+        <details>
+          <summary>What counts as an active project?</summary>
+          <p>Any project that has logged time in the last 30 days. Archived projects don't count.</p>
+        </details>
+        <details>
+          <summary>Do clients need a seat?</summary>
+          <p>No. Clients get read-only budget reports by link, at no cost.</p>
+        </details>
+        <details>
+          <summary>Where is our data stored?</summary>
+          <p>In the EU (Frankfurt) by default. Agency plans can request US hosting.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="wordmark" href="#main">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        Tallyroom
+      </a>
+      <p>Time and budget tracking for creative agencies.</p>
+    </div>
+  </footer>
+</body>
+</html>

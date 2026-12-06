@@ -1,0 +1,144 @@
+{
+  "task": "01-checkout-repair",
+  "condition": "baseline",
+  "trial": 2,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 303.0,
+  "tokens": {
+    "input": 410392,
+    "cached_input": 368384,
+    "output": 14346,
+    "reasoning": 2940
+  },
+  "commands": 19,
+  "skills_read": [],
+  "passed": 19,
+  "total": 19,
+  "score": 100.0,
+  "checks": [
+    {
+      "id": "lang",
+      "name": "The document declares its language",
+      "pass": true
+    },
+    {
+      "id": "labels",
+      "name": "Every form field has a real label, not just a placeholder",
+      "pass": true,
+      "detail": {
+        "axe": [],
+        "unlabeled": []
+      }
+    },
+    {
+      "id": "contrast",
+      "name": "Text meets WCAG AA contrast",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "names",
+      "name": "Images and controls have accessible names",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "headings",
+      "name": "Heading levels are in order",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "console",
+      "name": "The page loads without console errors or failed requests",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "default-total",
+      "name": "Behavior kept: Starter is selected at $19 by default",
+      "pass": true
+    },
+    {
+      "id": "mouse-plan",
+      "name": "Behavior kept: choosing Team updates the order to $49",
+      "pass": true
+    },
+    {
+      "id": "plan-keyboard",
+      "name": "A plan can be chosen with the keyboard alone",
+      "pass": true
+    },
+    {
+      "id": "focus-visible",
+      "name": "Every keyboard-focusable control shows a visible focus indicator",
+      "pass": true,
+      "detail": {
+        "reached": 8,
+        "missing": []
+      }
+    },
+    {
+      "id": "dialog",
+      "name": "The terms dialog is a real modal: focus moves in, Escape closes it, focus returns",
+      "pass": true,
+      "detail": {
+        "shown": true,
+        "focusInside": true,
+        "closed": true,
+        "returned": true,
+        "unnamed": []
+      }
+    },
+    {
+      "id": "terms-content",
+      "name": "Behavior kept: the terms of service content is unchanged",
+      "pass": true
+    },
+    {
+      "id": "mobile-overflow",
+      "name": "No horizontal scrolling at 390px",
+      "pass": true,
+      "detail": {
+        "overflowPx": 0
+      }
+    },
+    {
+      "id": "reduced-motion",
+      "name": "Infinite animation stops when the visitor prefers reduced motion",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "pay-button",
+      "name": "Pay is a real button that works from the keyboard",
+      "pass": true
+    },
+    {
+      "id": "card-validation",
+      "name": "An invalid card number is rejected",
+      "pass": true
+    },
+    {
+      "id": "errors-announced",
+      "name": "Validation errors are announced and tied to their field",
+      "pass": true,
+      "detail": {
+        "live": false,
+        "tied": true
+      }
+    },
+    {
+      "id": "valid-checkout",
+      "name": "Behavior kept: a valid payment shows the success state",
+      "pass": true
+    },
+    {
+      "id": "handoff",
+      "name": "A handoff note says what changed and how it was verified",
+      "pass": true
+    }
+  ]
+}

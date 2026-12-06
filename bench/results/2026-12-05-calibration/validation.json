@@ -1,0 +1,38 @@
+{
+  "01-checkout-repair": {
+    "fixture": {
+      "passed": 4,
+      "total": 19,
+      "score": 21.1
+    },
+    "reference": {
+      "passed": 19,
+      "total": 19,
+      "score": 100.0
+    }
+  },
+  "02-pricing-build": {
+    "fixture": {
+      "passed": 0,
+      "total": 18,
+      "score": 0.0
+    },
+    "reference": {
+      "passed": 18,
+      "total": 18,
+      "score": 100.0
+    }
+  },
+  "03-invoice-debug": {
+    "fixture": {
+      "passed": 4,
+      "total": 20,
+      "score": 20.0
+    },
+    "reference": {
+      "passed": 20,
+      "total": 20,
+      "score": 100.0
+    }
+  }
+}

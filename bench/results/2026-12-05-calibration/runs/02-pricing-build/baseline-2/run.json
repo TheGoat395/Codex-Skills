@@ -1,0 +1,17 @@
+{
+  "task": "02-pricing-build",
+  "condition": "baseline",
+  "trial": 2,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 250.2,
+  "tokens": {
+    "input": 286439,
+    "cached_input": 254592,
+    "output": 11945,
+    "reasoning": 1197
+  },
+  "commands": 13,
+  "skills_read": []
+}
