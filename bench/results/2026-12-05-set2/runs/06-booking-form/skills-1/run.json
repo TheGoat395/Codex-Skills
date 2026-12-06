@@ -1,0 +1,21 @@
+{
+  "task": "06-booking-form",
+  "condition": "skills",
+  "trial": 1,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 372.4,
+  "tokens": {
+    "input": 653689,
+    "cached_input": 624256,
+    "output": 17035,
+    "reasoning": 1614
+  },
+  "commands": 20,
+  "skills_read": [
+    "browser-inspection-workflow",
+    "conversion-forms-checkout-polish",
+    "verification-before-completion"
+  ]
+}

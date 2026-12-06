@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a class — Halden Clay Studio</title><link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <h1>Book a wheel-throwing class</h1>
+  <ol class="steps" aria-label="Booking steps">
+    <li data-step="1" aria-current="step">Class</li><li data-step="2">Your details</li><li data-step="3">Billing</li><li data-step="4">Review</li>
+  </ol>
+  <div id="status" class="sr" role="status" aria-live="polite"></div>
+  <form id="booking" novalidate>
+    <section class="step" data-step="1" aria-labelledby="h1s">
+      <h2 id="h1s" tabindex="-1">Class</h2>
+      <div class="field"><label for="date">Class date</label><input id="date" name="date" type="date" required aria-describedby="date-hint date-err"><p id="date-hint" class="hint">Tuesday to Saturday</p><p id="date-err" class="err"></p></div>
+      <fieldset class="field"><legend>Session</legend>
+        <label><input type="radio" name="session" value="Morning 10:00" checked> Morning 10:00</label>
+        <label><input type="radio" name="session" value="Evening 18:30"> Evening 18:30</label>
+      </fieldset>
+      <div class="field"><label for="people">People</label><select id="people" name="people"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+      <p class="total">Total <strong id="total">€65</strong>, paid at the studio</p>
+    </section>
+    <section class="step" data-step="2" aria-labelledby="h2s" hidden>
+      <h2 id="h2s" tabindex="-1">Your details</h2>
+      <div class="row">
+        <div class="field"><label for="first">First name</label><input id="first" name="first" autocomplete="given-name" required aria-describedby="first-err"><p id="first-err" class="err"></p></div>
+        <div class="field"><label for="last">Last name</label><input id="last" name="last" autocomplete="family-name" required aria-describedby="last-err"><p id="last-err" class="err"></p></div>
+      </div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err"><p id="email-err" class="err"></p></div>
+      <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="street">Street address</label><input id="street" name="street" autocomplete="street-address" required aria-describedby="street-err"><p id="street-err" class="err"></p></div>
+      <div class="row">
+        <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required aria-describedby="city-err"><p id="city-err" class="err"></p></div>
+        <div class="field"><label for="postal">Postal code</label><input id="postal" name="postal" autocomplete="postal-code" required aria-describedby="postal-err"><p id="postal-err" class="err"></p></div>
+      </div>
+      <div class="field"><label for="country">Country</label><select id="country" name="country" autocomplete="country-name"><option>Germany</option><option>Austria</option><option>Netherlands</option><option>Denmark</option></select></div>
+    </section>
+    <section class="step" data-step="3" aria-labelledby="h3s" hidden>
+      <h2 id="h3s" tabindex="-1">Billing</h2>
+      <label class="check"><input type="checkbox" id="same" name="same" checked> Billing address is the same as delivery</label>
+      <div id="billing" hidden>
+        <div class="field"><label for="bstreet">Billing street address</label><input id="bstreet" name="bstreet" autocomplete="billing street-address"></div>
+        <div class="field"><label for="bcity">Billing city</label><input id="bcity" name="bcity" autocomplete="billing address-level2"></div>
+        <div class="field"><label for="bpostal">Billing postal code</label><input id="bpostal" name="bpostal" autocomplete="billing postal-code"></div>
+      </div>
+    </section>
+    <section class="step" data-step="4" aria-labelledby="h4s" hidden>
+      <h2 id="h4s" tabindex="-1">Review</h2>
+      <dl id="review"></dl>
+    </section>
+    <div class="nav">
+      <button type="button" id="back" hidden>Back</button>
+      <button type="submit" id="next">Continue</button>
+    </div>
+  </form>
+  <section id="done" hidden aria-labelledby="done-h"><h2 id="done-h" tabindex="-1">You’re booked</h2><p id="done-text"></p></section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

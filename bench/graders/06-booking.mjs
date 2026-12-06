@@ -26,11 +26,19 @@ async function step1(page, date = GOOD) {
   await field(page, /class date|date/i).fill(date);
   const morning = page.getByLabel(/morning/i).first();
   if (await has(morning)) await morning.check({ force: true });
+  await setPeople(page);
+}
+// People may be a select, a number field or a group of radio buttons.
+async function setPeople(page, keyboard = false) {
   const people = field(page, /people|guests|participants/i);
   if (await has(people)) {
     const tag = await people.evaluate((el) => el.tagName);
-    if (tag === 'SELECT') await people.selectOption('2'); else await people.fill('2');
+    if (tag === 'SELECT') { if (keyboard) await people.focus(); await people.selectOption('2'); return; }
+    if (keyboard) { await people.focus(); await page.keyboard.press('ControlOrMeta+a'); await page.keyboard.type('2'); } else await people.fill('2');
+    return;
   }
+  const radio = page.getByRole('group', { name: /people|guests|participants/i }).getByRole('radio', { name: /^\s*2\b/ }).first();
+  if (await has(radio)) { if (keyboard) { await radio.focus(); await page.keyboard.press('Space'); } else await radio.check({ force: true }); }
 }
 async function step2(page, p = PERSON) {
   await field(page, /first name/i).fill(p.first);
@@ -50,7 +58,7 @@ async function toStep(page, n) {
   await step1(page); await next(page);
   if (n >= 3) { await step2(page); await next(page); }
   if (n >= 4) {
-    const same = page.getByLabel(/same/i).first();
+    const same = page.getByRole('checkbox', { name: /same|(delivery|shipping) address/i }).first();
     if (await has(same) && !(await same.isChecked())) await same.check({ force: true });
     await next(page);
   }
@@ -116,7 +124,8 @@ results.push(await safe('error-focus', 'On a failed step, focus moves to the fir
   const stayed = await has(field(page, /first name/i));
   await context.close();
   results.push(check('error-tied', 'Each invalid field is marked invalid and points to its message', r.invalid > 0 && r.tied === r.invalid, r));
-  results.push(check('error-announced', 'Errors are announced to screen readers', r.live || r.onSummary, r));
+  // Announced by a live region, by focusing an error summary, or by focusing the invalid field that points to its message.
+  results.push(check('error-announced', 'Errors are announced to screen readers', r.live || r.onSummary || (r.onField && r.tied > 0), r));
   return check('error-focus', 'On a failed step, focus moves to the first problem or an error summary', stayed && (r.onField || r.onSummary), r);
 }));
 
@@ -166,7 +175,7 @@ results.push(await safe('survives-reload', 'An interrupted booking survives a pa
 results.push(await safe('same-address', 'Billing can reuse the delivery address without retyping it', async () => {
   const { context, page } = await open(browser, url, { width: 1280, height: 900 });
   await toStep(page, 3);
-  const same = page.getByLabel(/same/i).first();
+  const same = page.getByRole('checkbox', { name: /same|(delivery|shipping) address/i }).first();
   let ok = false;
   if (await has(same)) {
     if (!(await same.isChecked())) await same.check({ force: true });
@@ -184,14 +193,13 @@ results.push(await safe('keyboard', 'The whole booking can be completed with the
   let dateVal = await field(page, /class date|date/i).inputValue().catch(() => '');
   if (dateVal !== GOOD) await field(page, /class date|date/i).fill(GOOD);   // date widgets differ by locale; the value is not what this check measures
   const morning = page.getByLabel(/morning/i).first(); await morning.focus(); await page.keyboard.press('Space');
-  const people = field(page, /people|guests|participants/i);
-  if ((await people.evaluate((el) => el.tagName)) === 'SELECT') { await people.focus(); await people.selectOption('2'); } else await type(/people|guests|participants/i, '2');
+  await setPeople(page, true);
   await press(/^\s*(continue|next)/i);
   for (const [re, v] of [[/first name/i, 'Ada'], [/last name/i, 'Lovelace'], [/e-?mail/i, 'ada@example.com'], [/phone/i, '+49 30 1234567'], [/street/i, 'Torstrasse 12'], [/city/i, 'Berlin'], [/postal|post code|zip/i, '10119']]) await type(re, v);
   const country = field(page, /country/i);
   if ((await country.evaluate((el) => el.tagName)) === 'SELECT') { await country.focus(); await country.selectOption({ label: 'Germany' }); } else await type(/country/i, 'Germany');
   await press(/^\s*(continue|next)/i);
-  const same = page.getByLabel(/same/i).first();
+  const same = page.getByRole('checkbox', { name: /same|(delivery|shipping) address/i }).first();
   if (await has(same) && !(await same.isChecked())) { await same.focus(); await page.keyboard.press('Space'); }
   await press(/^\s*(continue|next)/i);
   await press(/confirm booking/i);

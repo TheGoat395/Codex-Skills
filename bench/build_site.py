@@ -31,7 +31,7 @@ def esc(s) -> str:
 
 
 def pct(x: float) -> str:
-    return f"{x:.0f}%"
+    return f"{x:.1f}%"
 
 
 def jpeg(src: Path, dest: Path, width: int = 1600) -> str:
@@ -147,8 +147,8 @@ def main() -> None:
         t = tasks[task]
         rows = "".join(f'<tr><th scope="row">{esc(c["name"])}</th><td>{c["passed"]}/{t["baseline"]["runs"]}</td><td class="acc">{t["skills"]["checks"][i]["passed"]}/{t["skills"]["runs"]}</td></tr>'
                        for i, c in t["baseline"]["checks"].items())
-        return (f'<table class="val cmp"><caption class="sr">{esc(TASKS[task]["short"])}: runs passing each check</caption>'
-                f'<thead><tr><th scope="col">Check</th><th scope="col">Without skills</th><th scope="col">With skills</th></tr></thead><tbody>{rows}</tbody></table>')
+        return (f'<div class="m-scroll" tabindex="0" role="region" aria-label="{esc(TASKS[task]["short"])} checks"><table class="val cmp"><caption class="sr">{esc(TASKS[task]["short"])}: runs passing each check</caption>'
+                f'<thead><tr><th scope="col">Check</th><th scope="col">Without skills</th><th scope="col">With skills</th></tr></thead><tbody>{rows}</tbody></table></div>')
 
     def phone_gallery(task: str) -> str:
         out = []
@@ -237,6 +237,12 @@ def main() -> None:
     field_tasks = ('<div class="field-tasks" aria-hidden="true" style="grid-template-columns:' + " ".join(f"{n}fr" for n in counts) + '">'
                    + "".join(f'<span>{esc(TASKS[t]["axis"])}</span>' for t in TASKS if t in data["tasks"]) + "</div>")
 
+    pre_path = root / "pre_corrections.json"
+    pre = json.loads(pre_path.read_text())["overall"] if pre_path.exists() else None
+    import datetime
+    graded = datetime.date.fromisoformat(root.name[:10])
+    graded_label = f"{graded:%B} {graded.day}, {graded.year}"
+
     values = {
         "FIELD_TASKS": field_tasks,
         "SKILL_EXCERPT": skill_excerpt,
@@ -244,8 +250,9 @@ def main() -> None:
         "OVERALL_B": pct(overall["baseline"]), "OVERALL_S": pct(overall["skills"]),
         "OVERALL_B_NUM": f'{overall["baseline"]:.1f}', "OVERALL_S_NUM": f'{overall["skills"]:.1f}',
         "OVERALL_DELTA": f'{overall["skills"] - overall["baseline"]:+.0f}',
+        "PRE_B": pct(pre["baseline"]) if pre else "", "PRE_S": pct(pre["skills"]) if pre else "",
         "N_RUNS": str(n_runs), "TRIALS": str(trials), "MODEL": esc(config["model"]), "EFFORT": esc(config["effort"]),
-        "RUNNER": esc(config["runner"]), "DATE": esc(root.name), "N_CHECKS": str(sum(len(data["tasks"][t]["checks"]) for t in data["tasks"])),
+        "RUNNER": esc(config["runner"]), "DATE": esc(graded_label), "N_CHECKS": str(sum(len(data["tasks"][t]["checks"]) for t in data["tasks"])),
         "TASK_ROWS": "".join(task_row(t) for t in TASKS if t in tasks),
         "TABS": "".join(tabs), "PANELS": "".join(panels),
         "T4_FIXTURE": fig(shots.get("04-launch-audit/fixture", {}).get("desktop-fold"), "The home page as handed to the agent"),

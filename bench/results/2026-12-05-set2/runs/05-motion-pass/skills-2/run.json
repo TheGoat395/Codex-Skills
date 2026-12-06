@@ -1,0 +1,20 @@
+{
+  "task": "05-motion-pass",
+  "condition": "skills",
+  "trial": 2,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 240.3,
+  "tokens": {
+    "input": 453406,
+    "cached_input": 405632,
+    "output": 11224,
+    "reasoning": 3063
+  },
+  "commands": 16,
+  "skills_read": [
+    "design-motion-principles",
+    "reduced-motion-design"
+  ]
+}

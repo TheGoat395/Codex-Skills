@@ -1,0 +1,17 @@
+{
+  "task": "04-launch-audit",
+  "condition": "baseline",
+  "trial": 2,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 386.8,
+  "tokens": {
+    "input": 518543,
+    "cached_input": 484224,
+    "output": 18408,
+    "reasoning": 4207
+  },
+  "commands": 22,
+  "skills_read": []
+}

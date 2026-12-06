@@ -1,0 +1,21 @@
+{
+  "task": "04-launch-audit",
+  "condition": "skills",
+  "trial": 2,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 319.2,
+  "tokens": {
+    "input": 583915,
+    "cached_input": 550272,
+    "output": 15144,
+    "reasoning": 2767
+  },
+  "commands": 16,
+  "skills_read": [
+    "accessibility-audit-websites",
+    "frontend-quality-auditor",
+    "verification-before-completion"
+  ]
+}

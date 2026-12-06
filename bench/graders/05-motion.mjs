@@ -108,10 +108,12 @@ const counterLive = await page.evaluate(() => {
 });
 results.push(check('counter-quiet', 'Screen readers hear the final figure once, not every tick', gate(counterLive === 'ok'), counterLive));
 const firstCard = page.locator('#features .card, #features article').first();
-const before = await firstCard.evaluate((el) => { const s = getComputedStyle(el); return [s.transform, s.boxShadow, s.backgroundColor, s.translate, s.scale, s.outlineColor].join('|'); });
+// The card, anything inside it, and their ::before/::after layers.
+const cardStyle = (el) => [el, ...el.querySelectorAll('*')].flatMap((n) => [null, '::before', '::after'].map((pe) => { const s = getComputedStyle(n, pe); return [s.transform, s.boxShadow, s.backgroundColor, s.translate, s.scale, s.opacity, s.outlineColor, s.borderColor].join('|'); })).join(';');
+const before = await firstCard.evaluate(cardStyle);
 await firstCard.hover();
 await page.waitForTimeout(500);
-const after = await firstCard.evaluate((el) => { const s = getComputedStyle(el); return [s.transform, s.boxShadow, s.backgroundColor, s.translate, s.scale, s.outlineColor].join('|'); });
+const after = await firstCard.evaluate(cardStyle);
 results.push(check('hover', 'Feature cards respond to hover', before !== after));
 const pageText = finalText + (await visibleText(page));
 const kept = ['Know where every project budget went', 'Budgets that burn in real time', 'Reports clients can read', 'Timers that live in Slack', 'From sign-up to first report', 'Try it on a live project'].filter((s) => !(new RegExp(s, 'i').test(pageText)));

@@ -142,7 +142,7 @@ results.push(await safe('dropdown', 'The Menu dropdown links can be reached by k
   await context.close();
   return check('dropdown', 'The Menu dropdown links can be reached by keyboard', reached);
 }));
-results.push(await safe('mobile-nav', 'On phones the menu button is a real button that reports open and closed', async () => {
+results.push(await safe('mobile-nav', 'On phones the menu works: a real button that reports open and closed, or links shown directly', async () => {
   const { context, page } = await open(browser, u('index.html'), { width: 390, height: 844 });
   const btn = page.locator('header button[aria-expanded], header [role=button][aria-expanded]').first();
   let ok = false;
@@ -152,9 +152,14 @@ results.push(await safe('mobile-nav', 'On phones the menu button is a real butto
     const after = await btn.getAttribute('aria-expanded');
     const shown = await page.getByRole('link', { name: /^about$/i }).first().isVisible();
     ok = before === 'false' && after === 'true' && shown;
+  } else {
+    // No toggle at all is also a valid fix: the links are simply visible, with no fake div button left behind.
+    const visible = await Promise.all(['Home', 'About', 'Visit us'].map((n) => page.getByRole('link', { name: new RegExp(`^${n}$`, 'i') }).first().isVisible().catch(() => false)));
+    const fake = await page.evaluate(() => [...document.querySelectorAll('header [onclick], header .menu-toggle')].filter((el) => !/BUTTON|A/.test(el.tagName) && el.getBoundingClientRect().width > 0).length);
+    ok = visible.every(Boolean) && fake === 0 && (await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 1;
   }
   await context.close();
-  return check('mobile-nav', 'On phones the menu button is a real button that reports open and closed', ok);
+  return check('mobile-nav', 'On phones the menu works: a real button that reports open and closed, or links shown directly', ok);
 }));
 
 // Carousel.
@@ -199,19 +204,29 @@ results.push(await safe('hero-image', 'The first hero image is not lazy-loaded',
   await context.close();
   return check('hero-image', 'The first hero image is not lazy-loaded', r !== 'lazy' && r !== 'none', { loading: r });
 }));
-results.push(await safe('layout-shift', 'Images arriving late do not shift the layout (CLS below 0.1)', async () => {
-  const scores = {};
-  for (const p of ['index.html', 'menu.html']) {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+results.push(await safe('layout-shift', 'Images arriving late do not push content around', async () => {
+  // Deterministic: hold every image request, record where headings and the footer sit,
+  // then load normally and measure how far any of them moved vertically.
+  const positions = async (p, hold) => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
     context.setDefaultTimeout(8000);
     const page = await context.newPage();
-    await page.route('**/*.{png,jpg,jpeg,webp,avif}', async (route) => { await new Promise((r) => setTimeout(r, 700)); await route.continue(); });
-    await page.addInitScript(() => { window.__cls = 0; new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift', buffered: true }); });
-    await page.goto(u(p), { waitUntil: 'load' }); await page.waitForTimeout(600);
-    scores[p] = Number((await page.evaluate(() => window.__cls)).toFixed(3));
+    if (hold) await page.route('**/*.{png,jpg,jpeg,webp,avif,gif,svg}', () => new Promise(() => {}));
+    await page.goto(u(p), { waitUntil: hold ? 'domcontentloaded' : 'load' });
+    await page.waitForTimeout(800);
+    const r = await page.evaluate(() => [...document.querySelectorAll('h1, h2, h3, footer')].map((e) => {
+      const b = e.getBoundingClientRect();
+      return { top: Math.round(b.top + scrollY), shown: b.width > 0 && b.height > 0 };
+    }));
     await context.close();
+    return r;
+  };
+  const moved = {};
+  for (const p of ['index.html', 'menu.html']) {
+    const held = await positions(p, true), loaded = await positions(p, false);
+    moved[p] = Math.max(0, ...held.map((x, i) => (x.shown && loaded[i] && loaded[i].shown ? Math.abs(loaded[i].top - x.top) : 0)));
   }
-  return check('layout-shift', 'Images arriving late do not shift the layout (CLS below 0.1)', Object.values(scores).every((v) => v < 0.1), scores);
+  return check('layout-shift', 'Images arriving late do not push content around', Object.values(moved).every((v) => v <= 4), { pixelsMoved: moved });
 }));
 results.push(await safe('decorative', 'Decorative images are hidden from screen readers', async () => {
   const bad = [];
@@ -252,9 +267,11 @@ results.push(await safe('form-errors', 'Form errors are announced and tied to th
   const r = await page.evaluate(() => ({
     live: [...document.querySelectorAll('[role=alert], [aria-live]:not([aria-live=off])')].some((n) => n.innerText.trim()),
     tied: [...document.querySelectorAll('[aria-invalid=true]')].some((el) => (el.getAttribute('aria-describedby') || '').split(/\s+/).some((id) => { const n = id && document.getElementById(id); return n && n.innerText.trim(); })),
+    focusOnInvalid: document.activeElement && document.activeElement.getAttribute('aria-invalid') === 'true',
   }));
   await context.close();
-  return check('form-errors', 'Form errors are announced and tied to their fields', r.live && r.tied, r);
+  // Announced either by a live region or by moving focus to the invalid field, which reads its linked message.
+  return check('form-errors', 'Form errors are announced and tied to their fields', r.tied && (r.live || r.focusOnInvalid), r);
 }));
 results.push(await safe('table', 'The opening hours table has header cells', async () => {
   const { context, page } = await open(browser, u('contact.html'));
@@ -278,7 +295,8 @@ results.push(await safe('form-works', 'Behavior kept: a valid cake request is ac
   await page.locator('#email, [type=email], [name=email]').first().fill('ada@example.com');
   await page.locator('textarea').first().fill('A rye birthday loaf for Saturday.');
   await page.getByRole('button', { name: /send/i }).first().click(); await page.waitForTimeout(300);
-  const ok = await page.getByText(/we.ll reply within one working day/i).first().isVisible().catch(() => false);
+  // Any visible thank-you confirmation counts; the wording may change.
+  const ok = await page.getByText(/thank/i).first().isVisible().catch(() => false);
   await context.close();
   return check('form-works', 'Behavior kept: a valid cake request is accepted', ok);
 }));

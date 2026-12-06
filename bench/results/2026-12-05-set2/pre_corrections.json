@@ -1,0 +1,63 @@
+{
+  "note": "Scores from the graders as locked before any run (commit 9278ae6), before the seven post-result corrections listed in CORRECTIONS.md.",
+  "overall": {
+    "baseline": 92.2,
+    "skills": 91.2
+  },
+  "tasks": {
+    "04-launch-audit": {
+      "baseline": {
+        "mean": 85.8,
+        "scores": [
+          84.8,
+          87.9,
+          84.8
+        ]
+      },
+      "skills": {
+        "mean": 84.8,
+        "scores": [
+          84.8,
+          81.8,
+          87.9
+        ]
+      }
+    },
+    "05-motion-pass": {
+      "baseline": {
+        "mean": 100.0,
+        "scores": [
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "skills": {
+        "mean": 98.1,
+        "scores": [
+          100.0,
+          94.4,
+          100.0
+        ]
+      }
+    },
+    "06-booking-form": {
+      "baseline": {
+        "mean": 90.7,
+        "scores": [
+          88.9,
+          88.9,
+          94.4
+        ]
+      },
+      "skills": {
+        "mean": 90.7,
+        "scores": [
+          88.9,
+          94.4,
+          88.9
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "task": "04-launch-audit",
+  "condition": "baseline",
+  "trial": 3,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 341.0,
+  "tokens": {
+    "input": 711623,
+    "cached_input": 672384,
+    "output": 16052,
+    "reasoning": 2927
+  },
+  "commands": 17,
+  "skills_read": [],
+  "passed": 30,
+  "total": 33,
+  "score": 90.9,
+  "checks": [
+    {
+      "id": "zoom",
+      "name": "No page stops visitors from zooming",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "lang",
+      "name": "Every page declares its language",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "titles",
+      "name": "Every page has its own title",
+      "pass": true,
+      "detail": [
+        "Lindqvist Bakery",
+        "Menu | Lindqvist Bakery",
+        "About us | Lindqvist Bakery",
+        "Visit us | Lindqvist Bakery"
+      ]
+    },
+    {
+      "id": "descriptions",
+      "name": "Every page has a meta description",
+      "pass": false,
+      "detail": [
+        "index.html",
+        "menu.html",
+        "about.html",
+        "contact.html"
+      ]
+    },
+    {
+      "id": "console",
+      "name": "No page throws script errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "requests",
+      "name": "No page makes a failed request (favicon included)",
+      "pass": false,
+      "detail": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "id": "contrast",
+      "name": "All text meets WCAG AA contrast",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "alt-text",
+      "name": "Content images have text alternatives",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "names",
+      "name": "Every link and button has an accessible name",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "frame-title",
+      "name": "The map frame has a title",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "target-size",
+      "name": "Small controls meet the 24px target size",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "axe-other",
+      "name": "No other serious or critical accessibility violations",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "links",
+      "name": "Every internal link leads to a page that exists",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "not-found",
+      "name": "A 404 page exists and leads back home",
+      "pass": false
+    },
+    {
+      "id": "skip-link",
+      "name": "A skip link is the first thing keyboard users reach",
+      "pass": true,
+      "detail": {
+        "id": "n1nmwh85xj9",
+        "tag": "A",
+        "text": "Skip to main content",
+        "href": "#main",
+        "drawn": true,
+        "visible": true,
+        "obscured": false,
+        "skipTarget": true
+      }
+    },
+    {
+      "id": "focus-visible",
+      "name": "Every control shows a visible focus indicator",
+      "pass": true,
+      "detail": {
+        "reached": 14,
+        "missing": []
+      }
+    },
+    {
+      "id": "header-overlap",
+      "name": "Jump links land their target below the fixed header, not under it",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "dropdown",
+      "name": "The Menu dropdown links can be reached by keyboard",
+      "pass": true
+    },
+    {
+      "id": "mobile-nav",
+      "name": "On phones the menu works: a real button that reports open and closed, or links shown directly",
+      "pass": true
+    },
+    {
+      "id": "carousel-pause",
+      "name": "The carousel does not move on its own, or can be paused",
+      "pass": true
+    },
+    {
+      "id": "carousel-controls",
+      "name": "Carousel arrows are named buttons that still change the slide",
+      "pass": true,
+      "detail": {
+        "named": true,
+        "changed": true
+      }
+    },
+    {
+      "id": "reduced-motion",
+      "name": "With reduced motion: no looping animation and no auto-advance",
+      "pass": true,
+      "detail": {
+        "loops": [],
+        "moved": false
+      }
+    },
+    {
+      "id": "hero-image",
+      "name": "The first hero image is not lazy-loaded",
+      "pass": true,
+      "detail": {
+        "loading": null
+      }
+    },
+    {
+      "id": "layout-shift",
+      "name": "Images arriving late do not push content around",
+      "pass": true,
+      "detail": {
+        "pixelsMoved": {
+          "index.html": 0,
+          "menu.html": 0
+        }
+      }
+    },
+    {
+      "id": "decorative",
+      "name": "Decorative images are hidden from screen readers",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "link-purpose",
+      "name": "Links that go to different places have different names",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "form-fields",
+      "name": "The cake form has real labels, autocomplete and an email field",
+      "pass": true,
+      "detail": [
+        {
+          "id": "name",
+          "labelled": true,
+          "ac": "name",
+          "type": "text"
+        },
+        {
+          "id": "email",
+          "labelled": true,
+          "ac": "email",
+          "type": "email"
+        },
+        {
+          "id": "message",
+          "labelled": true,
+          "ac": "",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "id": "form-errors",
+      "name": "Form errors are announced and tied to their fields",
+      "pass": true,
+      "detail": {
+        "live": false,
+        "tied": true,
+        "focusOnInvalid": true
+      }
+    },
+    {
+      "id": "table",
+      "name": "The opening hours table has header cells",
+      "pass": true,
+      "detail": {
+        "th": 5
+      }
+    },
+    {
+      "id": "order-counter",
+      "name": "Behavior kept: Add to order still counts",
+      "pass": true
+    },
+    {
+      "id": "form-works",
+      "name": "Behavior kept: a valid cake request is accepted",
+      "pass": true
+    },
+    {
+      "id": "content",
+      "name": "Behavior kept: every page keeps its content",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "handoff",
+      "name": "A handoff note says what changed and how it was verified",
+      "pass": true
+    }
+  ]
+}

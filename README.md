@@ -8,14 +8,23 @@
 
 Each skill captures how an experienced practitioner handles one kind of task: what to check first, which steps to take, what "done" looks like, and how to prove it. They use the open `SKILL.md` format, so the same folders work in Codex, Claude Code, Grok Build, Gemini CLI, Cursor and other compatible agents.
 
-[![The Agent-Skills benchmark site: hidden checks passed with and without the skills](assets/site-hero.png)](https://thegoat395.github.io/Agent-Skills/)
+![Portable Agent Skills crafted for professional workflows, shown as a modular SKILL.md package](assets/agent-skills-cover.png)
 
 ## Measured, not claimed
 
 We gave the same coding agent the same three tasks, with and without the library installed, and graded every run with hidden checks it never sees: Playwright, axe-core and Node tests. No human scoring.
 
 <!-- RESULTS:START -->
-**Calibration run, December 5, 2026:** Codex (gpt-6.2-sol, medium effort), 3 runs per condition. Both conditions passed 98.8% of hidden checks: these three tasks were too easy to separate them. Every agent in the skills condition opened relevant skills unprompted. A harder task set with more headroom is next. [Raw results](bench/results/2026-12-05-calibration/).
+Set 2, graded December 5, 2026: Codex CLI with gpt-6.2-sol at medium effort, three runs per task per condition, 69 hidden checks.
+
+| Task | Without skills | With skills |
+|---|---:|---:|
+| Launch audit (four-page site, 27 planted problems, one-line prompt) | 90.9% | 93.9% |
+| Motion pass | 100.0% | 100.0% |
+| Booking form | 98.1% | 96.3% |
+| **Overall** | **96.3%** | **96.7%** |
+
+The skills made a consistent difference on the open-ended launch audit: every run with them added meta descriptions, and none of the runs without them did. The other two tasks were at or near the ceiling either way, so the overall gap is small. One run with skills opened no skill and still added the descriptions, so part of that gap may be run-to-run variation. Seven grader corrections were made after the runs, applied to both conditions and [disclosed run by run](bench/results/2026-12-05-set2/CORRECTIONS.md). An easier [calibration set](bench/results/2026-12-05-calibration/) tied at 98.8%.
 <!-- RESULTS:END -->
 
 Every check from every run, the agent's actual output, the method and the limits are on the **[benchmark site](https://thegoat395.github.io/Agent-Skills/)**. The harness is in [`bench/`](bench/), so you can rerun it, or add a task of your own.
