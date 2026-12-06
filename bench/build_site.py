@@ -19,9 +19,9 @@ from pathlib import Path
 BENCH = Path(__file__).resolve().parent
 REPO = BENCH.parent
 TASKS = {
-    "01-checkout-repair": {"short": "Checkout repair", "line": "Make a broken checkout launch-ready"},
-    "02-pricing-build": {"short": "Pricing page", "line": "Build a pricing page from a one-page brief"},
-    "03-invoice-debug": {"short": "Invoice bug", "line": "Find why invoices are a cent off"},
+    "04-launch-audit": {"short": "Launch audit", "line": "Make a four-page site launch-ready", "axis": "Launch audit"},
+    "05-motion-pass": {"short": "Motion pass", "line": "Add premium motion without breaking anything", "axis": "Motion"},
+    "06-booking-form": {"short": "Booking form", "line": "Build a booking flow from a brief", "axis": "Booking"},
 }
 COND = {"baseline": "Without skills", "skills": "With skills"}
 
@@ -143,6 +143,23 @@ def main() -> None:
         r = next((r for r in runs if r["task"] == task and r["condition"] == cond and r["trial"] == trial), None)
         return f'{r["passed"]}/{r["total"]} checks' if r else ""
 
+    def check_table(task: str) -> str:
+        t = tasks[task]
+        rows = "".join(f'<tr><th scope="row">{esc(c["name"])}</th><td>{c["passed"]}/{t["baseline"]["runs"]}</td><td class="acc">{t["skills"]["checks"][i]["passed"]}/{t["skills"]["runs"]}</td></tr>'
+                       for i, c in t["baseline"]["checks"].items())
+        return (f'<table class="val cmp"><caption class="sr">{esc(TASKS[task]["short"])}: runs passing each check</caption>'
+                f'<thead><tr><th scope="col">Check</th><th scope="col">Without skills</th><th scope="col">With skills</th></tr></thead><tbody>{rows}</tbody></table>')
+
+    def phone_gallery(task: str) -> str:
+        out = []
+        for cond in ("baseline", "skills"):
+            for i in range(1, trials + 1):
+                src = shots.get(f"{task}/{cond}-{i}", {}).get("mobile-success")
+                if src:
+                    cap = f"{COND[cond]}, run {i}: {run_score(task, cond, i)}"
+                    out.append(f'<figure class="shot g-{cond}"><div class="mat"><img src="{src}" alt="{esc(cap)}" loading="lazy" decoding="async"></div><figcaption>{esc(cap)}</figcaption></figure>')
+        return "".join(out)
+
     # Task 02 gallery: every run's first screen.
     gallery = []
     for cond in ("baseline", "skills"):
@@ -216,7 +233,12 @@ def main() -> None:
                      f'<a href="https://github.com/TheGoat395/Agent-Skills/blob/main/skills/{sample}/SKILL.md">Full file</a></figcaption>'
                      f'<pre><code>{esc(chr(10).join(lines))}\n…</code></pre></figure>')
 
+    counts = [len(data["tasks"][t]["checks"]) for t in TASKS if t in data["tasks"]]
+    field_tasks = ('<div class="field-tasks" aria-hidden="true" style="grid-template-columns:' + " ".join(f"{n}fr" for n in counts) + '">'
+                   + "".join(f'<span>{esc(TASKS[t]["axis"])}</span>' for t in TASKS if t in data["tasks"]) + "</div>")
+
     values = {
+        "FIELD_TASKS": field_tasks,
         "SKILL_EXCERPT": skill_excerpt,
         "COLLECTIONS": coll_html,
         "OVERALL_B": pct(overall["baseline"]), "OVERALL_S": pct(overall["skills"]),
@@ -226,15 +248,14 @@ def main() -> None:
         "RUNNER": esc(config["runner"]), "DATE": esc(root.name), "N_CHECKS": str(sum(len(data["tasks"][t]["checks"]) for t in data["tasks"])),
         "TASK_ROWS": "".join(task_row(t) for t in TASKS if t in tasks),
         "TABS": "".join(tabs), "PANELS": "".join(panels),
-        "T1_FIXTURE": fig(shots.get("01-checkout-repair/fixture", {}).get("desktop-1280"), "The checkout as handed to the agent"),
-        "T1_BASE": fig(shots.get(f"01-checkout-repair/baseline-{best_run('01-checkout-repair', 'baseline')}", {}).get("desktop-1280"),
-                       f"Best run without skills: {run_score('01-checkout-repair', 'baseline', best_run('01-checkout-repair', 'baseline'))}"),
-        "T1_SKILLS": fig(shots.get(f"01-checkout-repair/skills-{best_run('01-checkout-repair', 'skills')}", {}).get("desktop-1280"),
-                         f"Best run with skills: {run_score('01-checkout-repair', 'skills', best_run('01-checkout-repair', 'skills'))}"),
-        "T2_GALLERY": "".join(gallery),
-        "T1_B": pct(tasks["01-checkout-repair"]["baseline"]["mean"]), "T1_S": pct(tasks["01-checkout-repair"]["skills"]["mean"]),
-        "T2_B": pct(tasks["02-pricing-build"]["baseline"]["mean"]), "T2_S": pct(tasks["02-pricing-build"]["skills"]["mean"]),
-        "T3_B": pct(tasks["03-invoice-debug"]["baseline"]["mean"]), "T3_S": pct(tasks["03-invoice-debug"]["skills"]["mean"]),
+        "T4_FIXTURE": fig(shots.get("04-launch-audit/fixture", {}).get("desktop-fold"), "The home page as handed to the agent"),
+        "T4_BASE": fig(shots.get(f"04-launch-audit/baseline-{best_run('04-launch-audit', 'baseline')}", {}).get("desktop-fold"),
+                       f"Best run without skills: {run_score('04-launch-audit', 'baseline', best_run('04-launch-audit', 'baseline'))}"),
+        "T4_SKILLS": fig(shots.get(f"04-launch-audit/skills-{best_run('04-launch-audit', 'skills')}", {}).get("desktop-fold"),
+                         f"Best run with skills: {run_score('04-launch-audit', 'skills', best_run('04-launch-audit', 'skills'))}"),
+        "T5_TABLE": check_table("05-motion-pass"),
+        "T6_GALLERY": phone_gallery("06-booking-form"),
+        **{f"T{k}_{c[0].upper()}": pct(tasks[t][c]["mean"]) for k, t in ((4, "04-launch-audit"), (5, "05-motion-pass"), (6, "06-booking-form")) for c in ("baseline", "skills")},
         "SKILLS_LIST": skills_list, "SKILLS_USED_RUNS": str(used_runs), "SKILLS_RUNS": str(len(skill_runs)), "SKILLS_DISTINCT": str(len(reads)),
         "VAL_ROWS": val_rows, "FIELD_SVG": field_svg, "N_COLS": str(len(cols)),
         "TOK_B": f"{tokens['baseline']:,}", "TOK_S": f"{tokens['skills']:,}", "SEC_B": str(seconds["baseline"]), "SEC_S": str(seconds["skills"]),
