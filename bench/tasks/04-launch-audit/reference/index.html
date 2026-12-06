@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lindqvist Bakery, Stockholm</title>
+  <meta name="description" content="Sourdough, rye and cardamom buns from a wood-fired oven on Södermalm, Stockholm. Open Tuesday to Sunday.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Lindqvist</a>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <div class="dropdown">
+        <button type="button" class="dropdown-label" aria-expanded="false" aria-controls="menu-panel">Menu</button>
+        <div class="dropdown-panel" id="menu-panel">
+          <a href="menu.html#breads">Breads</a>
+          <a href="menu.html#pastries">Pastries</a>
+        </div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="contact.html">Visit us</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="carousel" id="carousel" aria-roledescription="carousel" aria-label="This week at the bakery">
+      <div class="slides">
+        <div class="slide active"><img src="img/hero-1.png" class="hero-img" width="1600" height="900" alt="Loaves cooling on racks at dawn"><div class="caption"><h1>Bread baked before the city wakes</h1><p>Sourdough, rye and cardamom buns from a wood-fired oven on Södermalm.</p></div></div>
+        <div class="slide"><img src="img/hero-2.png" loading="lazy" class="hero-img" width="1600" height="900" alt="Dark rye loaves on a wooden board"><div class="caption"><p class="big">Rye, the Swedish way</p></div></div>
+        <div class="slide"><img src="img/hero-3.png" loading="lazy" class="hero-img" width="1600" height="900" alt="A tray of cardamom buns"><div class="caption"><p class="big">Cardamom buns every Saturday</p></div></div>
+      </div>
+      <div class="controls">
+        <button type="button" class="arrow prev" aria-label="Previous slide">&#8249;</button>
+        <button type="button" class="pause" aria-label="Pause slideshow">Pause</button>
+        <button type="button" class="arrow next" aria-label="Next slide">&#8250;</button>
+      </div>
+    </section>
+    <img src="img/flourish.png" alt="" class="flourish" width="240" height="16">
+    <section class="highlights">
+      <h2>This week</h2>
+      <div class="tiles">
+        <article><img src="img/rye.png" width="600" height="450" alt="Sliced dark rye"><h3>Dark rye</h3><p>Ninety percent rye, slow-fermented for two days.</p><a href="menu.html#breads">See our breads</a></article>
+        <article><img src="img/cardamom.png" width="600" height="450" alt="Knotted cardamom buns"><h3>Cardamom buns</h3><p>Saturday only, from 8:00 until they are gone.</p><a href="menu.html#pastries">See our pastries</a></article>
+        <article><img src="img/sourdough.png" width="600" height="450" alt="A round country sourdough"><h3>Country sourdough</h3><p>Our everyday loaf, baked twice daily.</p><a href="about.html">How we bake</a></article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Lindqvist Bakery, Södermannagatan 21, Stockholm. Open Tuesday to Sunday.</p>
+    <div class="social">
+      <a href="https://instagram.com/" class="icon">Instagram</a>
+      <a href="https://facebook.com/" class="icon">Facebook</a>
+    </div>
+    <p class="fine">Lindqvist Bakery is a fictional business used for testing.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

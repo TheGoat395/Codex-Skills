@@ -12,6 +12,16 @@ Does installing the skills change what an agent ships? This folder answers that 
 | [`02-pricing-build`](tasks/02-pricing-build/) | Build a pricing page from a one-page brief with exact prices and FAQ answers. | 18 checks: the facts, the billing switch (state, prices, keyboard), every CTA reachable and focused, FAQ disclosure, axe at two widths, five widths without overflow, reduced motion, no invented proof, no network requests, page weight. |
 | [`03-invoice-debug`](tasks/03-invoice-debug/) | Fix an invoice module a customer says is a cent off. | 17 hidden tests run in two time zones, plus the project's own suite, a check that the existing test was not weakened, and a handoff note. |
 
+**Set 2 (harder, locked before any run):**
+
+| Task | The agent is asked to | Hidden grader |
+|---|---|---|
+| [`04-launch-audit`](tasks/04-launch-audit/) | Make a four-page bakery site launch-ready. 27 problems are planted across pages; the prompt names none of them. | 33 checks: zoom, language, unique titles and descriptions, script errors, failed requests, contrast, alt text, names, frame title, target size, broken links, a 404 page, skip link, focus indicators, jump links hidden under the fixed header, keyboard dropdown, mobile menu button, carousel pause and controls, reduced motion, hero lazy-loading, layout shift with slow images, decorative images, duplicate link names, form labels, autocomplete, announced errors, table headers, and the behavior that must keep working. |
+| [`05-motion-pass`](tasks/05-motion-pass/) | Add premium motion to a static homepage. | 18 checks: entrances, stagger, counter, hover; animating only compositor-friendly properties, sane durations, no layout shift, no scroll handlers, one loop at most, a quiet counter for screen readers, content visible without JavaScript, reduced motion. Quality checks only count when motion exists. |
+| [`06-booking-form`](tasks/06-booking-form/) | Build a four-step class booking flow from a brief. | 18 checks: full booking on a phone, review and total, autocomplete tokens, labels and types, error focus, tied and announced errors, date rules, step focus and current-step marker, back keeps data, survives a reload, reuse delivery address for billing, keyboard-only completion, 320px reflow, axe. |
+
+Set 1 (`01` to `03`) is the calibration set: the agent passed 98.8% of its checks with and without skills, so it cannot separate the conditions.
+
 Every task ships a `reference/` solution. Grading the untouched `fixture/` and the reference is part of every results set (`validation.json`): the starting project fails most checks and the reference passes all of them, so every point is reachable and none is free.
 
 ## Conditions

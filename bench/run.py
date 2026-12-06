@@ -94,7 +94,7 @@ def run_one(task: str, condition: str, trial: int, args, codex: str) -> dict:
         start = time.time()
         with open(events, "w") as out:
             try:
-                proc = subprocess.run(cmd, stdout=out, stderr=subprocess.STDOUT, env=env, timeout=args.timeout)
+                proc = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT, env=env, timeout=args.timeout)
                 code = proc.returncode
             except subprocess.TimeoutExpired:
                 code = "timeout"
