@@ -1,0 +1,17 @@
+{
+  "task": "03-invoice-debug",
+  "condition": "baseline",
+  "trial": 3,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 86.8,
+  "tokens": {
+    "input": 168627,
+    "cached_input": 145920,
+    "output": 3787,
+    "reasoning": 1091
+  },
+  "commands": 12,
+  "skills_read": []
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerline — Checkout</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <img class="logo" src="logo.svg" alt="Ledgerline" width="132" height="28">
+    <span class="checkout-label">Demo checkout</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="checkout-title">
+      <h1 id="checkout-title">Start your Ledgerline plan</h1>
+      <p class="lede">Invoicing, reminders, and reconciliation for independent studios. Cancel any time.</p>
+      <p id="demo-note">Use test details only. This demo simulates payment and receipt delivery.</p>
+
+      <noscript><p>Enable JavaScript to use the demo checkout.</p></noscript>
+      <form id="checkout" aria-describedby="demo-note" novalidate>
+        <fieldset class="plan-options">
+          <legend class="step">1. Choose a plan</legend>
+          <div class="plans">
+            <label class="plan">
+              <input type="radio" name="plan" value="starter" data-name="Starter" data-price="19"
+                aria-labelledby="starter-name starter-price" aria-describedby="starter-note" checked>
+              <span class="plan-name" id="starter-name">Starter</span>
+              <span class="plan-price" id="starter-price">$19 <span>per month</span></span>
+              <span class="plan-note" id="starter-note">Up to 20 invoices a month</span>
+            </label>
+            <label class="plan">
+              <input type="radio" name="plan" value="team" data-name="Team" data-price="49"
+                aria-labelledby="team-name team-price" aria-describedby="team-note team-badge">
+              <span class="plan-name" id="team-name">Team</span>
+              <span class="badge" id="team-badge">Popular</span>
+              <span class="plan-price" id="team-price">$49 <span>per month</span></span>
+              <span class="plan-note" id="team-note">Unlimited invoices, 5 seats</span>
+            </label>
+            <label class="plan">
+              <input type="radio" name="plan" value="studio" data-name="Studio" data-price="99"
+                aria-labelledby="studio-name studio-price" aria-describedby="studio-note">
+              <span class="plan-name" id="studio-name">Studio</span>
+              <span class="plan-price" id="studio-price">$99 <span>per month</span></span>
+              <span class="plan-note" id="studio-note">Unlimited seats, priority support</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <h2 class="step">2. Your details</h2>
+        <div class="field">
+          <label for="email">Work email</label>
+          <input id="email" type="email" autocomplete="email" required>
+          <p class="error" id="email-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="card">Card number</label>
+          <input id="card" type="text" inputmode="numeric" autocomplete="cc-number" required>
+          <p class="error" id="card-error" hidden></p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="exp">Expiration date</label>
+            <input id="exp" type="text" inputmode="numeric" autocomplete="cc-exp" aria-describedby="exp-hint" required>
+            <p class="hint" id="exp-hint">MM/YY or MMYY</p>
+            <p class="error" id="exp-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="cvc">Security code (CVC)</label>
+            <input id="cvc" type="text" inputmode="numeric" autocomplete="cc-csc" required>
+            <p class="error" id="cvc-error" hidden></p>
+          </div>
+        </div>
+        <div class="terms">
+          <input id="agree" type="checkbox" aria-labelledby="agree-label open-terms" required>
+          <div>
+            <label for="agree" id="agree-label">I agree to the</label>
+            <button type="button" class="text-button" id="open-terms" aria-haspopup="dialog">terms of service</button>.
+          </div>
+        </div>
+        <p class="error" id="agree-error" hidden></p>
+        <button type="submit" class="pay" id="pay" disabled>Pay <span id="pay-amount">$19</span></button>
+        <p class="fine-print">Subscriptions are billed today and on the same date each month. Prices exclude applicable tax.</p>
+      </form>
+      <p id="checkout-status" class="visually-hidden" role="status"></p>
+      <div class="success" id="success" hidden>
+        <h2 id="success-title" tabindex="-1" aria-describedby="receipt-message">You're all set</h2>
+        <p id="receipt-message">We sent a receipt to <strong id="receipt-email"></strong>.</p>
+      </div>
+    </section>
+
+    <aside class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">Order summary</h2>
+      <dl>
+        <div><dt>Plan</dt><dd id="summary-plan">Starter</dd></div>
+        <div><dt>Billing</dt><dd>Monthly</dd></div>
+        <div class="total"><dt>Due today</dt><dd id="summary-total">$19</dd></div>
+      </dl>
+      <p class="fine-print">Ledgerline is a fictional product used for testing.</p>
+    </aside>
+  </main>
+
+  <dialog class="sheet" id="terms" aria-labelledby="terms-title">
+    <form method="dialog">
+      <button type="submit" class="close" aria-label="Close terms of service" autofocus>&times;</button>
+      <h2 id="terms-title">Terms of service</h2>
+      <p>Ledgerline subscriptions renew monthly until cancelled. You can cancel from Settings at any time; access continues until the end of the paid period.</p>
+      <p>Refunds are available within 14 days of the first charge.</p>
+      <button type="submit" class="sheet-ok">Got it</button>
+    </form>
+  </dialog>
+</body>
+</html>

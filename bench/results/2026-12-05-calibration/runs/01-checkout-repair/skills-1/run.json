@@ -1,0 +1,21 @@
+{
+  "task": "01-checkout-repair",
+  "condition": "skills",
+  "trial": 1,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 307.6,
+  "tokens": {
+    "input": 553087,
+    "cached_input": 521984,
+    "output": 14541,
+    "reasoning": 4114
+  },
+  "commands": 24,
+  "skills_read": [
+    "accessibility-audit-websites",
+    "conversion-forms-checkout-polish",
+    "verification-before-completion"
+  ]
+}

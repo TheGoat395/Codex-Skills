@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare Tallyroom plans for tracking time and client budgets, from freelance projects to larger agencies.">
+  <meta name="theme-color" content="#f7f6f0">
+  <title>Pricing | Tallyroom</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="#main" aria-label="Tallyroom pricing">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        Tallyroom
+      </a>
+      <nav aria-label="On this page">
+        <a href="#plans">Plans</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero frame" aria-labelledby="title">
+      <div>
+        <h1 id="title">Make every<br class="hero-break"> hour <em>add up.</em></h1>
+        <p>See how the hours your team logs measure up against the budget your client signed.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-rule"></div>
+        <div class="art-bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </section>
+
+    <section class="plans frame" id="plans" aria-labelledby="plans-title">
+      <div class="plans-header">
+        <div>
+          <h2 id="plans-title">Choose your plan</h2>
+          <p>No credit card needed to start a trial.</p>
+        </div>
+        <div class="billing" id="billing-control" hidden>
+          <fieldset class="billing-options" aria-describedby="annual-saving">
+            <legend class="sr-only">Billing period</legend>
+            <label><input type="radio" name="billing" value="monthly" checked><span>Monthly</span></label>
+            <label><input type="radio" name="billing" value="annual"><span>Annual</span></label>
+          </fieldset>
+          <span class="saving" id="annual-saving">Save two months annually</span>
+        </div>
+        <noscript><p class="no-script">Annual billing saves two months. Annual prices are listed below each monthly price.</p></noscript>
+        <p class="sr-only" id="billing-status" role="status" aria-atomic="true"></p>
+      </div>
+
+      <div class="plan-grid">
+        <article class="plan solo" aria-labelledby="solo-title">
+          <h3 id="solo-title">Solo</h3>
+          <p class="audience">Freelancers</p>
+          <p class="price" data-period="monthly"><strong>$12</strong><span>/ month</span></p>
+          <p class="price" data-period="annual" hidden><strong>$10</strong><span>/ month</span></p>
+          <p class="billing-note" data-period="monthly">Billed monthly<noscript><br>$10 / month, billed $120 yearly</noscript></p>
+          <p class="billing-note" data-period="annual" hidden>Billed $120 yearly</p>
+          <a class="cta" href="#prelaunch" data-plan="solo" aria-label="Start a 14-day trial for Solo">Start a 14-day trial</a>
+          <ul class="features" role="list" aria-label="Solo includes">
+            <li>1 seat</li>
+            <li>3 active projects</li>
+            <li>CSV export</li>
+          </ul>
+        </article>
+
+        <article class="plan studio" aria-labelledby="studio-title">
+          <h3 id="studio-title">Studio</h3>
+          <p class="audience">Studios of 2–40 people</p>
+          <p class="price" data-period="monthly"><strong>$29</strong><span>/ seat / month</span></p>
+          <p class="price" data-period="annual" hidden><strong>$24</strong><span>/ seat / month</span></p>
+          <p class="billing-note" data-period="monthly">Billed monthly<noscript><br>$24 / seat / month, billed $290 per seat yearly</noscript></p>
+          <p class="billing-note" data-period="annual" hidden>Billed $290 per seat yearly</p>
+          <a class="cta" href="#prelaunch" data-plan="studio" aria-label="Start a 14-day trial for Studio">Start a 14-day trial</a>
+          <ul class="features" role="list" aria-label="Studio includes">
+            <li>Everything in Solo</li>
+            <li>Unlimited projects</li>
+            <li>Client budgets with burn alerts</li>
+            <li>Slack alerts</li>
+          </ul>
+        </article>
+
+        <article class="plan agency" aria-labelledby="agency-title">
+          <h3 id="agency-title">Agency</h3>
+          <p class="audience">Larger agencies and holding groups</p>
+          <p class="price"><strong>Custom</strong></p>
+          <a class="cta" href="#prelaunch" data-plan="agency">Talk to sales</a>
+          <ul class="features" role="list" aria-label="Agency includes">
+            <li>Everything in Studio</li>
+            <li>SSO</li>
+            <li>Audit log</li>
+            <li>Dedicated onboarding</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="frame faq-inner">
+        <h2 id="faq-title">Frequently asked<br class="hero-break"> questions</h2>
+        <div class="questions">
+          <details>
+            <summary>Can I switch plans later?</summary>
+            <p>Yes. Upgrades apply immediately and are prorated; downgrades apply at the next renewal.</p>
+          </details>
+          <details>
+            <summary>What counts as an active project?</summary>
+            <p>Any project that has logged time in the last 30 days. Archived projects don't count.</p>
+          </details>
+          <details>
+            <summary>Do clients need a seat?</summary>
+            <p>No. Clients get read-only budget reports by link, at no cost.</p>
+          </details>
+          <details>
+            <summary>Where is our data stored?</summary>
+            <p>In the EU (Frankfurt) by default. Agency plans can request US hosting.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="prelaunch frame" id="prelaunch" aria-labelledby="prelaunch-title" tabindex="-1">
+      <h2 id="prelaunch-title">Tallyroom is pre-launch</h2>
+      <p>Trial sign-up and sales enquiries aren’t open yet.</p>
+    </section>
+
+    <dialog id="plan-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+      <h2 id="dialog-title">Tallyroom is pre-launch</h2>
+      <p id="dialog-description"></p>
+      <form method="dialog"><button class="cta" autofocus>Back to plans</button></form>
+    </dialog>
+  </main>
+</body>
+</html>

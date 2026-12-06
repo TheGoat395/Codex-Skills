@@ -1,0 +1,20 @@
+{
+  "task": "02-pricing-build",
+  "condition": "skills",
+  "trial": 2,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 261.8,
+  "tokens": {
+    "input": 422686,
+    "cached_input": 404352,
+    "output": 11761,
+    "reasoning": 1247
+  },
+  "commands": 16,
+  "skills_read": [
+    "accessibility-audit-websites",
+    "verification-before-completion"
+  ]
+}

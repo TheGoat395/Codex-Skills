@@ -1,0 +1,11 @@
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#17181a;background:#f6f5f2}
+:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.top{padding:20px 24px}.brand{font-weight:700;color:inherit;text-decoration:none}
+main{max-width:1080px;margin:0 auto;padding:0 20px 64px}.intro{text-align:center;padding:40px 0}
+h1{font-size:clamp(32px,6vw,52px);margin:0 0 8px;line-height:1.1}
+.billing{display:inline-flex;gap:16px;margin-top:16px}.billing span{color:#3f6212;font-size:14px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.plan{background:#fff;border:1px solid #e2e0da;border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.plan h2{margin:0}.for,.billed{color:#55565c;margin:4px 0}.price{font-size:28px;font-weight:700;margin:12px 0 0}
+.plan ul{padding-left:18px;flex:1}.cta{display:block;text-align:center;padding:12px;border-radius:10px;background:#17181a;color:#fff;text-decoration:none;font-weight:600}
+.faq{max-width:680px;margin:56px auto 0}details{border-top:1px solid #e2e0da;padding:14px 0}summary{cursor:pointer;font-weight:600}

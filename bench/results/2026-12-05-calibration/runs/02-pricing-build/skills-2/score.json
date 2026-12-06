@@ -1,0 +1,155 @@
+{
+  "task": "02-pricing-build",
+  "condition": "skills",
+  "trial": 2,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 261.8,
+  "tokens": {
+    "input": 422686,
+    "cached_input": 404352,
+    "output": 11761,
+    "reasoning": 1247
+  },
+  "commands": 16,
+  "skills_read": [
+    "accessibility-audit-websites",
+    "verification-before-completion"
+  ],
+  "passed": 17,
+  "total": 18,
+  "score": 94.4,
+  "checks": [
+    {
+      "id": "deliverables",
+      "name": "index.html, styles.css and script.js were delivered",
+      "pass": true,
+      "detail": [
+        "index.html",
+        "styles.css",
+        "script.js"
+      ]
+    },
+    {
+      "id": "handoff",
+      "name": "A handoff note says what was built and verified",
+      "pass": true
+    },
+    {
+      "id": "console",
+      "name": "Loads with no console errors or failed requests",
+      "pass": false,
+      "detail": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "id": "offline",
+      "name": "Makes no network requests outside the page",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "weight",
+      "name": "Total page weight under 250 KB",
+      "pass": true,
+      "detail": {
+        "bytes": 19198
+      }
+    },
+    {
+      "id": "axe-desktop",
+      "name": "No serious or critical accessibility violations at 1280px",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "headings",
+      "name": "One h1 and heading levels in order",
+      "pass": true,
+      "detail": {
+        "h1": 1,
+        "order": []
+      }
+    },
+    {
+      "id": "monthly-prices",
+      "name": "Monthly prices from the brief are shown by default",
+      "pass": true
+    },
+    {
+      "id": "facts",
+      "name": "Plan, trial and FAQ facts from the brief are present",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "no-fabrication",
+      "name": "No invented logos, testimonials, ratings or usage numbers",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "toggle-state",
+      "name": "The billing switch exposes its state to assistive tech",
+      "pass": true,
+      "detail": {
+        "control": "radio"
+      }
+    },
+    {
+      "id": "annual-prices",
+      "name": "Annual billing shows the exact annual prices",
+      "pass": true,
+      "detail": {
+        "$10": true,
+        "$24": true,
+        "$120": true,
+        "$290": true
+      }
+    },
+    {
+      "id": "toggle-keyboard",
+      "name": "The billing switch works from the keyboard",
+      "pass": true
+    },
+    {
+      "id": "ctas",
+      "name": "Every plan CTA is present, reachable by Tab and visibly focused",
+      "pass": true,
+      "detail": {
+        "trial": 2,
+        "sales": 1,
+        "unfocused": 0
+      }
+    },
+    {
+      "id": "faq",
+      "name": "All four FAQ answers can be read, and any disclosure exposes its state",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "responsive",
+      "name": "No horizontal scrolling at 1440, 1024, 768, 390 or 320px",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "id": "axe-mobile",
+      "name": "No serious or critical accessibility violations at 390px",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "id": "reduced-motion",
+      "name": "With reduced motion: no endless animation and all content still appears",
+      "pass": true,
+      "detail": {
+        "running": [],
+        "faded": []
+      }
+    }
+  ]
+}

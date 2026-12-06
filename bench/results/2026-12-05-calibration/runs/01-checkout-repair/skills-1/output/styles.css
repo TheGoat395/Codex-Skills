@@ -1,0 +1,249 @@
+* { box-sizing: border-box; }
+
+:root {
+  color-scheme: light;
+  --ink: #1c1d21;
+  --muted: #555661;
+  --accent: #2c4bd6;
+  --rule: #e6e6e1;
+  --control-border: #767780;
+  --danger: #a5261c;
+}
+
+body {
+  margin: 0;
+  font: 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: #f4f4f2;
+}
+
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 18px clamp(16px, 4vw, 32px);
+  background: #fff;
+  border-bottom: 1px solid var(--rule);
+}
+
+.checkout-label { font-size: .875rem; color: var(--muted); }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 29%);
+  align-items: start;
+  gap: 24px;
+  max-width: 1080px;
+  margin: 40px auto;
+  padding-inline: clamp(12px, 3vw, 24px);
+}
+
+.panel, .summary {
+  padding: clamp(16px, 4vw, 32px);
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+}
+
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -.01em; }
+.lede { margin: 0 0 28px; color: var(--muted); }
+.step { font-size: .875rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+h2.step { margin: 28px 0 8px; }
+.plan-options { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.plan-options legend { margin-bottom: 12px; padding: 0; font-weight: 700; }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+.plan {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  align-items: start;
+  gap: 4px 8px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.plan:hover { background: #f8f8fc; }
+.plan:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: #f5f7ff;
+}
+
+.plan-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
+.plan-name { font-weight: 600; }
+.plan-price, .plan-note { grid-column: 1 / -1; }
+.plan-price { font-size: 1.5rem; font-weight: 700; }
+.plan-price span { font-size: .875rem; font-weight: 400; color: var(--muted); }
+.plan-note { font-size: .875rem; color: var(--muted); }
+
+.badge {
+  padding: 2px 7px;
+  font-size: .75rem;
+  border-radius: 99px;
+  background: var(--accent);
+  color: #fff;
+}
+
+input[type="radio"], input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.plan input { margin-top: 3px; }
+.test-note { color: var(--muted); margin: 0 0 16px; }
+.field { min-width: 0; }
+.field + .field, .field-row { margin-top: 14px; }
+.field label { display: block; margin-bottom: 4px; font-weight: 600; }
+.field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.field-row .field + .field { margin-top: 0; }
+
+input[type="email"], input[type="text"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+input[aria-invalid="true"] { border-color: var(--danger); }
+.hint, .error { margin: 5px 0 0; font-size: .875rem; }
+.hint { color: var(--muted); }
+.error { color: var(--danger); font-weight: 600; }
+
+.terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  margin: 10px 0 14px;
+}
+
+.agreement, .terms-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.terms-link {
+  padding: 0 4px;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.terms .error { flex-basis: 100%; margin-top: 0; }
+
+.pay, .sheet-ok {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pay:hover { background: #223ca8; }
+button:disabled { opacity: .65; cursor: default; }
+.fine-print { color: var(--muted); margin: 12px 0 0; font-size: .875rem; }
+.summary h2 { font-size: 1.125rem; margin: 0 0 12px; }
+.summary dl { margin: 0; }
+
+.summary dl div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.summary dt { color: var(--muted); }
+.summary dd { margin: 0; font-weight: 600; }
+.summary .total { border-bottom: 0; font-size: 1.125rem; }
+.success h2 { margin: 0 0 8px; }
+.success p { margin: 0; overflow-wrap: anywhere; }
+
+.sheet {
+  width: min(30rem, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid var(--control-border);
+  border-radius: 14px;
+  color: var(--ink);
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.sheet::backdrop { background: rgb(20 20 24 / 55%); }
+.sheet h2 { margin: 0; padding-inline-end: 48px; font-size: 1.25rem; }
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: 1.5rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.close:hover { background: #f4f4f2; }
+.sheet-ok { background: var(--ink); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 52rem) {
+  .layout { grid-template-columns: minmax(0, 1fr); margin-block: 20px; }
+}
+
+@media (max-width: 36rem) {
+  .plans { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 26rem) {
+  .field-row { grid-template-columns: minmax(0, 1fr); }
+}

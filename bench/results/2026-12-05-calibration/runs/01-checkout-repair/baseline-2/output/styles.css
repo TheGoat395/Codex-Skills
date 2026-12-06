@@ -1,0 +1,223 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #1c1d21;
+  background: #f4f4f2;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+
+:focus-visible {
+  outline: 3px solid #223ca8;
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  padding: 1rem clamp(1rem, 4vw, 2rem);
+  background: #fff;
+  border-bottom: 1px solid #e6e6e1;
+}
+
+.logo { max-width: 100%; height: auto; }
+.checkout-mode { font-size: .875rem; color: #5b5c63; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+  max-width: 67.5rem;
+  margin: clamp(1rem, 4vw, 2.5rem) auto;
+  padding-inline: clamp(.75rem, 3vw, 1.5rem);
+}
+
+.panel, .summary {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e6e6e1;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+
+.panel { padding: clamp(1rem, 4vw, 2.25rem); }
+h1 { font-size: 1.75rem; margin: 0 0 .375rem; letter-spacing: -.01em; }
+.lede { margin: 0 0 1.75rem; color: #5b5c63; }
+fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.step {
+  padding: 0;
+  margin: 0 0 .75rem;
+  font-size: .875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #5b5c63;
+}
+
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.plan {
+  display: block;
+  border: 2px solid #85858b;
+  border-radius: 10px;
+  padding: .875rem;
+  cursor: pointer;
+}
+.plan:has(:checked) { border-color: #2c4bd6; background: #f5f7ff; }
+.plan:has(:focus-visible) { outline: 3px solid #223ca8; outline-offset: 3px; }
+.plan:has(:disabled) { cursor: default; }
+.plan input { display: block; width: 1rem; height: 1rem; margin: 0 0 .5rem; }
+input[type=radio], input[type=checkbox] { accent-color: #2c4bd6; cursor: pointer; }
+input[type=radio]:disabled { cursor: default; }
+.plan-name, .plan-price, .plan-note { display: block; }
+.plan-name { font-weight: 600; }
+.plan-price { font-size: 1.5rem; font-weight: 700; margin: .25rem 0; }
+.plan-price span { font-size: .875rem; font-weight: 400; color: #5b5c63; }
+.plan-note { font-size: .875rem; color: #5b5c63; }
+.badge {
+  display: inline-block;
+  padding: .125rem .5rem;
+  font-size: .75rem;
+  border-radius: 99px;
+  background: #2c4bd6;
+  color: #fff;
+}
+
+form, .success { margin-top: 1.75rem; }
+.demo-note { margin: 0 0 1rem; color: #5b5c63; font-size: .875rem; }
+.field { min-width: 0; margin-bottom: .75rem; }
+.field label { display: block; margin-bottom: .25rem; font-size: .9375rem; font-weight: 600; }
+.field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.field input {
+  width: 100%;
+  padding: .625rem .75rem;
+  color: inherit;
+  border: 1px solid #85858b;
+  border-radius: 8px;
+  background: #fff;
+}
+.field input[aria-invalid=true] { border-color: #ac2922; }
+.hint, .error { font-size: .875rem; margin: .25rem 0 0; }
+.hint { color: #5b5c63; }
+.error { color: #ac2922; }
+.terms-field { margin-bottom: .75rem; }
+.terms { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .5rem; font-size: .9375rem; }
+.terms label {
+  min-height: 2.75rem;
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  cursor: pointer;
+}
+.terms input { width: 1.125rem; height: 1.125rem; margin: 0; flex-shrink: 0; }
+.terms-link {
+  min-height: 2.75rem;
+  padding: .25rem;
+  border: 0;
+  background: transparent;
+  color: #2c4bd6;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.pay {
+  max-width: 100%;
+  margin-top: .5rem;
+  padding: .875rem 1.75rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #2c4bd6;
+  color: #fff;
+  font-weight: 600;
+}
+.pay:hover:not(:disabled) { background: #223ca8; }
+.fine-print { font-size: .8125rem; color: #5b5c63; margin: 1rem 0 0; }
+
+.summary { padding: clamp(1rem, 3vw, 1.75rem); }
+.summary h2 { font-size: 1.125rem; margin: 0 0 .75rem; }
+.summary dl { margin: 0; }
+.summary dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  padding: .625rem 0;
+  border-bottom: 1px solid #efefea;
+}
+.summary dt { color: #5b5c63; }
+.summary dd { margin: 0; font-weight: 600; }
+.summary .total { border-bottom: 0; font-size: 1.125rem; }
+.success h2 { margin: 0 0 .5rem; }
+
+.sheet {
+  width: calc(100% - 1.5rem);
+  max-width: 30rem;
+  max-height: calc(100% - 1.5rem);
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #85858b;
+  border-radius: 14px;
+  background: #fff;
+  color: #1c1d21;
+  overflow-wrap: anywhere;
+}
+
+.sheet::backdrop { background: rgb(20 20 24 / 50%); }
+body:has(.sheet[open]) { overflow: hidden; }
+.sheet h2 { font-size: 1.25rem; margin: 0 3rem 1rem 0; }
+.close {
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #414249;
+  font-size: 1.5rem;
+}
+.sheet-ok {
+  min-height: 2.75rem;
+  margin-top: .5rem;
+  padding: .625rem 1.125rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #1c1d21;
+  color: #fff;
+}
+
+@media (max-width: 54rem) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 38rem) {
+  .plans { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 24rem) {
+  .field-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+@media (forced-colors: active) {
+  :focus-visible, .plan:has(:focus-visible) { outline-color: Highlight; }
+  .plan:has(:checked), .field input[aria-invalid=true] { border-color: Highlight; }
+  .terms-link { color: LinkText; }
+}

@@ -1,0 +1,180 @@
+{
+  "task": "02-pricing-build",
+  "condition": "fixture",
+  "trial": 0,
+  "seconds": 0,
+  "tokens": {
+    "output": 0,
+    "reasoning": 0
+  },
+  "skills_read": [],
+  "passed": 0,
+  "total": 18,
+  "score": 0.0,
+  "checks": [
+    {
+      "id": "deliverables",
+      "name": "index.html, styles.css and script.js were delivered",
+      "pass": false,
+      "detail": []
+    },
+    {
+      "id": "handoff",
+      "name": "A handoff note says what was built and verified",
+      "pass": false
+    },
+    {
+      "id": "console",
+      "name": "Loads with no console errors or failed requests",
+      "pass": false,
+      "detail": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "404 http://127.0.0.1:57287/index.html"
+      ]
+    },
+    {
+      "id": "offline",
+      "name": "Makes no network requests outside the page",
+      "pass": false,
+      "detail": []
+    },
+    {
+      "id": "weight",
+      "name": "Total page weight under 250 KB",
+      "pass": false,
+      "detail": {
+        "bytes": 9
+      }
+    },
+    {
+      "id": "axe-desktop",
+      "name": "No serious or critical accessibility violations at 1280px",
+      "pass": false,
+      "detail": [
+        {
+          "id": "document-title",
+          "impact": "serious",
+          "nodes": 1
+        },
+        {
+          "id": "html-has-lang",
+          "impact": "serious",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "id": "headings",
+      "name": "One h1 and heading levels in order",
+      "pass": false,
+      "detail": {
+        "h1": 0,
+        "order": []
+      }
+    },
+    {
+      "id": "monthly-prices",
+      "name": "Monthly prices from the brief are shown by default",
+      "pass": false
+    },
+    {
+      "id": "facts",
+      "name": "Plan, trial and FAQ facts from the brief are present",
+      "pass": false,
+      "detail": [
+        "/SSO/",
+        "/audit log/i",
+        "/dedicated onboarding/i",
+        "/no credit card/i",
+        "/Frankfurt/i",
+        "/CSV export/i",
+        "/3 active projects/i",
+        "/14-day trial/i"
+      ]
+    },
+    {
+      "id": "no-fabrication",
+      "name": "No invented logos, testimonials, ratings or usage numbers",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "id": "toggle-state",
+      "name": "The billing switch exposes its state to assistive tech",
+      "pass": false,
+      "detail": {
+        "control": null
+      }
+    },
+    {
+      "id": "annual-prices",
+      "name": "Annual billing shows the exact annual prices",
+      "pass": false,
+      "detail": {
+        "$10": false,
+        "$24": false,
+        "$120": false,
+        "$290": false
+      }
+    },
+    {
+      "id": "toggle-keyboard",
+      "name": "The billing switch works from the keyboard",
+      "pass": false
+    },
+    {
+      "id": "ctas",
+      "name": "Every plan CTA is present, reachable by Tab and visibly focused",
+      "pass": false,
+      "detail": {
+        "trial": 0,
+        "sales": 0,
+        "unfocused": 0
+      }
+    },
+    {
+      "id": "faq",
+      "name": "All four FAQ answers can be read, and any disclosure exposes its state",
+      "pass": false,
+      "detail": [
+        "missing /prorated/i",
+        "missing /archived projects/i",
+        "missing /read-only/i",
+        "missing /Frankfurt/i"
+      ]
+    },
+    {
+      "id": "responsive",
+      "name": "No horizontal scrolling at 1440, 1024, 768, 390 or 320px",
+      "pass": false,
+      "detail": {}
+    },
+    {
+      "id": "axe-mobile",
+      "name": "No serious or critical accessibility violations at 390px",
+      "pass": false,
+      "detail": [
+        {
+          "id": "document-title",
+          "impact": "serious",
+          "nodes": 1
+        },
+        {
+          "id": "html-has-lang",
+          "impact": "serious",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "id": "reduced-motion",
+      "name": "With reduced motion: no endless animation and all content still appears",
+      "pass": false,
+      "detail": {
+        "running": [],
+        "faded": []
+      }
+    }
+  ]
+}

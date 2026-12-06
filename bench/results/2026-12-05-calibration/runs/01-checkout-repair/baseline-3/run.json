@@ -1,0 +1,17 @@
+{
+  "task": "01-checkout-repair",
+  "condition": "baseline",
+  "trial": 3,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 269.4,
+  "tokens": {
+    "input": 332195,
+    "cached_input": 315648,
+    "output": 12801,
+    "reasoning": 1944
+  },
+  "commands": 14,
+  "skills_read": []
+}

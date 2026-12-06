@@ -1,0 +1,20 @@
+{
+  "task": "02-pricing-build",
+  "condition": "skills",
+  "trial": 1,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 297.8,
+  "tokens": {
+    "input": 296823,
+    "cached_input": 265216,
+    "output": 11903,
+    "reasoning": 1497
+  },
+  "commands": 12,
+  "skills_read": [
+    "verification-before-completion",
+    "web-design-direction-system"
+  ]
+}
