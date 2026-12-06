@@ -30,6 +30,7 @@ export function launch() {
 // Opens a page and records console errors, page errors, failed and off-origin requests.
 export async function open(browser, url, { width = 1280, height = 900, reducedMotion = 'no-preference' } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion, deviceScaleFactor: 1 });
+  context.setDefaultTimeout(8000);
   const page = await context.newPage();
   const log = { consoleErrors: [], pageErrors: [], failed: [], external: [], bytes: 0 };
   const origin = new URL(url).origin;

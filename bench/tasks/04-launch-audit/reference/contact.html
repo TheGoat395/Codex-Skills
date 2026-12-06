@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visit us and order a cake | Lindqvist Bakery</title>
+  <meta name="description" content="Opening hours, where to find us on Södermannagatan, and a form to request a celebration cake.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Lindqvist</a>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <div class="dropdown">
+        <button type="button" class="dropdown-label" aria-expanded="false" aria-controls="menu-panel">Menu</button>
+        <div class="dropdown-panel" id="menu-panel">
+          <a href="menu.html#breads">Breads</a>
+          <a href="menu.html#pastries">Pastries</a>
+        </div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="contact.html">Visit us</a>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>Visit us</h1>
+    <h2>Opening hours</h2>
+    <table class="hours">
+      <tr><th scope="col">Day</th><th scope="col">Hours</th></tr>
+      <tr><td>Tuesday to Friday</td><td>7:00 to 18:00</td></tr>
+      <tr><td>Saturday and Sunday</td><td>8:00 to 16:00</td></tr>
+      <tr><td>Monday</td><td>Closed</td></tr>
+    </table>
+    <iframe class="map" src="map.html" title="Map: Södermannagatan 21, Stockholm"></iframe>
+    <h2>Order a cake</h2>
+    <form id="cake-form" novalidate>
+      <label for="name">Your name</label>
+      <input id="name" type="text" autocomplete="name" required aria-describedby="form-error">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" required aria-describedby="form-error">
+      <label for="message">What would you like?</label>
+      <textarea id="message"></textarea>
+      <div class="form-error" id="form-error" role="alert"></div>
+      <button type="submit">Send request</button>
+    </form>
+    <p class="thanks" id="thanks" hidden>Thanks. We'll reply within one working day.</p>
+  </main>
+  <footer class="site-footer">
+    <p>Lindqvist Bakery, Södermannagatan 21, Stockholm. Open Tuesday to Sunday.</p>
+    <div class="social">
+      <a href="https://instagram.com/" class="icon">Instagram</a>
+      <a href="https://facebook.com/" class="icon">Facebook</a>
+    </div>
+    <p class="fine">Lindqvist Bakery is a fictional business used for testing.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

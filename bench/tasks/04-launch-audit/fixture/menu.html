@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Lindqvist Bakery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Lindqvist</a>
+    <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+    <nav class="site-nav" id="site-nav">
+      <a href="index.html">Home</a>
+      <div class="dropdown">
+        <span class="dropdown-label">Menu</span>
+        <div class="dropdown-panel">
+          <a href="menu.html#breads">Breads</a>
+          <a href="menu.html#pastries">Pastries</a>
+        </div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="contact.html">Visit us</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Menu</h1>
+    <img src="img/flourish.png" alt="decoration" class="flourish">
+    <h2 id="breads">Breads</h2>
+    <div class="products">
+      <div class="product"><img src="img/rye.png"><h3>Dark rye</h3><p class="price">72 kr</p><button class="add" data-name="Dark rye">Add to order</button></div>
+      <div class="product"><img src="img/sourdough.png"><h3>Country sourdough</h3><p class="price">65 kr</p><button class="add" data-name="Country sourdough">Add to order</button></div>
+      <div class="product"><img src="img/baguette.png"><h3>Baguette</h3><p class="price">38 kr</p><button class="add" data-name="Baguette">Add to order</button></div>
+    </div>
+    <h2 id="pastries">Pastries</h2>
+    <div class="products">
+      <div class="product"><img src="img/cardamom.png"><h3>Cardamom bun</h3><p class="price">42 kr</p><button class="add" data-name="Cardamom bun">Add to order</button></div>
+    </div>
+    <p class="order">Your order: <span id="order-count">0</span> items</p>
+  </main>
+  <footer class="site-footer">
+    <p>Lindqvist Bakery, Södermannagatan 21, Stockholm. Open Tuesday to Sunday.</p>
+    <div class="social">
+      <a href="https://instagram.com/" class="icon"><img src="img/flourish.png" width="16" height="16"></a>
+      <a href="https://facebook.com/" class="icon"><img src="img/flourish.png" width="16" height="16"></a>
+    </div>
+    <p class="fine">Lindqvist Bakery is a fictional business used for testing.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

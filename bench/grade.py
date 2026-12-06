@@ -56,6 +56,12 @@ def grade_run(run: Path) -> dict:
         checks = node([str(GRADERS / "01-checkout.mjs"), str(output), str(shots)]) + [handoff(output)]
     elif task.startswith("02"):
         checks = node([str(GRADERS / "02-pricing.mjs"), str(output), str(shots)])
+    elif task.startswith("04"):
+        checks = node([str(GRADERS / "04-launch-audit.mjs"), str(output), str(shots)])
+    elif task.startswith("05"):
+        checks = node([str(GRADERS / "05-motion.mjs"), str(output), str(shots)])
+    elif task.startswith("06"):
+        checks = node([str(GRADERS / "06-booking.mjs"), str(output), str(shots)])
     else:
         checks = grade_invoice(output, BENCH / "tasks" / task / "fixture") + [handoff(output)]
     passed = sum(c["pass"] for c in checks)
@@ -67,7 +73,10 @@ def grade_run(run: Path) -> dict:
 def validate(root: Path) -> None:
     """Grade each task's untouched fixture and its reference solution: the floor and the ceiling."""
     out = {}
+    wanted = json.loads((root / "config.json").read_text()).get("tasks") if (root / "config.json").exists() else None
     for task_dir in sorted((BENCH / "tasks").iterdir()):
+        if wanted and task_dir.name not in wanted:
+            continue
         out[task_dir.name] = {}
         for kind in ("fixture", "reference"):
             fake = root / "validation" / task_dir.name / kind
