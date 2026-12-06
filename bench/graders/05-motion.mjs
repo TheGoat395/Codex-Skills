@@ -35,7 +35,7 @@ const INSTRUMENT = () => {
       const key = label(t) + '|' + props.join(',') + '|' + (a.animationName || '');
       if (!window.__ft.anims.has(key)) {
         window.__ft.anims.set(key, { target: label(t), inCard: Boolean(t && t.closest && t.closest('#features .card, #features article')), card: t && t.closest ? [...document.querySelectorAll('#features .card, #features article')].indexOf(t.closest('#features .card, #features article')) : -1,
-          props, duration: typeof timing.duration === "number" ? timing.duration : 0, iterations: timing.iterations, start: performance.now() + (a.effect.getTiming().delay || 0) });
+          props, duration: typeof timing.duration === "number" ? timing.duration : 0, iterations: timing.iterations, start: (typeof a.startTime === 'number' ? a.startTime : performance.now()) + (a.effect.getTiming().delay || 0) });
       }
     }
     requestAnimationFrame(poll);
@@ -85,7 +85,8 @@ const gate = (ok) => animates && ok;
 results.push(check('console', 'Loads and scrolls with no console errors or failed requests', !log.errors.length && !log.failed.length, [...log.errors, ...log.failed].slice(0, 3)));
 results.push(check('offline', 'No packages, CDNs or other network requests', log.external.length === 0, log.external.slice(0, 3)));
 results.push(check('entrances', 'Sections animate in as they scroll into view', animates, { animatedElements: targets.size }));
-const cardStarts = [0, 1, 2].map((i) => Math.min(...entrance.filter((a) => a.card === i).map((a) => a.start), Infinity));
+// A card's reveal starts when its last entrance property starts: a stagger on any property is visible.
+const cardStarts = [0, 1, 2].map((i) => Math.max(...entrance.filter((a) => a.card === i).map((a) => a.start), -Infinity));
 const staggered = cardStarts.every(Number.isFinite) && Math.max(...cardStarts) - Math.min(...cardStarts) >= 60;
 results.push(check('stagger', 'The three feature cards reveal one after another', staggered, { startsMs: cardStarts.map((s) => Number.isFinite(s) ? Math.round(s) : null) }));
 const finalText = (await page.evaluate(() => (document.querySelector('#setup') || document.body).innerText));

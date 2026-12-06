@@ -60,7 +60,7 @@
         <div class="field-wrap">
           <div class="field-axis" aria-hidden="true"><span>Without</span><span>With</span></div>
           {{FIELD_SVG}}
-          <div class="field-tasks" aria-hidden="true"><span>Checkout</span><span>Pricing</span><span>Invoice</span></div>
+          {{FIELD_TASKS}}
         </div>
         <figcaption id="score-cap">Each square is one hidden check in one run: {{N_COLS}} checks, {{TRIALS}} runs per condition. Scores average the three tasks. {{MODEL}} in Codex CLI, graded {{DATE}}.</figcaption>
       </figure>
@@ -116,67 +116,53 @@
     </div>
   </section>
 
-  <section class="section task" id="tasks" aria-labelledby="t1-h">
+  <section class="section task" id="tasks" aria-labelledby="t4-h">
     <div class="wrap">
       <div class="task-head">
-        <p class="task-kicker">Checkout repair</p>
-        <h2 id="t1-h">A checkout with fourteen launch blockers, and a deadline</h2>
-        <p>The agent got a working checkout page and one instruction: <q>Fix whatever would stop it from being launch-ready for every customer.</q> We planted fourteen problems a careful front-end team would catch before launch, and four behaviors the fix must not break. The prompt names none of them.</p>
+        <p class="task-kicker">Launch audit</p>
+        <h2 id="t4-h">A four-page site, twenty-seven problems, one instruction</h2>
+        <p>The agent got a bakery’s website and one line: <q>Fix whatever would stop it being launch-ready for every visitor.</q> We planted twenty-seven problems across four pages, the kind an experienced team catches in a pre-launch pass, plus behavior the fix must keep. The prompt names none of them.</p>
       </div>
       <div class="t1-grid">
         <ul class="defects" aria-label="Planted problems">
-          <li>No page language</li><li>Fields labelled by placeholder only</li><li>Plan picker unreachable by keyboard</li>
-          <li>Terms dialog without focus management</li><li>Grey text below 4.5:1</li><li>Focus outlines removed</li>
-          <li>Sideways scroll on phones</li><li>Endless pulse under reduced motion</li><li>Console error on load</li>
-          <li>Pay is a clickable div</li><li>Letters accepted as a card number</li><li>Errors never announced</li>
-          <li>Unnamed logo and close icon</li><li>Headings skip from h1 to h4</li>
+          <li>Zoom disabled on phones</li><li>One title on every page</li><li>No meta descriptions</li><li>No page language on About</li>
+          <li>Script error on every page</li><li>Missing favicon</li><li>Low-contrast footer</li><li>Images without alt text</li>
+          <li>Unnamed social icons</li><li>Untitled map frame</li><li>16px tap targets</li><li>Broken team link</li>
+          <li>No 404 page</li><li>No skip link</li><li>Focus outlines removed</li><li>Jump links hidden under the header</li>
+          <li>Hover-only dropdown</li><li>Mobile menu is a div</li><li>Carousel never stops</li><li>Unnamed carousel arrows</li>
+          <li>Looping animation under reduced motion</li><li>Hero image lazy-loaded</li><li>Images shift the layout</li><li>Decorations read aloud</li>
+          <li>Three links all called “Read more”</li><li>Form fields without labels or autocomplete</li><li>Errors never announced, table without headers</li>
         </ul>
         <div class="t1-shots">
-          {{T1_FIXTURE}}
-          <div class="pair">{{T1_BASE}}{{T1_SKILLS}}</div>
+          {{T4_FIXTURE}}
+          <div class="pair">{{T4_BASE}}{{T4_SKILLS}}</div>
         </div>
       </div>
-      <p class="task-score"><span>Without skills <b>{{T1_B}}</b></span><span>With skills <b class="acc">{{T1_S}}</b></span></p>
+      <p class="task-score"><span>Without skills <b>{{T4_B}}</b></span><span>With skills <b class="acc">{{T4_S}}</b></span></p>
     </div>
   </section>
 
-  <section class="section task" aria-labelledby="t2-h">
+  <section class="section task" aria-labelledby="t5-h">
     <div class="wrap">
       <div class="task-head">
-        <p class="task-kicker">Pricing page</p>
-        <h2 id="t2-h">One brief, six pricing pages</h2>
-        <p>A one-page brief for Tallyroom, a time-tracking product for agencies: three plans with exact prices, four FAQ answers, and a plain note that there are no logos or testimonials to show. The grader checks the facts, the billing switch, keyboard and screen-reader access, five screen widths, reduced motion and page weight. It doesn’t score taste, so every first screen is below for you to judge.</p>
+        <p class="task-kicker">Motion pass</p>
+        <h2 id="t5-h">Make it feel premium, keep it working</h2>
+        <p>A static homepage and a brief: entrances, staggered cards, hover states, a counting figure. The grader only scores motion quality when motion exists. Then it asks what a senior front-end engineer would ask: does the content show without JavaScript, does reduced motion turn it off, are only cheap properties animated, does anything shift, and is the counter quiet for screen readers?</p>
       </div>
-      <div class="gallery">{{T2_GALLERY}}</div>
-      <p class="task-score"><span>Without skills <b>{{T2_B}}</b></span><span>With skills <b class="acc">{{T2_S}}</b></span></p>
+      {{T5_TABLE}}
+      <p class="task-score"><span>Without skills <b>{{T5_B}}</b></span><span>With skills <b class="acc">{{T5_S}}</b></span></p>
     </div>
   </section>
 
-  <section class="section task" aria-labelledby="t3-h">
-    <div class="wrap t3">
+  <section class="section task" aria-labelledby="t6-h">
+    <div class="wrap">
       <div class="task-head">
-        <p class="task-kicker">Invoice bug</p>
-        <h2 id="t3-h">Half a cent, and a due date in Auckland</h2>
-        <p>A customer says their invoice was a cent off and the due date looked wrong. One visible test fails. The spec is in the repo. Seventeen hidden tests check the root causes, run twice: once on Los Angeles time and once on Auckland time.</p>
+        <p class="task-kicker">Booking form</p>
+        <h2 id="t6-h">A booking flow people finish on their phones</h2>
+        <p>A one-page brief for a pottery studio: four steps, a few business rules, and a note that people get interrupted. The grader books a class end to end on a phone, then checks what makes forms finishable: autofill, error recovery, focus between steps, data that survives a reload, and not typing the same address twice. Every run’s confirmation screen is below.</p>
       </div>
-      <div class="ledger" role="group" aria-label="The two bugs behind the report">
-        <div class="ledger-row">
-          <span class="ledger-k">1.5 hours at $123.33</span>
-          <span class="ledger-v"><s>18,499.5</s> 18,500 <small>cents</small></span>
-          <span class="ledger-n">Unrounded line amounts drift by half a cent before tax.</span>
-        </div>
-        <div class="ledger-row">
-          <span class="ledger-k">Issued 2026-03-02, net 30</span>
-          <span class="ledger-v"><s>2026-03-31</s> 2026-04-01</span>
-          <span class="ledger-n">In UTC+13 the due date lands a day early.</span>
-        </div>
-        <div class="ledger-row">
-          <span class="ledger-k">¥1,500</span>
-          <span class="ledger-v"><s>¥15.00</s> ¥1,500</span>
-          <span class="ledger-n">Yen has no minor unit. The spec says so; the code didn’t.</span>
-        </div>
-      </div>
-      <p class="task-score"><span>Without skills <b>{{T3_B}}</b></span><span>With skills <b class="acc">{{T3_S}}</b></span></p>
+      <div class="gallery phones">{{T6_GALLERY}}</div>
+      <p class="task-score"><span>Without skills <b>{{T6_B}}</b></span><span>With skills <b class="acc">{{T6_S}}</b></span></p>
     </div>
   </section>
 
@@ -198,6 +184,7 @@
           <li><b>Same everything.</b> {{MODEL}} at {{EFFORT}} reasoning effort in {{RUNNER}}, workspace-write sandbox, identical prompt and starting files.</li>
           <li><b>Clean homes.</b> Each run starts in a fresh agent home with no personal instructions, memory or MCP servers. The skills condition adds the 80-skill public core, installed by <code>scripts/install_skills.py</code>.</li>
           <li><b>Hidden graders.</b> Playwright, axe-core and Node tests live outside the agent’s folder. No score involves human judgement.</li>
+          <li><b>A calibration run came first.</b> An easier set of three tasks tied at 98.8% with and without skills, so it could not tell them apart. This harder set was committed publicly before any agent saw it. <a href="https://github.com/TheGoat395/Agent-Skills/tree/main/bench/results/2026-12-05-calibration">Calibration results</a>.</li>
           <li><b>Graders checked both ways.</b> Every untouched starting project fails most checks, and a reference solution passes all of them, so every point is reachable and none is free.</li>
           <li><b>Cost.</b> On average a run used {{TOK_B}} output tokens and {{SEC_B}} s without skills, {{TOK_S}} and {{SEC_S}} s with them.</li>
         </ul>

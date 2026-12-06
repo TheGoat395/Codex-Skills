@@ -278,3 +278,12 @@ h1 { font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.045em
 .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 @media (prefers-reduced-motion: no-preference) { .pulse { animation: pulse 2.4s var(--ease-standard) infinite; } }
 @keyframes pulse { 50% { opacity: .35; } }
+
+/* Set 2: per-check comparison and phone gallery */
+.cmp { max-width: 820px; }
+.cmp td { width: 140px; }
+.cmp td.acc { color: var(--accent); }
+.gallery.phones { grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.gallery.phones .mat img { aspect-ratio: 390 / 844; object-fit: cover; object-position: top; }
+@media (max-width: 1080px) { .gallery.phones { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .gallery.phones { grid-template-columns: 1fr 1fr; } }

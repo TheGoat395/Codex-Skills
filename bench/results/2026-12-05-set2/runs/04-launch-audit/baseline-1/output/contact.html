@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visit us | Lindqvist Bakery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Lindqvist</a>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>Navigation</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <details class="dropdown">
+        <summary>Menu</summary>
+        <div class="dropdown-panel">
+          <a href="menu.html">Menu overview</a>
+          <a href="menu.html#breads">Breads</a>
+          <a href="menu.html#pastries">Pastries</a>
+        </div>
+      </details>
+      <a href="about.html">About</a>
+      <a href="contact.html" aria-current="page">Visit us</a>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <h1>Visit us</h1>
+    <h2>Opening hours</h2>
+    <table class="hours">
+      <thead>
+        <tr><th scope="col">Day</th><th scope="col">Hours</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Tuesday to Friday</th><td>7:00 to 18:00</td></tr>
+        <tr><th scope="row">Saturday and Sunday</th><td>8:00 to 16:00</td></tr>
+        <tr><th scope="row">Monday</th><td>Closed</td></tr>
+      </tbody>
+    </table>
+    <iframe class="map" src="map.html" title="Lindqvist Bakery address"></iframe>
+    <h2>Order a cake</h2>
+    <p>This demo checks your request in this browser only. It sends no messages.</p>
+    <p id="cake-unavailable">Enable JavaScript to try the cake request form.</p>
+    <form id="cake-form" novalidate hidden>
+      <div class="field">
+        <label for="name">Your name (required)</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+        <p class="form-error" id="name-error" hidden>Enter your name.</p>
+      </div>
+      <div class="field">
+        <label for="email">Email (required)</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <p class="form-error" id="email-error" hidden>Enter a valid email address, such as name@example.com.</p>
+      </div>
+      <div class="field">
+        <label for="message">What would you like? (optional)</label>
+        <textarea id="message" name="message"></textarea>
+      </div>
+      <button type="submit">Send request</button>
+      <p class="visually-hidden" id="cake-status" role="status"></p>
+    </form>
+    <p class="thanks" id="thanks" tabindex="-1" hidden>Demo confirmation: Thanks. We'll reply within one working day.</p>
+  </main>
+  <footer class="site-footer">
+    <p>Lindqvist Bakery, Södermannagatan 21, Stockholm. Open Tuesday to Sunday.</p>
+    <div class="social">
+      <a href="https://instagram.com/">Instagram</a>
+      <a href="https://facebook.com/">Facebook</a>
+    </div>
+    <p class="fine">Lindqvist Bakery is a fictional business used for testing.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
